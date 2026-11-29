@@ -47,6 +47,9 @@
     .category h2 { font-size: clamp(1.42rem, 2.3vw, 1.95rem); line-height: 1.28; }
     .category h2[lang="en"] { font-family: var(--latin); }
     .category-intro { color: var(--muted); margin-top: .3rem; }
+    .project-list { margin: .9rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .project-link { display: flex; align-items: center; min-height: 44px; padding-block: .45rem; color: var(--red); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .18em; }
+    .project-link:hover { text-decoration-color: currentColor; }
     @media (max-width: 720px) {
       .cover { grid-template-columns: 1fr; min-height: 0; }
       .cover-copy { padding: 1.55rem; gap: .58rem; }
@@ -96,6 +99,9 @@
         <section class="category" id="html" aria-labelledby="html-title">
           <h2 id="html-title" lang="en">HTML</h2>
           <p class="category-intro">网页与浏览器工具</p>
+          <ul class="project-list">
+            <li><a class="project-link" href="philosophy-reading-map.html">哲学阅读图谱 1.4</a></li>
+          </ul>
         </section>
         <section class="category" id="projects" aria-labelledby="projects-title">
           <h2 id="projects-title">其他项目</h2>

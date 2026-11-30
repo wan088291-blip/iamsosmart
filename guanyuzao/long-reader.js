@@ -73,4 +73,3 @@ export async function openLongReader(container, id, summary, registerCleanup) {
 }
 import {demos, media} from "./course-data.js";
 import {mountDemo} from "./demos.js";
-

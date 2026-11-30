@@ -20,9 +20,9 @@
 .art-select select{width:100%;min-width:0;min-height:38px;background:#fff8e6;border:1px solid #c1b094;color:#3c3424;border-radius:6px;padding:.3rem .5rem}
 .art-proof .exhibit{margin:0}
 .art-proof .exhibit img{height:clamp(180px,29vh,390px);display:block;max-width:100%;object-fit:contain;background:#e9dec7}
-.art-proof .exhibit a:has(img){display:block;background:#e9dec7}
-.art-proof .exhibit a.art-crop{position:relative;overflow:hidden;aspect-ratio:var(--crop-ratio);width:min(100%,calc(clamp(180px,36vh,450px) * var(--crop-ratio)));margin-inline:auto}
-.art-proof .exhibit a.art-crop img{position:absolute;max-width:none;height:auto}
+.art-proof .exhibit :is(a,button):has(img){display:block;background:#e9dec7}
+.art-proof .exhibit .art-crop{position:relative;overflow:hidden;aspect-ratio:var(--crop-ratio);width:min(100%,calc(clamp(180px,36vh,450px) * var(--crop-ratio)));margin-inline:auto}
+.art-proof .exhibit .art-crop img{position:absolute;max-width:none;height:auto}
 .art-proof .exhibit figcaption{padding:.6rem .7rem}
 .art-proof .exhibit h4{font-size:1.06rem}
 .art-proof .exhibit figcaption p{font-size:.9rem}
@@ -84,4 +84,61 @@
   .art-evidence{display:none}
   .art-evidence.show-art-panel{display:block;position:fixed;inset:10vh 4vw 8vh;z-index:9;max-height:none;box-shadow:0 0 0 10vmax #211e1988}
   .art-panel-close{display:inline-flex}
+}
+
+.art-guide-card{padding:clamp(12px,1.8vw,24px);background:#f6efd9}
+.art-guide-card-title h4{margin:0;font-size:1.25rem;line-height:1.35}
+.art-guide-card-title p{margin:.35rem 0 .85rem;color:#604d36;font-size:.96rem;line-height:1.5}
+.long-gallery>.art-guide-timeline{margin:1rem 0 1.25rem}
+.art-guide-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.art-guide-choice{display:grid;grid-template-rows:auto 1fr;text-align:left;padding:0;min-width:0;overflow:hidden;border:1px solid #b9a486;border-radius:.48rem;background:#fff8e7;color:#3c3424;font:inherit;cursor:zoom-in}
+.art-guide-choice:hover,.art-guide-choice:focus-visible{border-color:#8a0000;background:#fff3d7}
+.art-guide-choice img{display:block;width:100%;height:clamp(76px,12vw,145px);object-fit:contain;background:#e5d8bd}
+.art-guide-choice img.art-guide-preview{object-fit:cover}
+.art-proof .art-guide-choice img.art-guide-preview{height:clamp(70px,11vw,135px);object-fit:cover}
+.art-guide-cards.is-timeline .art-guide-choice img{height:clamp(125px,20vw,290px)}
+.art-proof .art-guide-cards.is-timeline .art-guide-choice img{height:clamp(105px,17vh,200px)}
+.art-guide-choice-label{display:grid;gap:.22rem;padding:.5rem;line-height:1.3;align-content:start;overflow-wrap:anywhere}
+.art-guide-choice-label small{font-size:.82rem;color:#725237}
+.art-plate-image{position:relative;display:block;width:100%;padding:0;border:0;background:#e9dec7;cursor:zoom-in}
+.art-plate-image img{display:block}
+.art-plate-image span{position:absolute;right:.5rem;bottom:.5rem;padding:.18rem .4rem;border-radius:.25rem;background:#342e20eb;color:#fff9e8;font-size:.81rem}
+.art-diagram-trigger{border:0;border-left:3px solid #81573d;text-align:left;color:#453626;font-family:inherit;cursor:pointer}
+.art-diagram-trigger:hover,.art-diagram-trigger:focus-visible{background:#fff7e2;color:#820000}
+.art-plate-open{margin-top:.65rem}
+
+.art-gallery-dialog{border:1px solid #ac9475;border-radius:16px;padding:0;width:min(1120px,calc(100% - 38px));max-width:none;max-height:calc(100dvh - 38px);background:#f9f2df;color:#3c3424;box-shadow:0 18px 64px #241b13a8}
+.art-gallery-dialog::backdrop{background:#211c16b3}
+.art-gallery-dialog[open]{display:flex;flex-direction:column}
+.art-gallery-head{display:flex;gap:1rem;align-items:center;justify-content:space-between;background:#383d33;color:#ffefd4;padding:clamp(10px,1.5vw,20px) clamp(13px,2vw,26px)}
+.art-gallery-head h2{line-height:1.2;color:inherit;margin:0;font-size:clamp(1.25rem,2.5vw,2rem)}
+.art-gallery-head button{flex-shrink:0}
+.art-gallery-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(12px,2.5vw,27px);padding:clamp(12px,2vw,22px);overflow:auto;overscroll-behavior:contain;min-height:0}
+.art-gallery-body:not(:has(.art-gallery-visual)){grid-template-columns:minmax(0,1fr)}
+.art-gallery-visual,.art-gallery-reading{min-width:0}
+.art-gallery-viewport{position:relative;overflow:auto;background:#e8dcc3;border:1px solid #cbb99a;border-radius:.5rem;max-height:64dvh;overscroll-behavior:contain;scrollbar-color:#967e61 #f1e4c9}
+.art-gallery-image{position:relative;width:max-content;max-width:100%;margin-inline:auto}
+.art-gallery-image img{display:block;width:auto;height:auto;max-width:100%;max-height:62dvh}
+.art-gallery-viewport.is-zoomed .art-gallery-image{width:max(120%,760px);max-width:none;margin:0}
+.art-gallery-viewport.is-zoomed .art-gallery-image img{width:100%;max-height:none}
+.art-gallery-point{position:absolute;transform:translate(-50%,-50%);width:33px;height:33px;padding:0;display:grid;place-items:center;border:2px solid #fff6d7;border-radius:100%;background:#4c3c29;color:white;font-weight:700;box-shadow:0 1px 6px #291f176b;cursor:zoom-in}
+.art-gallery-point[aria-pressed=true],.art-gallery-point:hover{background:#871b0e}
+.art-gallery-controls,.art-gallery-detail-buttons,.art-gallery-swap{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
+.art-gallery-reading>p{margin:0 0 .65rem;line-height:1.6}
+.art-gallery-meta{color:#855232;font-weight:700}
+.art-gallery-notice{border-left:3px solid #9c5b42;background:#efe2c8;margin:.8rem 0;padding:.55rem .75rem}
+.art-gallery-notice p,.art-gallery-links p,.art-gallery-date p{margin:.3rem 0 0;line-height:1.6}
+.art-gallery-date{margin:.6rem 0;padding:.55rem .65rem;border:1px solid #d3c0a1;border-radius:.4rem}
+.art-gallery-date summary{cursor:pointer;font-weight:700}
+.art-gallery-credit{font-size:.82rem;color:#715a41;margin:.65rem 0}
+.art-gallery-links,.art-gallery-points{margin:.65rem 0;padding-left:1.22rem}
+.art-gallery-links li+li,.art-gallery-points li+li{margin-top:.35rem}
+.art-gallery-points .is-current{font-weight:700;color:#8a0000}
+@media(max-width:680px){
+  .art-gallery-dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px);border-radius:10px}
+  .art-gallery-body{grid-template-columns:minmax(0,1fr)}
+  .art-gallery-viewport{max-height:43dvh}
+  .art-gallery-image img{max-height:41dvh}
+  .art-guide-cards{gap:.33rem}
+  .art-guide-choice-label{padding:.35rem;font-size:.88rem}
 }

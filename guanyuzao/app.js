@@ -191,7 +191,7 @@ function lessonPage(id) {
   const before = lessons[lessons.indexOf(lesson)-1];
   const nextCore = primary.has(id) ? featured[featured.indexOf(id)+1] : null;
   const prevCore = primary.has(id) && featured.indexOf(id)>0 ? featured[featured.indexOf(id)-1] : null;
-  return `<div class="wrap course-layout">
+  return `<div class="wrap course-layout${track==="art" ? " art-course" : ""}">
     <aside class="side" aria-label="本单元目录"><a class="side-back" href="#/course?track=${track}">回到${show(tracks[track][0])}课程目录</a><strong>${show(tracks[track][0])}</strong><ul>${unit.map(item => `<li><a ${item.id===id ? 'aria-current="page"' : ''} href="${lessonLink(item.id)}">${show(item.title)}</a></li>`).join("")}</ul></aside>
     <article class="lesson">
       <p class="kicker">${show(tracks[track][0])} · ${show(lesson.period)}${primary.has(id) ? " · 主干课" : ""}</p>

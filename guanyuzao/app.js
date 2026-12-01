@@ -81,17 +81,13 @@ for (const lesson of lessons) {
 }
 
 function home() {
-  const hero = media["https://www.metmuseum.org/art/collection/search/56353"];
   return `<div class="wrap">
-    <section class="hero">
-      <div><p class="kicker">艺术鉴赏 · 设计史 · 人机协作</p><h1>从看懂作品<span>到表达创意</span></h1>
+    <section class="hero hero-oil" aria-labelledby="home-hero-title">
+      <div class="hero-oil-copy"><p class="kicker">艺术鉴赏 · 设计史 · 人机协作</p><h1 id="home-hero-title">从看懂作品<span>到表达创意</span></h1>
         <p class="hero-lead">沿六条历史线，从早期图像、录音和印刷走到数字空间与 AI。看原作，听录音，转动模型，把自己的判断做成一组能比较的作品。</p>
         <div class="hero-actions"><a class="btn" href="#/course?path=long">打开长课目录</a><a class="secondary" href="#/timeline">打开时间线</a></div>
       </div>
-      <figure class="hero-plate">
-        <img src="${show(hero?.path || "./media/wave.webp")}" alt="葛饰北斋木版画。近处卷起巨浪，浪花下露出远方的富士山。">
-        <figcaption><span>葛饰北斋《神奈川冲浪里》，约 1830–32</span><span>大都会艺术博物馆 · 公共领域</span></figcaption>
-      </figure>
+      <img class="hero-oil-image" src="../assets/cover-art/rain-bridge-1440.webp" srcset="../assets/cover-art/rain-bridge-720.webp 720w, ../assets/cover-art/rain-bridge-1440.webp 1440w" sizes="(max-width: 650px) calc(100vw - 30px), min(1280px, calc(100vw - 48px))" alt="" width="1440" height="960" fetchpriority="high">
     </section>
     <div class="metric-line"><div><strong>${longLessons.length}</strong><span>节${isComplete ? "完整" : "已扩写"}长课</span></div><div><strong>${Object.values(longIndex).reduce((n,l)=>n+l.figures,0)}</strong><span>项长课图版与媒体</span></div><div><strong>${demos.length}</strong><span>个互动实验</span></div></div>
     ${!isComplete ? `<p class="edition-note">扩编进度　${longLessons.length} / 86 节。课程目录中带学习时长的条目已经扩写。</p>` : ""}

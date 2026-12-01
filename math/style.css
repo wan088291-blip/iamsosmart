@@ -218,3 +218,23 @@ textarea { display: block; resize: vertical; }
   .site-header nav { gap: 14px; font-size: 15px; }
   .intro { padding-inline: 16px; }
 }
+
+.intro.intro-oil {
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(16px, 3.4vw, 55px);
+  padding: clamp(23px, 3.8vw, 63px);
+  background: #f0efe4;
+}
+.intro-oil h1 { color: #263d54; font-size: clamp(2.65rem, 6vw, 5.2rem); font-weight: 400; letter-spacing: .09em; }
+.intro-oil .intro-kicker { color: #754735; }
+.intro-art { min-width: 0; margin: 0; }
+.intro-art img { display: block; width: 100%; height: auto; aspect-ratio: 1.48; object-fit: cover; object-position: 56% 57%; }
+.intro-oil .intro-questions { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(13px, 3vw, 35px); }
+@media (max-width: 780px) {
+  .intro.intro-oil { grid-template-columns: 1fr; }
+  .intro-art img { aspect-ratio: 1.87; }
+}
+@media (max-width: 540px) {
+  .intro.intro-oil { padding-inline: 17px; }
+  .intro-oil .intro-questions { grid-template-columns: 1fr; gap: 0; }
+}

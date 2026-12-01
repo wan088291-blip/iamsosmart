@@ -119,14 +119,15 @@ function renderHome() {
   const saved = progress();
   const last = saved.last && index.get(saved.last.id);
   return `<div class="wrap home-page">
-    <section class="intro">
+    <section class="intro intro-oil" aria-labelledby="home-intro-title">
       <div class="intro-content">
         <p class="intro-kicker">从基础到建模与推断</p>
-        <h1>数学工作台</h1>
+        <h1 id="home-intro-title">数学工作台</h1>
         <p class="intro-line">把一个问题算一遍，换个条件，再看原来的结论还成不成立。</p>
         <div class="intro-actions"><a class="action" href="#/core">走一遍 ${core.length} 节主干</a><a class="text-action" href="${lessonHref("l04")}">试读最小二乘 <span aria-hidden="true">→</span></a></div>
         ${last ? `<p class="continue-link">上次读到 <a href="${escapeHtml(lessonHref(last.id, saved.last.section || ""))}">${escapeHtml(last.title)}</a></p>` : ""}
       </div>
+      <figure class="intro-art"><img src="../assets/cover-art/snow-ferry-1120.webp" srcset="../assets/cover-art/snow-ferry-640.webp 640w, ../assets/cover-art/snow-ferry-1120.webp 1120w" sizes="(max-width: 840px) calc(100vw - 72px), 45vw" alt="" width="1120" height="747" fetchpriority="high"></figure>
       <div class="intro-questions" aria-label="三种学习入口">
         <a href="#/core"><strong>主干通读</strong><span>从表示、近似和变化走到推断。</span></a>
         <a href="#/courses"><strong>完整目录</strong><span>按六个单元重读，查明先修。</span></a>

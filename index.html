@@ -34,13 +34,14 @@
     .nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; color: var(--muted); }
     .nav a:hover { color: var(--red); }
     main { margin-block: clamp(1.65rem, 4.3vw, 3.8rem) 3rem; }
-    .cover { display: grid; grid-template-columns: .95fr 1.05fr; min-height: 310px; overflow: clip; border: 1px solid var(--line); border-radius: 12px; background: var(--tint); }
-    .cover-copy { display: grid; align-content: center; justify-items: start; gap: .8rem; padding: clamp(1.5rem, 4.3vw, 3.8rem); }
+    .cover { position: relative; isolation: isolate; display: grid; min-height: clamp(365px, 43vw, 495px); align-content: start; overflow: hidden; background: #f1ded1; }
+    .cover-copy { display: grid; justify-items: center; gap: .65rem; padding: clamp(2rem, 4.6vw, 3.65rem) 1.2rem 0; text-align: center; }
     .cover .site-address { color: var(--red); font: italic 1.08rem/1.3 var(--latin); }
-    .cover h1 { font-size: clamp(3rem, 6vw, 5.2rem); letter-spacing: -.07em; line-height: 1.1; }
-    .cover p { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); }
-    .cover-image { position: relative; min-height: 100%; }
-    .cover-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; display: block; }
+    .cover h1 { font-size: clamp(3rem, 6vw, 5.15rem); font-weight: 400; letter-spacing: .11em; line-height: 1.12; color: #482f37; margin-inline-start: .11em; }
+    .cover p { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: #5f463d; }
+    .cover-image { position: absolute; inset: 30% 0 0; z-index: -1; }
+    .cover-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 76%; display: block; }
+    .cover-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #f1ded1 0%, #f1ded1f5 12%, #f1ded17a 36%, #f1ded100 56%); }
     .catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.7rem, 2.15vw, 1.65rem); margin-top: clamp(1rem, 3vw, 2.15rem); }
     .category { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: clamp(.9rem, 2.2vw, 1.65rem); scroll-margin-top: 1rem; }
     .category:target { border-color: var(--red); }
@@ -51,9 +52,11 @@
     .project-link { display: flex; align-items: center; min-height: 44px; padding-block: .45rem; color: var(--red); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .18em; }
     .project-link:hover { text-decoration-color: currentColor; }
     @media (max-width: 720px) {
-      .cover { grid-template-columns: 1fr; min-height: 0; }
-      .cover-copy { padding: 1.55rem; gap: .58rem; }
-      .cover-image { min-height: 0; aspect-ratio: 2.12; }
+      .cover { min-height: 355px; }
+      .cover-copy { padding: 1.95rem 1.1rem 0; gap: .58rem; }
+      .cover-image { inset-block-start: 35%; }
+      .cover-image img { object-position: 66% 75%; }
+      .cover-image::after { background: linear-gradient(180deg, #f1ded1 0%, #f1ded1ed 18%, #f1ded100 49%); }
       .catalog { grid-template-columns: 1fr; }
       .category { padding: 1.05rem 1.23rem; }
     }
@@ -63,7 +66,6 @@
       .nav { gap: .55rem; }
       .nav a { font-size: .89rem; }
       .cover h1 { font-size: clamp(2.32rem, 12vw, 3.2rem); }
-      .cover-image { aspect-ratio: 1.84; }
     }
   </style>
 </head>
@@ -88,7 +90,7 @@
           <p>学习项目、个人地图和顺手做的小工具。</p>
         </div>
         <figure class="cover-image">
-          <img src="cover.jpg" alt="阳光落在摊开的笔记本和深红色书册上" width="1536" height="1024">
+          <img src="assets/cover-art/flower-field-1440.webp" srcset="assets/cover-art/flower-field-720.webp 720w, assets/cover-art/flower-field-1440.webp 1440w" sizes="(max-width: 720px) calc(100vw - 36px), min(1170px, 91vw)" alt="" width="1440" height="960" fetchpriority="high">
         </figure>
       </section>
       <div class="catalog" aria-label="作品栏目">

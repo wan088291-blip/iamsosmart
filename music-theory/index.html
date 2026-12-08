@@ -1,0 +1,4098 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5EFD8">
+<meta name="description" content="零外部依赖的基础乐理声学互动工坊：十二平均律实时合成、示波与泛音频谱、键盘半音、节奏拍号、音程盲听、音阶构造与和弦进行。">
+<title>基础乐理实验室 · 声学与和声互动工坊</title>
+<style>
+  :root {
+    color-scheme: light;
+    /* 完全对齐 iamsosmart.me 全站古纸书卷色板 */
+    --nav: #F5EFD8;
+    --canvas: #E7D7B1;
+    --paper: #EFEFCC;
+    --sheet-light: #F9F4E3;
+    --sheet-soft: #F7F0D7;
+    --instrument-bg: #FAF5E5;
+    --tint: #EDE3C4;
+    --hover-bg: #EADDB8;
+    --ink: #3C3424;
+    --soft: #706343;
+    --accent: #8A0000;
+    --accent-hover: #6D0000;
+    --border: #D8CCA8;
+    --border-strong: #BFB088;
+    --line: 1.5px solid var(--border);
+    --radius: 25px;
+    --radius-md: 15px;
+    --radius-sm: 10px;
+    --top: 70px;
+    --gap: 25px;
+    --pad: 47px;
+
+    /* 乐理教学高对比度克制矿物功能色 */
+    --tonic: #24527A;
+    --tonic-bg: #E1EAF0;
+    --subdom: #2D6A4F;
+    --subdom-bg: #E2EEE6;
+    --dom: #9A6012;
+    --dom-bg: #F5E8CD;
+    --dis: #8A0000;
+    --dis-bg: #F5DFDC;
+    --purple: #68437C;
+    --purple-bg: #EBE3F0;
+
+    --serif: KaiTi, STKaiti, "Kaiti SC", "楷体", "Noto Serif CJK SC", "Songti SC", serif;
+    --latin: Georgia, "Times New Roman", serif;
+    --mono: Consolas, "Courier New", ui-monospace, monospace;
+
+    font: 16px/1.7 var(--serif);
+    color: var(--ink);
+    background: var(--canvas);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--top) + 16px); }
+  body { margin: 0; padding-top: var(--top); min-width: 0; background: var(--canvas); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--accent); }
+  button, input, select { font: inherit; color: inherit; }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .48; }
+  h1, h2, h3, p, figure { margin: 0; }
+  h1 { font-size: 32px; line-height: 1.25; font-weight: 700; letter-spacing: .035em; }
+  h2 { font-size: 20px; line-height: 1.35; font-weight: 700; }
+  h3 { font-size: 17px; line-height: 1.38; font-weight: 700; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .skip {
+    position: fixed; left: 15px; top: -200px; z-index: 30;
+    background: var(--paper); border: var(--line); padding: 8px 14px; border-radius: 10px;
+  }
+  .skip:focus { top: 10px; }
+
+  /* ================= 顶部固定导航栏（对齐主站 .top） ================= */
+  .top {
+    position: fixed; inset: 0 0 auto; height: var(--top); z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    background: var(--nav); border-bottom: var(--line);
+    padding: 0 clamp(14px, 2.8vw, 40px);
+  }
+
+  .brand-wrap {
+    display: flex; align-items: center; gap: 12px; min-width: 0;
+  }
+
+  .brand {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 20px; font-weight: 700; line-height: 1.1; white-space: nowrap;
+  }
+  .brand small {
+    display: block; color: var(--soft); font-size: 12.5px; font-weight: 400;
+    letter-spacing: .12em; margin-top: 4px;
+  }
+
+  .seal {
+    display: grid; place-items: center;
+    width: 38px; height: 38px; flex-shrink: 0;
+    border: 1.5px solid var(--accent); border-radius: 7px;
+    color: var(--accent); background: #FAF4E2;
+    font: 700 22px/1 var(--serif);
+  }
+
+  .top-actions {
+    display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
+  }
+
+  .control-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: var(--line); border-radius: 11px; background: var(--sheet-light);
+    padding: 4px 10px; font-size: 14px; white-space: nowrap;
+  }
+  .control-pill-label {
+    color: var(--soft); font-size: 13px;
+  }
+
+  .seg-group {
+    display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  }
+
+  .small, button.ctrl-btn {
+    border: var(--line); border-radius: 10px; background: var(--sheet-light);
+    padding: 5px 12px; font-size: 14px; line-height: 1.35;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .small:hover:not(:disabled), button.ctrl-btn:hover:not(:disabled) {
+    background: var(--hover-bg); border-color: var(--border-strong);
+  }
+
+  .seg-btn {
+    border: 1.5px solid transparent; border-radius: 8px;
+    background: transparent; color: var(--soft);
+    padding: 4px 10px; font-size: 14px; line-height: 1.35; white-space: nowrap;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .seg-btn:hover { background: var(--tint); color: var(--ink); }
+  .seg-btn.active {
+    background: var(--accent); border-color: var(--accent); color: #FFF8E6; font-weight: 700;
+  }
+
+  .primary, button.ctrl-btn.primary {
+    background: var(--accent); color: #FFF8E6; border-color: var(--accent); font-weight: 700;
+  }
+  .primary:hover:not(:disabled), button.ctrl-btn.primary:hover:not(:disabled) {
+    background: var(--accent-hover); border-color: var(--accent-hover); color: #FFF8E6;
+  }
+
+  .danger, button.ctrl-btn.danger {
+    background: var(--dis-bg); border-color: rgba(138, 0, 0, .45); color: var(--accent); font-weight: 700;
+  }
+  .danger:hover:not(:disabled), button.ctrl-btn.danger:hover:not(:disabled) {
+    background: var(--accent); border-color: var(--accent); color: #FFF8E6;
+  }
+
+  input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+  select {
+    background: var(--sheet-light); border: var(--line); border-radius: 9px; padding: 5px 10px; font-size: 14px;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--dom); flex-shrink: 0;
+  }
+  .status-dot.ready { background: var(--subdom); }
+
+  .home-link {
+    font-size: 14px; color: var(--soft); padding: 5px 8px; white-space: nowrap;
+    border-bottom: 1px solid transparent;
+  }
+  .home-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .mobile-only { display: none; }
+
+  /* ================= 双栏书卷工作台布局（21% 侧栏 + 25px 间距） ================= */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 21%) minmax(0, 1fr);
+    min-height: calc(100vh - var(--top));
+  }
+
+  .nav {
+    position: sticky; top: var(--top);
+    height: calc(100vh - var(--top)); align-self: start;
+    background: var(--nav); border-right: var(--line);
+    padding: 22px clamp(12px, 2vw, 28px) 28px;
+    overflow: auto; font-size: 14px; scrollbar-width: thin;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .nav-label {
+    color: var(--soft); font-size: 12.5px; letter-spacing: .14em;
+    margin: 4px 0 8px 10px;
+  }
+
+  .nav-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    width: 100%; text-align: left;
+    padding: 9px 11px; border: 0; border-left: 2.5px solid transparent;
+    border-radius: 0 11px 11px 0; background: transparent; color: var(--ink);
+    line-height: 1.4;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .nav-item:hover { background: var(--tint); }
+  .nav-item.active {
+    background: var(--hover-bg); border-left-color: var(--accent);
+    color: var(--accent); font-weight: 700;
+  }
+
+  .nav-num {
+    font-family: var(--latin); font-weight: 700; font-size: 13.5px;
+    color: #7E4D35; min-width: 20px; margin-top: 2px;
+  }
+  .nav-item.active .nav-num { color: var(--accent); }
+
+  .nav-text-title { display: block; font-size: 15px; }
+  .nav-text-sub {
+    display: block; font-size: 12.5px; color: var(--soft); font-weight: 400; margin-top: 1px;
+  }
+
+  .nav-divider {
+    border: 0; border-top: 1px solid var(--border); margin: 14px 6px 10px;
+  }
+
+  .nav-note {
+    margin-top: auto; padding: 12px 10px 4px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--soft); line-height: 1.65;
+  }
+  .nav-note code {
+    font-family: var(--mono); font-size: 12px; background: var(--tint);
+    padding: 1px 5px; border-radius: 5px; color: var(--ink);
+  }
+
+  main {
+    min-width: 0; padding: var(--gap);
+    display: flex; flex-direction: column; gap: var(--gap);
+  }
+
+  .stage-wrap {
+    width: 100%; max-width: 1180px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: var(--gap);
+  }
+
+  /* 经典古纸面板 .sheet（圆角 25px，内边距 47px，1.5px 边框） */
+  .sheet {
+    min-width: 0;
+    background: var(--paper); border: var(--line); border-radius: var(--radius);
+    padding: clamp(22px, 3.2vw, var(--pad));
+  }
+
+  .sheet-compact {
+    padding: 16px clamp(18px, 2.4vw, 28px);
+    border-radius: 20px;
+  }
+
+  /* ================= 常驻声学描记仪面板 ================= */
+  .scope-bar {
+    display: grid;
+    grid-template-columns: minmax(220px, 285px) minmax(0, 1fr) auto;
+    gap: 16px; align-items: center;
+    background: var(--sheet-light);
+  }
+
+  .scope-readout {
+    background: var(--instrument-bg); border: var(--line); border-radius: 14px;
+    padding: 10px 14px; min-height: 76px;
+    display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  }
+
+  .readout-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+
+  .readout-notes {
+    font-size: 17px; font-weight: 700; color: var(--accent);
+    font-family: var(--mono);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .readout-tag {
+    font-size: 12px; color: var(--soft); white-space: nowrap;
+  }
+
+  .readout-meta {
+    font-size: 13px; color: var(--soft); font-family: var(--mono);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .scope-canvas-wrap {
+    position: relative; height: 78px;
+    background: var(--instrument-bg); border: var(--line); border-radius: 14px;
+    overflow: hidden;
+  }
+
+  #scopeCanvas { width: 100%; height: 100%; display: block; }
+
+  .scope-mode-switch {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .scope-mode-switch button {
+    font-size: 13.5px; padding: 5px 12px;
+  }
+  .scope-mode-switch button.active {
+    background: var(--accent); border-color: var(--accent); color: #FFF8E6; font-weight: 700;
+  }
+
+  /* ================= 模块视图与原理说明头 ================= */
+  .module-view { display: none; flex-direction: column; gap: var(--gap); }
+  .module-view.active { display: flex; }
+
+  .module-intro {
+    background: linear-gradient(125deg, #F6F0D8 0%, var(--paper) 75%);
+    padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3.2vw, var(--pad));
+  }
+  .module-kicker {
+    color: var(--accent); font-size: 13.5px; letter-spacing: .14em; margin-bottom: 6px;
+  }
+  .module-intro h1 {
+    margin-bottom: 10px;
+  }
+  .module-intro p {
+    color: var(--soft); font-size: 16px; max-width: 68ch;
+  }
+  .module-intro strong { color: var(--ink); }
+
+  .panel-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 14px; margin-bottom: 18px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-title { margin: 0; font-size: 20px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  }
+  .control-label { font-size: 14px; color: var(--soft); white-space: nowrap; }
+
+  .pill-check {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sheet-light); border: var(--line); border-radius: 999px;
+    padding: 3px 12px; font-size: 14px; color: var(--soft);
+    cursor: pointer; user-select: none;
+  }
+  .pill-check input { margin: 0; accent-color: var(--accent); }
+  .pill-check.checked {
+    background: var(--hover-bg); border-color: var(--accent); color: var(--accent); font-weight: 700;
+  }
+
+  /* 语义色徽章（矿物淡底 + 清晰墨字） */
+  .badge {
+    display: inline-flex; align-items: center; padding: 1px 9px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    border: 1px solid transparent; line-height: 1.5;
+  }
+  .badge-tonic  { background: var(--tonic-bg);  color: var(--tonic);  border-color: rgba(36, 82, 122, .35); }
+  .badge-subdom { background: var(--subdom-bg); color: var(--subdom); border-color: rgba(45, 106, 79, .35); }
+  .badge-dom    { background: var(--dom-bg);    color: var(--dom);    border-color: rgba(154, 96, 18, .38); }
+  .badge-dis    { background: var(--dis-bg);    color: var(--dis);    border-color: rgba(138, 0, 0, .35); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(104, 67, 124, .35); }
+
+  /* ================= 精密 2 八度钢琴键盘（古纸象牙与乌木质感） ================= */
+  .piano-stage { position: relative; padding-top: 6px; user-select: none; }
+  .piano-stage.has-arcs { padding-top: 68px; }
+
+  .piano-arc-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 72px;
+    pointer-events: none; overflow: visible; z-index: 6;
+  }
+
+  .piano-keyboard {
+    position: relative; width: 100%; height: 222px;
+    background: #D8CBA7; border: 1.5px solid var(--border-strong);
+    border-radius: 14px; padding: 7px; overflow: hidden;
+  }
+  .piano-keyboard.compact { height: 164px; }
+
+  .piano-inner { position: relative; width: 100%; height: 100%; }
+  .white-keys { display: flex; width: 100%; height: 100%; position: relative; z-index: 1; }
+  .black-keys {
+    position: absolute; top: 0; left: 0; width: 100%; height: 61%;
+    z-index: 3; pointer-events: none;
+  }
+
+  .piano-key {
+    position: relative; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding-bottom: 8px; touch-action: none;
+    transition: background-color 80ms ease, box-shadow 80ms ease;
+  }
+
+  .white-key {
+    flex: 1 1 0; height: 100%;
+    background: linear-gradient(180deg, #FFFDF6 0%, #F4ECD6 100%);
+    border: 1px solid #C0B18A; border-top: none;
+    border-radius: 0 0 7px 7px; color: var(--ink);
+  }
+  .white-key:hover { background: linear-gradient(180deg, #FFFFFF 0%, #F9F2DF 100%); }
+
+  .black-key {
+    position: absolute; top: 0; height: 100%; pointer-events: auto; z-index: 4;
+    background: linear-gradient(180deg, #43392D 0%, #2B241C 78%, #1F1913 100%);
+    border: 1px solid #1A1510; border-top: none;
+    border-radius: 0 0 6px 6px; color: #F5ECD6;
+    box-shadow: 0 4px 8px rgba(45, 35, 20, .35), inset 0 -2px 3px rgba(255, 248, 224, .1);
+    padding-bottom: 6px;
+  }
+  .black-key:hover { background: linear-gradient(180deg, #544739 0%, #372E24 80%, #261F17 100%); }
+
+  /* 琴键状态高亮 */
+  .white-key.pressed, .white-key.hl-active {
+    background: linear-gradient(180deg, #A93226 0%, #8A0000 100%); color: #FFF8E6;
+  }
+  .black-key.pressed, .black-key.hl-active {
+    background: linear-gradient(180deg, #B22222 0%, #7B0000 100%); color: #FFF8E6;
+  }
+
+  .white-key.hl-root {
+    background: linear-gradient(180deg, #4779A5 0%, #24527A 100%); color: #FFFBF0;
+  }
+  .black-key.hl-root {
+    background: linear-gradient(180deg, #3A6C96 0%, #1D4365 100%); color: #FFFBF0;
+  }
+
+  .white-key.hl-green {
+    background: linear-gradient(180deg, #589678 0%, #2D6A4F 100%); color: #FFFBF0;
+  }
+  .black-key.hl-green {
+    background: linear-gradient(180deg, #3F8061 0%, #23533D 100%); color: #FFFBF0;
+  }
+
+  .white-key.hl-amber {
+    background: linear-gradient(180deg, #E2B45E 0%, #BA7E1E 100%); color: #261B0A;
+  }
+  .black-key.hl-amber {
+    background: linear-gradient(180deg, #C78D2B 0%, #8F5B0D 100%); color: #FFFBF0;
+  }
+
+  .white-key.hl-red {
+    background: linear-gradient(180deg, #C04A3E 0%, #8A0000 100%); color: #FFF8E6;
+  }
+  .black-key.hl-red {
+    background: linear-gradient(180deg, #A82E22 0%, #6E0000 100%); color: #FFF8E6;
+  }
+
+  .white-key.hl-range {
+    background: linear-gradient(180deg, #E9EEF1 0%, #D5E2EA 100%);
+  }
+  .black-key.hl-range {
+    background: linear-gradient(180deg, #526473 0%, #374654 100%);
+  }
+
+  .key-labels {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    line-height: 1.15; pointer-events: none; text-align: center; width: 100%; padding: 0 2px;
+  }
+  .key-name { font-size: 12.5px; font-weight: 700; font-family: var(--mono); }
+  .black-key .key-name { font-size: 9.5px; line-height: 1.15; }
+  .key-solfege { font-size: 11px; font-weight: 700; font-family: var(--latin); opacity: .9; }
+  .black-key .key-solfege { font-size: 8.5px; }
+  .key-jianpu { font-size: 11.5px; font-weight: 700; font-family: var(--mono); }
+  .black-key .key-jianpu { font-size: 9px; }
+  .key-freq { font-size: 9.5px; font-family: var(--mono); opacity: .78; }
+  .black-key .key-freq { font-size: 8px; }
+
+  .key-kbd {
+    position: absolute; top: 7px; font-size: 10px; font-family: var(--mono); font-weight: 700;
+    padding: 0 4px; border-radius: 4px;
+    background: rgba(60, 52, 36, .11); color: var(--soft); pointer-events: none;
+  }
+  .black-key .key-kbd {
+    top: 6px; background: rgba(255, 248, 224, .16); color: #EADDB8;
+  }
+
+  .key-degree-tag {
+    position: absolute; top: 6px; padding: 1px 5px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700;
+    background: rgba(255, 250, 236, .92); color: var(--ink);
+    border: 1px solid rgba(60, 52, 36, .22); pointer-events: none;
+  }
+
+  .measure-result-box {
+    margin-top: 16px; background: var(--sheet-light); border: var(--line);
+    border-radius: var(--radius-md); padding: 14px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .measure-stat {
+    font-size: 17px; font-weight: 700; color: var(--ink);
+  }
+  .natural-semi-alert {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 10px;
+    background: var(--dis-bg); border: 1.5px solid rgba(138, 0, 0, .42);
+    color: var(--accent); font-size: 14px; font-weight: 700;
+  }
+
+  /* ================= 模块 2：泛音列调音台 & 协和波形 ================= */
+  .harmonics-mixer {
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+
+  .harmonic-strip {
+    background: var(--sheet-light); border: var(--line); border-radius: var(--radius-md);
+    padding: 10px 7px; display: flex; flex-direction: column; align-items: center;
+    gap: 6px; text-align: center;
+  }
+  .harmonic-strip.is-active { border-color: var(--tonic); background: #FCF8EA; }
+  .harmonic-strip.has-detune { border-color: rgba(138, 0, 0, .55); }
+
+  .harmonic-num { font-size: 12.5px; font-weight: 700; font-family: var(--mono); color: var(--tonic); }
+  .harmonic-note { font-size: 15px; font-weight: 700; font-family: var(--latin); }
+  .harmonic-freq { font-size: 11.5px; font-family: var(--mono); color: var(--soft); }
+  .harmonic-cents {
+    font-size: 11px; font-family: var(--mono); padding: 1px 6px; border-radius: 6px;
+    background: var(--tint); color: var(--soft);
+  }
+  .harmonic-cents.mild { background: var(--dom-bg); color: var(--dom); font-weight: 700; }
+  .harmonic-cents.warn { background: var(--dis-bg); color: var(--accent); font-weight: 700; }
+
+  .fader-wrap { height: 116px; display: flex; align-items: center; justify-content: center; width: 100%; }
+  .fader-vertical {
+    writing-mode: bt-lr; -webkit-appearance: slider-vertical; appearance: slider-vertical;
+    width: 24px; height: 108px;
+  }
+  .harmonic-val { font-size: 11.5px; font-family: var(--mono); color: var(--soft); }
+  .harmonic-toggle {
+    width: 100%; font-size: 13px; padding: 3px 6px;
+    border: var(--line); border-radius: 8px; background: var(--nav);
+  }
+  .harmonic-toggle.on {
+    background: var(--subdom-bg); border-color: var(--subdom); color: var(--subdom); font-weight: 700;
+  }
+
+  .harmonic-notes-callout {
+    margin-top: 16px; padding: 12px 16px;
+    border-left: 3px solid var(--accent); background: var(--sheet-soft);
+    border-radius: 0 12px 12px 0; font-size: 14.5px; color: var(--ink);
+  }
+
+  .consonance-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+  }
+  .consonance-btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    padding: 11px 12px; text-align: left;
+    border: var(--line); border-radius: var(--radius-md); background: var(--sheet-light);
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .consonance-btn:hover { background: var(--hover-bg); border-color: var(--border-strong); }
+  .consonance-btn.playing {
+    border-color: var(--accent); background: #FCF6E2; box-shadow: 0 0 0 2px rgba(138, 0, 0, .2);
+  }
+  .consonance-ratio { font-family: var(--mono); font-size: 16px; font-weight: 700; }
+
+  .wave-compare-box {
+    background: var(--instrument-bg); border: var(--line); border-radius: var(--radius-md); padding: 12px;
+  }
+  #consonanceCanvas { width: 100%; height: 170px; display: block; }
+  .wave-caption {
+    margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border);
+    font-size: 14.5px; color: var(--soft);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+
+  /* ================= 模块 3：音符时值、节拍器与节奏对比 ================= */
+  .duration-ruler {
+    display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; margin-bottom: 8px;
+  }
+  .ruler-beats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    font-size: 13px; color: var(--soft);
+  }
+  .ruler-beats span { border-left: 1.5px solid var(--border-strong); padding-left: 7px; }
+
+  .duration-list { display: flex; flex-direction: column; gap: 9px; }
+  .duration-row {
+    display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center;
+    background: var(--sheet-light); border: var(--line); border-radius: var(--radius-md);
+    padding: 9px 13px; cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .duration-row:hover { background: var(--hover-bg); border-color: var(--border-strong); }
+  .duration-row.playing { border-color: var(--accent); background: #FCF6E2; }
+
+  .duration-meta { display: flex; flex-direction: column; gap: 1px; }
+  .duration-name { font-weight: 700; font-size: 15.5px; }
+  .duration-beats { font-size: 12.5px; color: var(--soft); }
+
+  .duration-track {
+    position: relative; height: 38px; background: var(--tint);
+    border: 1px solid var(--border); border-radius: 9px;
+    display: flex; gap: 3px; padding: 3px; overflow: hidden;
+  }
+  .duration-seg {
+    height: 100%; border-radius: 6px;
+    background: var(--tonic-bg); border: 1.5px solid rgba(36, 82, 122, .45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-family: var(--mono); font-weight: 700; color: var(--tonic);
+    transition: background-color 70ms ease, color 70ms ease;
+  }
+  .duration-seg.secondary {
+    background: var(--sheet-light); border-color: var(--border-strong); color: var(--soft);
+  }
+  .duration-seg.lit {
+    background: var(--accent); border-color: var(--accent); color: #FFF8E6;
+  }
+  .duration-seg.secondary.lit {
+    background: var(--subdom); border-color: var(--subdom); color: #FFF8E6;
+  }
+
+  .meter-grid { display: flex; gap: 12px; margin-top: 14px; }
+  .beat-cell {
+    flex: 1; background: var(--sheet-light); border: var(--line); border-radius: var(--radius-md);
+    padding: 14px 8px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    transition: transform 80ms ease, background-color 80ms ease, border-color 80ms ease;
+  }
+  .beat-bar { width: 26px; border-radius: 4px; background: var(--border-strong); }
+  .beat-cell.strong .beat-bar { height: 28px; background: var(--accent); }
+  .beat-cell.substrong .beat-bar { height: 19px; background: var(--tonic); }
+  .beat-cell.weak .beat-bar { height: 11px; background: #A39472; }
+
+  .beat-cell.lit { transform: translateY(-2px); border-color: var(--accent); }
+  .beat-cell.strong.lit { background: var(--dis-bg); border-color: var(--accent); }
+  .beat-cell.substrong.lit { background: var(--tonic-bg); border-color: var(--tonic); }
+  .beat-cell.weak.lit { background: var(--hover-bg); border-color: var(--dom); }
+
+  .rhythm-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rhythm-compare-card {
+    background: var(--sheet-light); border: var(--line); border-radius: var(--radius-md);
+    padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .pattern-visual {
+    display: grid; gap: 5px; background: var(--tint);
+    border: 1px solid var(--border); padding: 8px; border-radius: 10px;
+  }
+  .pattern-step {
+    height: 32px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--sheet-light); color: var(--soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-family: var(--mono);
+  }
+  .pattern-step.hit {
+    background: var(--tonic-bg); border-color: rgba(36, 82, 122, .45); color: var(--tonic); font-weight: 700;
+  }
+  .pattern-step.syncopated {
+    background: var(--dom-bg); border-color: rgba(154, 96, 18, .55); color: var(--dom); font-weight: 700;
+  }
+  .pattern-step.lit {
+    background: var(--accent); border-color: var(--accent); color: #FFF8E6;
+  }
+  .pattern-step.syncopated.lit {
+    background: var(--accent); border-color: var(--accent); color: #FFF8E6;
+  }
+
+  /* ================= 模块 4：全套音程卡片与盲听测验 ================= */
+  .interval-cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 11px;
+  }
+  .interval-card {
+    background: var(--sheet-light); border: var(--line); border-radius: var(--radius-md);
+    padding: 11px 13px; text-align: left;
+    display: flex; flex-direction: column; gap: 5px;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .interval-card:hover { background: var(--hover-bg); border-color: var(--border-strong); }
+  .interval-card.selected {
+    border-color: var(--accent); background: #FCF6E2; box-shadow: 0 0 0 1.5px var(--accent);
+  }
+  .interval-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .interval-name { font-size: 16px; font-weight: 700; }
+  .interval-desc { font-size: 13.5px; color: var(--soft); line-height: 1.5; }
+
+  .quiz-box {
+    background: var(--sheet-light); border: var(--line); border-radius: var(--radius);
+    padding: clamp(20px, 2.8vw, 32px) clamp(22px, 3.2vw, var(--pad));
+  }
+  .quiz-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-opt-btn {
+    padding: 7px 14px; font-size: 14.5px; font-weight: 700;
+    border: var(--line); border-radius: 10px; background: var(--paper);
+  }
+  .quiz-opt-btn:hover { background: var(--hover-bg); border-color: var(--accent); }
+  .quiz-opt-btn.correct { background: var(--subdom); border-color: var(--subdom); color: #FFFBF0; }
+  .quiz-opt-btn.wrong { background: var(--accent); border-color: var(--accent); color: #FFF8E6; }
+
+  .quiz-stats {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    font-family: var(--mono); font-size: 13.5px; color: var(--soft);
+  }
+
+  /* ================= 模块 5：音阶与调性构造器 ================= */
+  .note-picker-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .note-pick-btn {
+    min-width: 50px; padding: 5px 9px; font-family: var(--mono); font-weight: 700; font-size: 13.5px;
+    border: var(--line); border-radius: 9px; background: var(--sheet-light);
+  }
+  .note-pick-btn:hover { background: var(--hover-bg); }
+  .note-pick-btn.active { background: var(--accent); border-color: var(--accent); color: #FFF8E6; }
+
+  .scale-info-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin: 14px 0;
+  }
+  .info-tile {
+    background: var(--sheet-light); border: var(--line); border-radius: var(--radius-md); padding: 11px 14px;
+  }
+  .info-tile-label { font-size: 12.5px; color: var(--soft); margin-bottom: 3px; }
+  .info-tile-val { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+
+  .compare-banner {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .compare-explain {
+    width: 100%; font-size: 14.5px; color: var(--ink);
+    background: var(--sheet-light); border-left: 3px solid var(--accent);
+    padding: 9px 14px; border-radius: 0 10px 10px 0; display: none;
+  }
+  .compare-explain.visible { display: block; }
+
+  /* ================= 模块 6：和弦解剖与经典进行 ================= */
+  .chord-readout-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin: 14px 0; padding: 12px 16px;
+    background: var(--sheet-light); border: var(--line); border-radius: var(--radius-md);
+  }
+  .chord-big-name {
+    font-size: 24px; font-weight: 700; font-family: var(--latin); color: var(--accent); min-width: 84px;
+  }
+
+  .diatonic-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  .diatonic-card {
+    background: var(--sheet-light); border: var(--line); border-top: 4px solid var(--tonic);
+    border-radius: var(--radius-md); padding: 12px 8px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: transform 100ms ease, background-color 120ms ease, border-color 120ms ease;
+  }
+  .diatonic-card:hover { background: var(--hover-bg); transform: translateY(-2px); }
+  .diatonic-card.func-T { border-top-color: var(--tonic); }
+  .diatonic-card.func-S { border-top-color: var(--subdom); }
+  .diatonic-card.func-D { border-top-color: var(--dom); }
+  .diatonic-card.func-D-dim { border-top-color: var(--accent); }
+
+  .diatonic-card.playing { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--tonic); background: var(--tonic-bg); }
+  .diatonic-card.func-S.playing { box-shadow: 0 0 0 2px var(--subdom); background: var(--subdom-bg); }
+  .diatonic-card.func-D.playing { box-shadow: 0 0 0 2px var(--dom); background: var(--dom-bg); }
+  .diatonic-card.func-D-dim.playing { box-shadow: 0 0 0 2px var(--accent); background: var(--dis-bg); }
+
+  .diatonic-roman { font-size: 13px; font-family: var(--latin); color: var(--soft); }
+  .diatonic-symbol { font-size: 19px; font-weight: 700; font-family: var(--latin); }
+  .diatonic-notes { font-size: 12px; font-family: var(--mono); color: var(--soft); }
+
+  .prog-steps-track { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+  .prog-step-pill {
+    flex: 1 1 88px; background: var(--sheet-light); border: var(--line);
+    border-radius: var(--radius-md); padding: 10px 8px; text-align: center;
+    display: flex; flex-direction: column; gap: 2px;
+    transition: all 120ms ease;
+  }
+  .prog-step-pill.active { transform: translateY(-2px); }
+  .prog-step-pill.func-T.active { background: var(--tonic); border-color: var(--tonic); color: #FFFBF0; }
+  .prog-step-pill.func-S.active { background: var(--subdom); border-color: var(--subdom); color: #FFFBF0; }
+  .prog-step-pill.func-D.active { background: var(--dom); border-color: var(--dom); color: #FFFBF0; }
+
+  .emotion-arc-bar {
+    margin-top: 16px; background: var(--sheet-light); border: var(--line);
+    border-radius: var(--radius-md); padding: 13px 16px;
+  }
+  .emotion-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 10px; }
+  .emotion-stage {
+    padding: 9px 10px; border-radius: 10px;
+    background: var(--paper); border: var(--line);
+    text-align: center; font-size: 14px; color: var(--soft);
+    transition: all 120ms ease;
+  }
+  .emotion-stage.active-home    { background: var(--tonic-bg);  border-color: var(--tonic);  color: var(--tonic);  font-weight: 700; }
+  .emotion-stage.active-away    { background: var(--subdom-bg); border-color: var(--subdom); color: var(--subdom); font-weight: 700; }
+  .emotion-stage.active-tension { background: var(--dom-bg);    border-color: var(--dom);    color: var(--dom);    font-weight: 700; }
+  .emotion-stage.active-return  { background: var(--dis-bg);    border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+  /* ================= 响应式窄屏适配（对齐主站断点） ================= */
+  @media (max-width: 1120px) {
+    .control-pill.vol-group, .control-pill.status-group { display: none; }
+    .scope-bar { grid-template-columns: 1fr; }
+    .scope-mode-switch { flex-direction: row; }
+    .harmonics-mixer { grid-template-columns: repeat(4, 1fr); }
+    .consonance-grid { grid-template-columns: repeat(2, 1fr); }
+    .diatonic-grid { grid-template-columns: repeat(4, 1fr); }
+    .rhythm-compare-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 880px) {
+    :root { --top: 62px; }
+    .mobile-only { display: inline-flex; }
+    .top { padding: 0 12px; gap: 8px; }
+    .seal { display: none; }
+    .brand { font-size: 17px; }
+    .brand small { display: none; }
+    .home-link { display: none; }
+    .layout { display: block; }
+    .nav {
+      display: none; position: fixed; z-index: 19; top: var(--top); left: 0;
+      width: min(300px, 86vw); height: calc(100dvh - var(--top));
+      box-shadow: 16px 0 32px rgba(60, 52, 36, .22);
+    }
+    .nav.open { display: flex; }
+    main { padding: 14px; }
+    .sheet { border-radius: 20px; padding: 18px; }
+    h1 { font-size: 26px; }
+    .duration-ruler, .duration-row { grid-template-columns: 1fr; }
+    .emotion-stages { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 540px) {
+    .control-pill .control-pill-label { display: none; }
+    .seg-btn { padding: 3px 7px; font-size: 13px; }
+    .harmonics-mixer { grid-template-columns: repeat(2, 1fr); }
+    .diatonic-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#mainStage">跳到主要内容</a>
+
+<!-- 顶部导航与全局音频控制台（对齐主站奶油古纸与朱红印章风格） -->
+<header class="top">
+  <div class="brand-wrap">
+    <button type="button" class="small mobile-only" id="mobileNavBtn" aria-expanded="false" aria-controls="sidebar">目录</button>
+    <a class="brand" href="#m1" id="brandHomeLink">
+      <span class="seal" aria-hidden="true">乐</span>
+      <span>基础乐理实验室<small>声学与和声互动工坊</small></span>
+    </a>
+  </div>
+
+  <div class="top-actions">
+    <div class="control-pill" title="全局实时合成音色">
+      <span class="control-pill-label">音色</span>
+      <div class="seg-group" id="timbreSelector">
+        <button type="button" class="seg-btn active" data-timbre="epiano">电钢琴</button>
+        <button type="button" class="seg-btn" data-timbre="sine">正弦波</button>
+        <button type="button" class="seg-btn" data-timbre="pluck">拨弦</button>
+      </div>
+    </div>
+
+    <div class="control-pill vol-group">
+      <span class="control-pill-label">音量</span>
+      <input type="range" id="masterVolume" min="0" max="100" value="72" style="width:76px;" aria-label="总音量">
+      <span id="masterVolumeVal" style="font-family:var(--mono);font-size:12.5px;color:var(--soft);min-width:32px;">72%</span>
+    </div>
+
+    <div class="control-pill status-group" id="audioStatusBadge" title="首次点击任意按钮后自动启用 Web Audio 合成引擎">
+      <span class="status-dot" id="audioStatusDot"></span>
+      <span id="audioStatusText" style="font-size:13px;color:var(--soft);">待发声</span>
+    </div>
+
+    <button type="button" class="small danger" id="panicStopBtn" title="快捷键 Esc">停止发声</button>
+    <a class="home-link" href="../#projects">个人主页 ↗</a>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- 左侧目录导航（21% 宽，完全对齐主站目录结构） -->
+  <nav class="nav" id="sidebar" aria-label="乐理模块目录">
+    <div class="nav-label">六大互动模块</div>
+    <button type="button" class="nav-item active" data-module="m1">
+      <span class="nav-num">01</span>
+      <span>
+        <span class="nav-text-title">键盘、音名与半音</span>
+        <span class="nav-text-sub">2 八度键盘 · 天然半音测量</span>
+      </span>
+    </button>
+    <button type="button" class="nav-item" data-module="m2">
+      <span class="nav-num">02</span>
+      <span>
+        <span class="nav-text-title">泛音列与协和直觉</span>
+        <span class="nav-text-sub">1~8 泛音叠加 · 拍频对比</span>
+      </span>
+    </button>
+    <button type="button" class="nav-item" data-module="m3">
+      <span class="nav-num">03</span>
+      <span>
+        <span class="nav-text-title">时值、节拍与切分</span>
+        <span class="nav-text-sub">比例墙 · 拍号 · 三连音</span>
+      </span>
+    </button>
+    <button type="button" class="nav-item" data-module="m4">
+      <span class="nav-num">04</span>
+      <span>
+        <span class="nav-text-title">全套音程与盲听</span>
+        <span class="nav-text-sub">0~12 半音卡片 · 听辨测验</span>
+      </span>
+    </button>
+    <button type="button" class="nav-item" data-module="m5">
+      <span class="nav-num">05</span>
+      <span>
+        <span class="nav-text-title">音阶与调性构造</span>
+        <span class="nav-text-sub">大小调 · 五声 · 步长连线</span>
+      </span>
+    </button>
+    <button type="button" class="nav-item" data-module="m6">
+      <span class="nav-num">06</span>
+      <span>
+        <span class="nav-text-title">和弦与经典进行</span>
+        <span class="nav-text-sub">转位解剖 · 功能进行循环</span>
+      </span>
+    </button>
+
+    <div class="nav-note">
+      十二平均律实时合成（A4 = 440 Hz），无需联网或外部音频文件。<br>
+      按 <code>Esc</code> 可随时中止全部持续音与节奏循环。
+    </div>
+  </nav>
+
+  <!-- 右侧画布主工作区 -->
+  <main id="mainStage" tabindex="-1">
+    <div class="stage-wrap">
+      <!-- 常驻声学描记仪与频率读数条 -->
+      <section class="sheet sheet-compact scope-bar" aria-label="实时声学可视化面板">
+        <div class="scope-readout">
+          <div class="readout-head">
+            <span class="readout-notes" id="readoutNote">等待发声…</span>
+            <span class="readout-tag" id="readoutTimbre">电钢琴 · 12-TET</span>
+          </div>
+          <div class="readout-meta" id="readoutMeta">MIDI: — | 频率: — Hz</div>
+        </div>
+        <div class="scope-canvas-wrap">
+          <canvas id="scopeCanvas"></canvas>
+        </div>
+        <div class="scope-mode-switch" id="scopeModeSwitch">
+          <button type="button" class="small active" data-mode="wave">实时波形</button>
+          <button type="button" class="small" data-mode="spectrum">频谱 / 泛音</button>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 1 ==================== -->
+      <section class="module-view active" id="view-m1">
+        <header class="sheet module-intro">
+          <div class="module-kicker">第一讲 · 音高坐标与键盘骨架</div>
+          <h1>键盘、音名、唱名与半音/全音</h1>
+          <p>
+            现代钢琴把一个八度均匀切分为 12 个最小音高台阶，称作“半音”；相邻任意两键（不论黑白）都相差 1 个半音，2 个半音合为 1 个全音。白键之间并非都夹着黑键：<strong>E–F</strong> 与 <strong>B–C</strong> 之间没有黑键，天生只差 1 个半音，称为“天然半音”。
+          </p>
+        </header>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">C3 – C5 交互钢琴键盘（支持鼠标点击与电脑键盘弹奏）</h2>
+            <div class="toolbar">
+              <div class="seg-group" id="m1ModeSwitch">
+                <button type="button" class="seg-btn active" data-m1mode="play">自由弹奏</button>
+                <button type="button" class="seg-btn" data-m1mode="measure">半音距离测量模式</button>
+              </div>
+              <button type="button" class="ctrl-btn" id="m1HighlightNaturalBtn">高亮 E–F / B–C 天然半音</button>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:14px;">
+            <span class="control-label">琴键标注：</span>
+            <label class="pill-check checked"><input type="checkbox" id="lblNoteName" checked>音名 (C D E)</label>
+            <label class="pill-check checked"><input type="checkbox" id="lblSolfege" checked>固定唱名 (Do Re Mi)</label>
+            <label class="pill-check"><input type="checkbox" id="lblJianpu">简谱 (1 2 3)</label>
+            <label class="pill-check"><input type="checkbox" id="lblFreq">精确频率 (Hz)</label>
+            <label class="pill-check checked"><input type="checkbox" id="lblKbd" checked>电脑键位提示</label>
+          </div>
+
+          <div class="piano-stage has-arcs" id="m1PianoStage">
+            <svg class="piano-arc-overlay" id="m1ArcSvg"></svg>
+            <div class="piano-keyboard" id="m1Keyboard"></div>
+          </div>
+
+          <div class="measure-result-box" id="m1MeasureBox">
+            <div>
+              <div style="font-size:13.5px;color:var(--soft);margin-bottom:3px;" id="m1MeasureHint">
+                自由弹奏提示：鼠标点击，或按电脑键盘下排 Z~M（C3–B3）与上排 Q~I（C4–C5）弹奏；黑键用 S/D/G/H/J 与 2/3/5/6/7。
+              </div>
+              <div class="measure-stat" id="m1MeasureStat">已就绪：点击任意琴键试听</div>
+            </div>
+            <div id="m1NaturalBadgeArea"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 2 ==================== -->
+      <section class="module-view" id="view-m2">
+        <header class="sheet module-intro">
+          <div class="module-kicker">第二讲 · 物理声学与听觉根源</div>
+          <h1>泛音列与“协和 vs. 不协和”声学直觉实验室</h1>
+          <p>
+            真实琴弦振动时，除了决定音高的“基音”（1 号），还会同时产生 2 倍、3 倍、4 倍……整数倍频率的“泛音”，它们的强弱比例直接塑造了乐器音色。两个音同时发声时，频率比越简单（如 2:1、3:2），波形周期越平稳协和；频率过于接近则会出现刺耳的“拍频”颤动。
+          </p>
+        </header>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">泛音叠加器（以 C3 = 130.81 Hz 为 1 号基音）</h2>
+            <div class="toolbar">
+              <button type="button" class="ctrl-btn primary" id="droneToggleBtn">▶ 持续发声</button>
+              <button type="button" class="ctrl-btn" data-hpreset="fundamental">仅基音(正弦)</button>
+              <button type="button" class="ctrl-btn" data-hpreset="warm">温暖电钢感</button>
+              <button type="button" class="ctrl-btn" data-hpreset="bright">明亮弦乐感</button>
+              <button type="button" class="ctrl-btn" data-hpreset="clarinet">单簧管(仅奇次)</button>
+              <button type="button" class="ctrl-btn" id="m2SwitchSpectrumBtn">顶部切到频谱</button>
+            </div>
+          </div>
+
+          <div class="harmonics-mixer" id="harmonicsMixer"></div>
+
+          <div class="harmonic-notes-callout">
+            <strong>声学注记（自然泛音与现代钢琴的音高偏差）：</strong>
+            琴弦自然振动的泛音是严格整数倍频率，而现代钢琴使用“十二平均律”把八度均分 12 份。两者并不完全重合：
+            <strong>5 号泛音（E5）</strong>比钢琴键略低 <strong>-14 音分</strong>（听感更纯净）；
+            <strong>7 号泛音（近 Bb5）</strong>偏低达 <strong style="color:var(--accent);">−31 音分</strong>（低了近 1/3 个半音），现代钢琴无法直接弹出这枚“自然七度”，拉高 7 号推子即可听见奇特的微暗色彩。
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">协和度 A/B 一键对比实验室（纯正弦双音与叠加波形）</h2>
+            <div class="toolbar">
+              <span class="control-label">点击卡片持续试听 2.8 秒，直接切换另一张即可 A/B 对比</span>
+              <button type="button" class="ctrl-btn" id="m2StopConsonanceBtn">停止试听</button>
+            </div>
+          </div>
+
+          <div class="consonance-grid" id="consonanceGrid"></div>
+
+          <div class="wave-compare-box">
+            <canvas id="consonanceCanvas"></canvas>
+            <div class="wave-caption" id="consonanceCaption">
+              <span>提示：点击上方任意协和度卡片，观察低音波、高音波与下方合成波形的周期对齐及拍频颤动。</span>
+              <span style="font-family:var(--mono);color:var(--tonic);">基准音 C4 = 261.63 Hz</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 3 ==================== -->
+      <section class="module-view" id="view-m3">
+        <header class="sheet module-intro">
+          <div class="module-kicker">第三讲 · 时间切割与律动骨架</div>
+          <h1>音符时值、节拍器与切分/三连音</h1>
+          <p>
+            音符时值规定每个音唱多久：在常见的 4/4 拍中以四分音符为 1 拍，其余时值呈严格的 2 倍分割关系，附点则把原音符延长自身的一半。拍号界定每小节的强弱循环，而切分音与三连音通过打破均匀网格，带来摇摆与推进感。
+          </p>
+        </header>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">4/4 小节音符时值比例墙（点击任意一行配合底鼓试听）</h2>
+            <div class="toolbar">
+              <span class="control-label">演示速度</span>
+              <input type="range" id="m3BpmSlider" min="60" max="160" value="96" style="width:120px;">
+              <span id="m3BpmVal" style="font-family:var(--mono);font-weight:700;min-width:64px;">96 BPM</span>
+              <button type="button" class="ctrl-btn" id="m3StopBtn">■ 停止节奏</button>
+            </div>
+          </div>
+
+          <div class="duration-ruler">
+            <div style="font-size:13px;color:var(--soft);padding-left:6px;">音符名称 / 时值拍数</div>
+            <div class="ruler-beats">
+              <span>第 1 拍（强）</span>
+              <span>第 2 拍（弱）</span>
+              <span>第 3 拍（次强）</span>
+              <span>第 4 拍（弱）</span>
+            </div>
+          </div>
+
+          <div class="duration-list" id="durationList"></div>
+        </div>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">交互式拍号节拍器（强 / 次强 / 弱音色区分）</h2>
+            <div class="toolbar">
+              <div class="seg-group" id="meterSelector">
+                <button type="button" class="seg-btn active" data-meter="4/4">4/4 拍</button>
+                <button type="button" class="seg-btn" data-meter="3/4">3/4 拍</button>
+                <button type="button" class="seg-btn" data-meter="6/8">6/8 拍</button>
+              </div>
+              <button type="button" class="ctrl-btn primary" id="metronomeToggleBtn">▶ 启动节拍器</button>
+            </div>
+          </div>
+
+          <div id="meterDesc" style="font-size:15px;color:var(--soft);">
+            4/4 拍：每小节 4 拍，强弱规律为“强 - 弱 - 次强 - 弱”，流行、摇滚与古典最常见。
+          </div>
+          <div class="meter-grid" id="meterGrid"></div>
+        </div>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">一键节奏型对比示范</h2>
+            <span class="control-label">在相同底鼓速度下对比重音移位与拍内均分</span>
+          </div>
+
+          <div class="rhythm-compare-grid">
+            <div class="rhythm-compare-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>对比 1：常规四分 vs. 切分音节奏</strong>
+                <div class="seg-group">
+                  <button type="button" class="ctrl-btn" id="btnStraight4">▶ 常规四分</button>
+                  <button type="button" class="ctrl-btn" id="btnSyncopated">▶ 切分音节奏</button>
+                </div>
+              </div>
+              <div style="font-size:14px;color:var(--soft);">
+                切分音把重音落在反拍“&amp;”上，并跨过原本的第 3 拍强拍，制造错位弹跳感。
+              </div>
+              <div class="pattern-visual" id="syncVisual" style="grid-template-columns:repeat(8, 1fr);"></div>
+            </div>
+
+            <div class="rhythm-compare-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>对比 2：常规二连音 vs. 三连音</strong>
+                <div class="seg-group">
+                  <button type="button" class="ctrl-btn" id="btnDuplet">▶ 常规二连音</button>
+                  <button type="button" class="ctrl-btn" id="btnTriplet">▶ 三连音</button>
+                </div>
+              </div>
+              <div style="font-size:14px;color:var(--soft);">
+                同样 1 拍时间内，二连音均分 2 份，三连音均匀塞进 3 份，呈现流畅滚动律动。
+              </div>
+              <div class="pattern-visual" id="tripletVisual" style="grid-template-columns:repeat(6, 1fr);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 4 ==================== -->
+      <section class="module-view" id="view-m4">
+        <header class="sheet module-intro">
+          <div class="module-kicker">第四讲 · 音高距离与听觉张力</div>
+          <h1>全套音程实验室（0 到 12 半音）与盲听测验</h1>
+          <p>
+            两个音之间的音高距离叫做“音程”，由所含半音数精确界定。固定以中央 C（C4）为起点，0 到 12 半音共有 13 种基础音程，各自对应鲜明的协和度与情绪气质；先逐一试听建立直觉，再用下方盲听测验检验耳朵记忆。
+          </p>
+        </header>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">0 – 12 半音全套音程卡片（基准音 C4）</h2>
+            <div class="toolbar">
+              <span class="control-label">播放方式：</span>
+              <div class="seg-group" id="m4PlayMode">
+                <button type="button" class="seg-btn active" data-pmode="up">上行先后</button>
+                <button type="button" class="seg-btn" data-pmode="down">下行先后</button>
+                <button type="button" class="seg-btn" data-pmode="harmonic">同时发声</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="interval-cards-grid" id="intervalCardsGrid"></div>
+
+          <div style="margin-top:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14px;color:var(--soft);">
+              <span id="m4SelectedInfo">点击上方任意音程卡片，联动底部键盘高亮并实时发声</span>
+              <span class="badge badge-tonic">蓝键 = C4 基准音</span>
+            </div>
+            <div class="piano-stage">
+              <div class="piano-keyboard compact" id="m4Keyboard"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="quiz-box">
+          <div class="panel-header">
+            <h2 class="panel-title">音程盲听小测验</h2>
+            <div class="toolbar">
+              <div class="seg-group" id="quizScopeSwitch">
+                <button type="button" class="seg-btn active" data-scope="beginner">初级（八度/五度/大三/小二）</button>
+                <button type="button" class="seg-btn" data-scope="all">全部 12 音程（1~12 半音）</button>
+              </div>
+              <button type="button" class="ctrl-btn primary" id="quizNextBtn">▶ 随机出题</button>
+              <button type="button" class="ctrl-btn" id="quizReplayBtn" disabled>↻ 重听本题</button>
+              <button type="button" class="ctrl-btn" id="quizResetBtn">重置战绩</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div id="quizPrompt" style="font-size:15.5px;font-weight:700;">
+              点击“随机出题”开始盲听测验（播放方式跟随上方切换）。
+            </div>
+            <div class="quiz-stats" id="quizStats">
+              <span>已答: 0</span>
+              <span>正确: 0</span>
+              <span>正确率: —</span>
+              <span>连胜: 0</span>
+            </div>
+          </div>
+
+          <div class="quiz-options" id="quizOptions"></div>
+        </section>
+      </section>
+
+      <!-- ==================== 模块 5 ==================== -->
+      <section class="module-view" id="view-m5">
+        <header class="sheet module-intro">
+          <div class="module-kicker">第五讲 · 调式色彩与步长公式</div>
+          <h1>音阶与调性构造器（大调、小调、五声音阶）</h1>
+          <p>
+            音阶是从 12 个半音里按固定“全/半音步长公式”挑出的一组音，起点音叫做“主音”。记住步长公式比死背琴键位置有效得多：只要确定主音与步长，任何调的组成音与升降号数量都能一步推算出来。
+          </p>
+        </header>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">选择主音起点与音阶类型</h2>
+            <div class="toolbar">
+              <button type="button" class="ctrl-btn primary" id="m5PlayUpBtn">▶ 上行试听</button>
+              <button type="button" class="ctrl-btn" id="m5PlayDownBtn">◀ 下行试听</button>
+              <button type="button" class="ctrl-btn" id="m5PlayBothBtn">⇄ 上行+下行</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div class="control-label" style="margin-bottom:6px;">主音起点（12 个音高）：</div>
+              <div class="note-picker-row" id="m5RootPicker"></div>
+            </div>
+            <div>
+              <div class="control-label" style="margin-bottom:6px;">音阶类型：</div>
+              <div class="seg-group" id="m5ScaleTypePicker">
+                <button type="button" class="seg-btn active" data-scale="major">自然大调 (2-2-1-2-2-2-1)</button>
+                <button type="button" class="seg-btn" data-scale="natural_minor">自然小调 (2-1-2-2-1-2-2)</button>
+                <button type="button" class="seg-btn" data-scale="harmonic_minor">和声小调 (2-1-2-2-1-3-1)</button>
+                <button type="button" class="seg-btn" data-scale="pentatonic">中国五声音阶 (宫商角徴羽)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scale-info-strip" id="m5InfoStrip"></div>
+
+          <div class="piano-stage has-arcs" id="m5PianoStage">
+            <svg class="piano-arc-overlay" id="m5ArcSvg"></svg>
+            <div class="piano-keyboard" id="m5Keyboard"></div>
+          </div>
+
+          <div class="compare-banner">
+            <span class="control-label">经典对照一键听辨：</span>
+            <button type="button" class="ctrl-btn" id="m5CmpRelativeBtn">⇄ C 大调 vs. A 自然小调（同白键不同主音）</button>
+            <button type="button" class="ctrl-btn" id="m5CmpParallelBtn">⇄ C 大调 vs. C 自然小调（同主音对比明暗）</button>
+            <div class="compare-explain" id="m5CompareExplain"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 模块 6 ==================== -->
+      <section class="module-view" id="view-m6">
+        <header class="sheet module-intro">
+          <div class="module-kicker">第六讲 · 纵向叠加与功能推进</div>
+          <h1>和弦构造与经典和弦进行播放器</h1>
+          <p>
+            将三个或更多音按三度规律纵向叠加同时发声，便构成“和弦”。调内每个和弦都承担着稳定（主功能 T）、舒展外出（下属功能 S）或制造张力（属功能 D）的角色，按功能串联就形成了百听不厌的经典和弦进行。
+          </p>
+        </header>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">单和弦解剖台</h2>
+            <div class="toolbar">
+              <div class="seg-group" id="m6PlayStyle">
+                <button type="button" class="seg-btn active" data-cstyle="block">柱式同时弹奏</button>
+                <button type="button" class="seg-btn" data-cstyle="arp">分解依次弹奏</button>
+              </div>
+              <button type="button" class="ctrl-btn primary" id="m6PlayChordBtn">▶ 试听当前和弦</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="toolbar">
+              <span class="control-label">根音：</span>
+              <div class="note-picker-row" id="m6RootPicker"></div>
+            </div>
+            <div class="toolbar">
+              <span class="control-label">类型：</span>
+              <div class="seg-group" id="m6TypePicker">
+                <button type="button" class="seg-btn active" data-ctype="maj">大三 (Maj)</button>
+                <button type="button" class="seg-btn" data-ctype="min">小三 (min)</button>
+                <button type="button" class="seg-btn" data-ctype="dim">减三 (dim)</button>
+                <button type="button" class="seg-btn" data-ctype="aug">增三 (aug)</button>
+                <button type="button" class="seg-btn" data-ctype="maj7">大七 (Maj7)</button>
+                <button type="button" class="seg-btn" data-ctype="min7">小七 (m7)</button>
+                <button type="button" class="seg-btn" data-ctype="dom7">属七 (7)</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <span class="control-label">转位：</span>
+              <div class="seg-group" id="m6InvPicker">
+                <button type="button" class="seg-btn active" data-inv="0">原位 (根音最低)</button>
+                <button type="button" class="seg-btn" data-inv="1">第一转位 (三音最低)</button>
+                <button type="button" class="seg-btn" data-inv="2">第二转位 (五音最低)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chord-readout-row" id="m6ChordReadout"></div>
+
+          <div class="piano-stage">
+            <div class="piano-keyboard compact" id="m6Keyboard"></div>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">C 大调顺阶和弦全家桶（点击卡片试听并联动解剖）</h2>
+            <div class="toolbar">
+              <span class="badge badge-tonic">T 主功能 · 稳定</span>
+              <span class="badge badge-subdom">S 下属功能 · 外出</span>
+              <span class="badge badge-dom">D 属功能 · 紧张</span>
+            </div>
+          </div>
+          <div class="diatonic-grid" id="diatonicGrid"></div>
+        </div>
+
+        <div class="sheet">
+          <div class="panel-header">
+            <h2 class="panel-title">经典和弦进行循环播放器</h2>
+            <div class="toolbar">
+              <div class="seg-group" id="progSelector">
+                <button type="button" class="seg-btn active" data-prog="1451">I–IV–V–I</button>
+                <button type="button" class="seg-btn" data-prog="1564">I–V–vi–IV (1564)</button>
+                <button type="button" class="seg-btn" data-prog="4536251">IV–V–iii–vi–ii–V–I (4536251)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar" style="justify-content:space-between;">
+            <div class="toolbar">
+              <button type="button" class="ctrl-btn primary" id="progToggleBtn">▶ 循环播放进行</button>
+              <div class="seg-group" id="progAccompSwitch">
+                <button type="button" class="seg-btn active" data-accomp="block">柱式伴奏</button>
+                <button type="button" class="seg-btn" data-accomp="arp">分解伴奏</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <span class="control-label">速度</span>
+              <input type="range" id="progBpmSlider" min="60" max="140" value="92" style="width:110px;">
+              <span id="progBpmVal" style="font-family:var(--mono);font-weight:700;min-width:62px;">92 BPM</span>
+            </div>
+          </div>
+
+          <div class="prog-steps-track" id="progStepsTrack"></div>
+
+          <div class="emotion-arc-bar">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);flex-wrap:wrap;gap:6px;">
+              <span>和声情绪叙事进度条</span>
+              <span id="progEmotionText" style="color:var(--accent);font-weight:700;">点击“循环播放进行”感受张力起伏</span>
+            </div>
+            <div class="emotion-stages" id="emotionStages">
+              <div class="emotion-stage" data-stage="home">1. 家（T · 稳定起点）</div>
+              <div class="emotion-stage" data-stage="away">2. 外出（S · 舒展铺垫）</div>
+              <div class="emotion-stage" data-stage="tension">3. 紧张（D · 蓄力推升）</div>
+              <div class="emotion-stage" data-stage="return">4. 回家（T · 解决落定）</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================================
+   * 1. 基础乐理常数与声学换算工具（严格十二平均律 A4 = MIDI 69 = 440Hz）
+   * ========================================================================== */
+  const midiToFreq = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+
+  const NOTE_META = [
+    { pc: 0,  sharp: 'C',  flat: 'C',  enh: 'C',     solfege: 'Do',      jianpu: '1',  isBlack: false },
+    { pc: 1,  sharp: 'C#', flat: 'Db', enh: 'C#/Db', solfege: '#Do/bRe', jianpu: '#1', isBlack: true  },
+    { pc: 2,  sharp: 'D',  flat: 'D',  enh: 'D',     solfege: 'Re',      jianpu: '2',  isBlack: false },
+    { pc: 3,  sharp: 'D#', flat: 'Eb', enh: 'D#/Eb', solfege: '#Re/bMi', jianpu: '#2', isBlack: true  },
+    { pc: 4,  sharp: 'E',  flat: 'E',  enh: 'E',     solfege: 'Mi',      jianpu: '3',  isBlack: false },
+    { pc: 5,  sharp: 'F',  flat: 'F',  enh: 'F',     solfege: 'Fa',      jianpu: '4',  isBlack: false },
+    { pc: 6,  sharp: 'F#', flat: 'Gb', enh: 'F#/Gb', solfege: '#Fa/bSol',jianpu: '#4', isBlack: true  },
+    { pc: 7,  sharp: 'G',  flat: 'G',  enh: 'G',     solfege: 'Sol',     jianpu: '5',  isBlack: false },
+    { pc: 8,  sharp: 'G#', flat: 'Ab', enh: 'G#/Ab', solfege: '#Sol/bLa',jianpu: '#5', isBlack: true  },
+    { pc: 9,  sharp: 'A',  flat: 'A',  enh: 'A',     solfege: 'La',      jianpu: '6',  isBlack: false },
+    { pc: 10, sharp: 'A#', flat: 'Bb', enh: 'A#/Bb', solfege: '#La/bSi', jianpu: '#6', isBlack: true  },
+    { pc: 11, sharp: 'B',  flat: 'B',  enh: 'B',     solfege: 'Si',      jianpu: '7',  isBlack: false }
+  ];
+
+  const ROOT_LABELS = ['C', 'C#/Db', 'D', 'Eb', 'E', 'F', 'F#/Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const ROOT_SHORT  = ['C', 'Db',    'D', 'Eb', 'E', 'F', 'F#',    'G', 'Ab', 'A', 'Bb', 'B'];
+
+  function midiToNoteName(midi, preferFlat = false) {
+    const pc = ((midi % 12) + 12) % 12;
+    const oct = Math.floor(midi / 12) - 1;
+    const m = NOTE_META[pc];
+    return (preferFlat ? m.flat : m.sharp) + oct;
+  }
+
+  function midiToEnhName(midi) {
+    const pc = ((midi % 12) + 12) % 12;
+    const oct = Math.floor(midi / 12) - 1;
+    const m = NOTE_META[pc];
+    return m.isBlack ? `${m.sharp}${oct}/${m.flat}${oct}` : `${m.sharp}${oct}`;
+  }
+
+  function midiToJianpu(midi) {
+    const pc = ((midi % 12) + 12) % 12;
+    const oct = Math.floor(midi / 12) - 1;
+    const base = NOTE_META[pc].jianpu;
+    if (oct === 3) return base + '̣';
+    if (oct === 5) return base + '̇';
+    return base;
+  }
+
+  /* ============================================================================
+   * 2. 纯 Web Audio 复音合成引擎 + 鼓机（ADSR + Compressor + 完整节点回收）
+   * ========================================================================== */
+  class PolyphonicSynth {
+    constructor() {
+      this.ctx = null;
+      this.masterGain = null;
+      this.compressor = null;
+      this.analyser = null;
+      this.timbre = 'epiano';
+      this.volume = 0.72;
+      this.activeVoices = new Set();
+      this.customReadout = null;
+      this.noiseBuffer = null;
+      this.onReadoutChange = null;
+      this.onStateChange = null;
+    }
+
+    ensureContext() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(this.volume * 0.62, this.ctx.currentTime);
+
+        this.compressor = this.ctx.createDynamicsCompressor();
+        this.compressor.threshold.setValueAtTime(-14, this.ctx.currentTime);
+        this.compressor.knee.setValueAtTime(18, this.ctx.currentTime);
+        this.compressor.ratio.setValueAtTime(8, this.ctx.currentTime);
+        this.compressor.attack.setValueAtTime(0.004, this.ctx.currentTime);
+        this.compressor.release.setValueAtTime(0.15, this.ctx.currentTime);
+
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 4096;
+        this.analyser.smoothingTimeConstant = 0.78;
+
+        this.masterGain.connect(this.compressor);
+        this.compressor.connect(this.analyser);
+        this.analyser.connect(this.ctx.destination);
+
+        // 本地合成白噪声缓冲供鼓声使用（零外部音频）
+        const sampleRate = this.ctx.sampleRate;
+        const length = Math.floor(sampleRate * 0.5);
+        this.noiseBuffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = this.noiseBuffer.getChannelData(0);
+        for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+      }
+
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().then(() => this._emitState()).catch(() => {});
+      } else {
+        this._emitState();
+      }
+      return this.ctx;
+    }
+
+    _emitState() {
+      if (this.onStateChange && this.ctx) this.onStateChange(this.ctx.state);
+    }
+
+    setTimbre(timbre) {
+      this.timbre = timbre;
+      this._emitReadout();
+    }
+
+    setVolume(norm) {
+      this.volume = Math.max(0, Math.min(1, norm));
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setTargetAtTime(this.volume * 0.62, this.ctx.currentTime, 0.02);
+      }
+    }
+
+    getADSR(timbre = this.timbre) {
+      if (timbre === 'sine')  return { attack: 0.018, decay: 0.12, sustain: 0.72, release: 0.30 };
+      if (timbre === 'pluck') return { attack: 0.006, decay: 0.24, sustain: 0.14, release: 0.32 };
+      return { attack: 0.015, decay: 0.15, sustain: 0.45, release: 0.35 };
+    }
+
+    startNote(midi, options = {}) {
+      const ctx = this.ensureContext();
+      const freq = options.freq || midiToFreq(midi);
+      const timbre = options.timbre || this.timbre;
+      const velocity = options.velocity !== undefined ? options.velocity : 0.72;
+      const startTime = options.startTime !== undefined ? Math.max(ctx.currentTime, options.startTime) : ctx.currentTime;
+      const adsr = this.getADSR(timbre);
+
+      const voiceGain = ctx.createGain();
+      voiceGain.gain.setValueAtTime(0.0001, startTime);
+      const peak = Math.min(0.42, 0.36 * velocity);
+      const sustainVal = Math.max(0.0005, peak * adsr.sustain);
+      voiceGain.gain.linearRampToValueAtTime(peak, startTime + adsr.attack);
+      voiceGain.gain.exponentialRampToValueAtTime(sustainVal, startTime + adsr.attack + adsr.decay);
+      voiceGain.connect(this.masterGain);
+
+      const oscs = [];
+      const nodes = [voiceGain];
+
+      if (timbre === 'sine') {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        osc.connect(voiceGain);
+        osc.start(startTime);
+        oscs.push(osc);
+        nodes.push(osc);
+      } else if (timbre === 'pluck') {
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.Q.setValueAtTime(1.8, startTime);
+        const startCutoff = Math.min(ctx.sampleRate * 0.42, freq * 8.5);
+        const endCutoff = Math.max(220, freq * 1.45);
+        filter.frequency.setValueAtTime(startCutoff, startTime);
+        filter.frequency.exponentialRampToValueAtTime(endCutoff, startTime + 0.28);
+        filter.connect(voiceGain);
+        nodes.push(filter);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        const g1 = ctx.createGain();
+        g1.gain.setValueAtTime(0.55, startTime);
+        osc1.connect(g1); g1.connect(filter); osc1.start(startTime);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 1.0015, startTime);
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.50, startTime);
+        osc2.connect(g2); g2.connect(filter); osc2.start(startTime);
+
+        oscs.push(osc1, osc2);
+        nodes.push(osc1, g1, osc2, g2);
+      } else {
+        // 默认：温暖电钢琴（基频 + 温和泛音 + 低通滤波）
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.Q.setValueAtTime(0.7, startTime);
+        const fHi = Math.min(ctx.sampleRate * 0.42, Math.max(1600, freq * 6.5));
+        const fLo = Math.min(ctx.sampleRate * 0.40, Math.max(950, freq * 3.1));
+        filter.frequency.setValueAtTime(fHi, startTime);
+        filter.frequency.exponentialRampToValueAtTime(fLo, startTime + 0.35);
+        filter.connect(voiceGain);
+        nodes.push(filter);
+
+        const partials = [
+          { mult: 1, amp: 1.0 },
+          { mult: 2, amp: 0.24 },
+          { mult: 3, amp: 0.08 },
+          { mult: 4, amp: 0.03 }
+        ];
+        partials.forEach((p) => {
+          const pFreq = freq * p.mult;
+          if (pFreq >= ctx.sampleRate * 0.45) return;
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(pFreq, startTime);
+          const pGain = ctx.createGain();
+          pGain.gain.setValueAtTime(p.amp, startTime);
+          if (p.mult > 1) {
+            pGain.gain.exponentialRampToValueAtTime(Math.max(0.002, p.amp * 0.25), startTime + 0.45);
+          }
+          osc.connect(pGain); pGain.connect(filter); osc.start(startTime);
+          oscs.push(osc);
+          nodes.push(osc, pGain);
+        });
+      }
+
+      const voice = {
+        midi, freq,
+        label: options.label || (midi !== null && midi !== undefined ? midiToNoteName(midi) : `${freq.toFixed(1)}Hz`),
+        voiceGain, oscs, nodes, adsr, startTime,
+        released: false, cleaned: false, cleanupTimer: null
+      };
+
+      this.activeVoices.add(voice);
+      if (!options.silentReadout) {
+        this.customReadout = null;
+        this._emitReadout();
+      }
+      return voice;
+    }
+
+    stopVoice(voice, options = {}) {
+      if (!voice || voice.released || !this.ctx) return;
+      voice.released = true;
+
+      const ctx = this.ctx;
+      const now = options.stopTime !== undefined ? Math.max(ctx.currentTime, options.stopTime) : ctx.currentTime;
+      const release = options.immediate ? 0.035 : voice.adsr.release;
+
+      try {
+        const g = voice.voiceGain.gain;
+        g.cancelScheduledValues(now);
+        const cur = Math.max(0.0001, g.value || 0.05);
+        g.setValueAtTime(cur, now);
+        g.exponentialRampToValueAtTime(0.0001, now + release);
+        g.linearRampToValueAtTime(0, now + release + 0.015);
+
+        const stopAt = now + release + 0.025;
+        if (voice.oscs[0]) voice.oscs[0].onended = () => this._cleanupVoice(voice);
+        voice.oscs.forEach((osc) => { try { osc.stop(stopAt); } catch (_) {} });
+
+        const waitMs = Math.max(60, Math.ceil((stopAt - ctx.currentTime) * 1000) + 120);
+        voice.cleanupTimer = setTimeout(() => this._cleanupVoice(voice), waitMs);
+      } catch (_) {
+        this._cleanupVoice(voice);
+      }
+    }
+
+    _cleanupVoice(voice) {
+      if (!voice || voice.cleaned) return;
+      voice.cleaned = true;
+      if (voice.cleanupTimer) {
+        clearTimeout(voice.cleanupTimer);
+        voice.cleanupTimer = null;
+      }
+      voice.nodes.forEach((n) => { try { n.disconnect(); } catch (_) {} });
+      voice.nodes.length = 0;
+      voice.oscs.length = 0;
+      this.activeVoices.delete(voice);
+      this._emitReadout();
+    }
+
+    playNote(midi, durationSec = 0.65, options = {}) {
+      const ctx = this.ensureContext();
+      const startTime = options.startTime !== undefined ? Math.max(ctx.currentTime, options.startTime) : ctx.currentTime;
+      const voice = this.startNote(midi, { ...options, startTime });
+      this.stopVoice(voice, { stopTime: startTime + Math.max(0.05, durationSec) });
+      return voice;
+    }
+
+    playPureFreq(freq, durationSec = 2.6, options = {}) {
+      return this.playNote(null, durationSec, {
+        ...options, freq, timbre: 'sine',
+        velocity: options.velocity !== undefined ? options.velocity : 0.62
+      });
+    }
+
+    playPercussion(type = 'weak', startTime = null) {
+      const ctx = this.ensureContext();
+      const t = startTime !== null ? Math.max(ctx.currentTime, startTime) : ctx.currentTime;
+      const nodes = [];
+      let mainOsc = null;
+      let endAt = t + 0.16;
+
+      if (type === 'strong' || type === 'kick') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(145, t);
+        osc.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.55, t + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        osc.connect(gain); gain.connect(this.masterGain);
+        osc.start(t); osc.stop(t + 0.18);
+        nodes.push(osc, gain);
+        mainOsc = osc;
+        endAt = t + 0.19;
+
+        if (type === 'strong') {
+          const click = ctx.createOscillator();
+          const cGain = ctx.createGain();
+          click.type = 'triangle';
+          click.frequency.setValueAtTime(1180, t);
+          cGain.gain.setValueAtTime(0.0001, t);
+          cGain.gain.linearRampToValueAtTime(0.24, t + 0.002);
+          cGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+          click.connect(cGain); cGain.connect(this.masterGain);
+          click.start(t); click.stop(t + 0.06);
+          nodes.push(click, cGain);
+        }
+      } else if (type === 'substrong') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(760, t);
+        osc.frequency.exponentialRampToValueAtTime(520, t + 0.05);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.26, t + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        osc.connect(gain); gain.connect(this.masterGain);
+        osc.start(t); osc.stop(t + 0.10);
+        nodes.push(osc, gain);
+        mainOsc = osc;
+        endAt = t + 0.11;
+
+        if (this.noiseBuffer) {
+          const src = ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.setValueAtTime(1900, t);
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.0001, t);
+          nGain.gain.linearRampToValueAtTime(0.14, t + 0.003);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+          src.connect(bp); bp.connect(nGain); nGain.connect(this.masterGain);
+          src.start(t); src.stop(t + 0.085);
+          nodes.push(src, bp, nGain);
+        }
+      } else {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(920, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.13, t + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+        osc.connect(gain); gain.connect(this.masterGain);
+        osc.start(t); osc.stop(t + 0.065);
+        nodes.push(osc, gain);
+        mainOsc = osc;
+        endAt = t + 0.075;
+
+        if (this.noiseBuffer) {
+          const src = ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass'; hp.frequency.setValueAtTime(6200, t);
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.0001, t);
+          nGain.gain.linearRampToValueAtTime(0.07, t + 0.002);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.038);
+          src.connect(hp); hp.connect(nGain); nGain.connect(this.masterGain);
+          src.start(t); src.stop(t + 0.045);
+          nodes.push(src, hp, nGain);
+        }
+      }
+
+      let cleaned = false;
+      const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
+        nodes.forEach((n) => { try { n.disconnect(); } catch (_) {} });
+      };
+      if (mainOsc) mainOsc.onended = cleanup;
+      setTimeout(cleanup, Math.max(80, Math.ceil((endAt - ctx.currentTime) * 1000) + 100));
+    }
+
+    setCustomReadout(title, meta) {
+      this.customReadout = title ? { title, meta } : null;
+      this._emitReadout();
+    }
+
+    stopAllVoices() {
+      Array.from(this.activeVoices).forEach((v) => this.stopVoice(v, { immediate: true }));
+      this.customReadout = null;
+      this._emitReadout();
+    }
+
+    _emitReadout() {
+      if (!this.onReadoutChange) return;
+      const timbreMap = { epiano: '电钢琴', sine: '正弦波', pluck: '拨弦' };
+      const timbreLabel = `${timbreMap[this.timbre] || '电钢琴'} · 12-TET`;
+
+      if (this.customReadout) {
+        this.onReadoutChange({ notesText: this.customReadout.title, metaText: this.customReadout.meta, timbreLabel });
+        return;
+      }
+
+      const sounding = Array.from(this.activeVoices).filter((v) => !v.released);
+      const list = sounding.length > 0 ? sounding : Array.from(this.activeVoices);
+      if (list.length === 0) {
+        this.onReadoutChange({ notesText: '等待发声…', metaText: 'MIDI: — | 频率: — Hz', timbreLabel });
+        return;
+      }
+
+      const sorted = list.slice().sort((a, b) => a.freq - b.freq);
+      const unique = [];
+      const seen = new Set();
+      sorted.forEach((v) => {
+        if (!seen.has(v.label)) { seen.add(v.label); unique.push(v); }
+      });
+
+      const notesText = unique.map((v) => v.label).join(' + ');
+      const midiParts = unique.filter((v) => v.midi !== null && v.midi !== undefined).map((v) => v.midi);
+      const freqParts = unique.slice(0, 4).map((v) => `${v.freq.toFixed(2)} Hz`);
+      const midiStr = midiParts.length ? midiParts.join(', ') : '纯律/定制频率';
+      this.onReadoutChange({ notesText, metaText: `MIDI: ${midiStr} | 频率: ${freqParts.join(' · ')}`, timbreLabel });
+    }
+  }
+
+  /* ============================================================================
+   * 3. 模块 2 专用：1~8 号自然泛音持续叠加器（C3 基音）
+   * ========================================================================== */
+  class HarmonicDrone {
+    constructor(synth) {
+      this.synth = synth;
+      this.baseMidi = 48;
+      this.baseFreq = midiToFreq(48);
+      this.levels = [0.85, 0.35, 0.16, 0.08, 0.04, 0, 0, 0];
+      this.enabled = [true, true, true, true, true, false, false, false];
+      this.running = false;
+      this.oscs = [];
+      this.gains = [];
+      this.droneMaster = null;
+    }
+
+    start() {
+      if (this.running) return;
+      const ctx = this.synth.ensureContext();
+      const now = ctx.currentTime;
+
+      this.droneMaster = ctx.createGain();
+      this.droneMaster.gain.setValueAtTime(0.0001, now);
+      this.droneMaster.gain.linearRampToValueAtTime(0.32, now + 0.06);
+      this.droneMaster.connect(this.synth.masterGain);
+
+      this.oscs = [];
+      this.gains = [];
+
+      for (let i = 0; i < 8; i++) {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(this.baseFreq * (i + 1), now);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(this.enabled[i] ? this.levels[i] * 0.48 : 0, now);
+        osc.connect(g); g.connect(this.droneMaster); osc.start(now);
+        this.oscs.push(osc);
+        this.gains.push(g);
+      }
+      this.running = true;
+      this._updateReadout();
+    }
+
+    stop() {
+      if (!this.running || !this.synth.ctx) return;
+      this.running = false;
+      const ctx = this.synth.ctx;
+      const now = ctx.currentTime;
+      const oldOscs = this.oscs.slice();
+      const oldGains = this.gains.slice();
+      const oldMaster = this.droneMaster;
+      this.oscs = []; this.gains = []; this.droneMaster = null;
+
+      try {
+        oldMaster.gain.cancelScheduledValues(now);
+        oldMaster.gain.setValueAtTime(Math.max(0.0001, oldMaster.gain.value || 0.15), now);
+        oldMaster.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+        oldMaster.gain.linearRampToValueAtTime(0, now + 0.105);
+        const stopAt = now + 0.12;
+        oldOscs.forEach((o) => { try { o.stop(stopAt); } catch (_) {} });
+        setTimeout(() => {
+          oldOscs.forEach((o) => { try { o.disconnect(); } catch (_) {} });
+          oldGains.forEach((g) => { try { g.disconnect(); } catch (_) {} });
+          try { oldMaster.disconnect(); } catch (_) {}
+        }, 200);
+      } catch (_) {}
+      this.synth.setCustomReadout(null, null);
+    }
+
+    setHarmonic(index, level, isOn) {
+      this.levels[index] = level;
+      this.enabled[index] = isOn;
+      if (this.running && this.gains[index] && this.synth.ctx) {
+        this.gains[index].gain.setTargetAtTime(isOn ? level * 0.48 : 0, this.synth.ctx.currentTime, 0.02);
+        this._updateReadout();
+      }
+    }
+
+    _updateReadout() {
+      if (!this.running) return;
+      const activeNums = [];
+      for (let i = 0; i < 8; i++) {
+        if (this.enabled[i] && this.levels[i] > 0.01) activeNums.push(`${i + 1}f₀`);
+      }
+      this.synth.setCustomReadout(
+        `泛音叠加 · C3 (${activeNums.length ? activeNums.join('+') : '静音'})`,
+        `基音 MIDI 48 = ${this.baseFreq.toFixed(2)} Hz | 8f₀ = ${(this.baseFreq * 8).toFixed(2)} Hz`
+      );
+    }
+  }
+
+  /* ============================================================================
+   * 4. 常驻古纸声学描记仪（过零同步实时波形 + 音乐频段柱状频谱）
+   * ========================================================================== */
+  class AcousticScope {
+    constructor(canvas, synth) {
+      this.canvas = canvas;
+      this.ctx2d = canvas.getContext('2d');
+      this.synth = synth;
+      this.mode = 'wave';
+      this.timeData = null;
+      this.freqData = null;
+      this._resize();
+      window.addEventListener('resize', () => this._resize());
+      this._loop();
+    }
+
+    setMode(mode) { this.mode = mode; }
+
+    _resize() {
+      const rect = this.canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(200, Math.floor(rect.width));
+      const h = Math.max(60, Math.floor(rect.height));
+      if (this.canvas.width !== Math.floor(w * dpr) || this.canvas.height !== Math.floor(h * dpr)) {
+        this.canvas.width = Math.floor(w * dpr);
+        this.canvas.height = Math.floor(h * dpr);
+      }
+      this.width = w; this.height = h; this.dpr = dpr;
+    }
+
+    _loop() {
+      this._draw();
+      requestAnimationFrame(() => this._loop());
+    }
+
+    _draw() {
+      const c = this.ctx2d;
+      const w = this.width;
+      const h = this.height;
+      c.save();
+      c.scale(this.dpr, this.dpr);
+
+      // 古纸精密描记仪米白底与淡褐网格
+      c.fillStyle = '#FAF5E5';
+      c.fillRect(0, 0, w, h);
+
+      c.strokeStyle = 'rgba(155, 138, 102, 0.28)';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(0, h / 2); c.lineTo(w, h / 2);
+      c.stroke();
+
+      const analyser = this.synth.analyser;
+      if (!analyser) {
+        c.fillStyle = '#706343';
+        c.font = '12px Consolas, "KaiTi", serif';
+        c.fillText(this.mode === 'wave' ? '实时波形描记 · 点击任意交互发声' : '泛音频谱分布 · 点击任意交互发声', 12, 18);
+        c.restore();
+        return;
+      }
+
+      if (this.mode === 'wave') {
+        if (!this.timeData || this.timeData.length !== analyser.fftSize) {
+          this.timeData = new Float32Array(analyser.fftSize);
+        }
+        analyser.getFloatTimeDomainData(this.timeData);
+
+        let triggerIdx = 0;
+        const searchEnd = Math.floor(this.timeData.length * 0.5);
+        for (let i = 1; i < searchEnd; i++) {
+          if (this.timeData[i - 1] <= 0 && this.timeData[i] > 0.002) {
+            triggerIdx = i;
+            break;
+          }
+        }
+
+        const sampleWindow = Math.min(1024, this.timeData.length - triggerIdx);
+        c.strokeStyle = '#24527A';
+        c.lineWidth = 2.1;
+        c.beginPath();
+        for (let i = 0; i < sampleWindow; i++) {
+          const x = (i / (sampleWindow - 1)) * w;
+          const v = this.timeData[triggerIdx + i];
+          const y = h / 2 - v * (h * 0.44);
+          if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.stroke();
+
+        c.fillStyle = '#706343';
+        c.font = '11px Consolas, monospace';
+        c.fillText('TIME DOMAIN · 过零同步波形', 10, 15);
+      } else {
+        if (!this.freqData || this.freqData.length !== analyser.frequencyBinCount) {
+          this.freqData = new Uint8Array(analyser.frequencyBinCount);
+        }
+        analyser.getByteFrequencyData(this.freqData);
+
+        const nyquist = this.synth.ctx.sampleRate / 2;
+        const maxDisplayFreq = 2600;
+        const maxBin = Math.min(this.freqData.length - 1, Math.ceil((maxDisplayFreq / nyquist) * this.freqData.length));
+        const usableH = h - 16;
+
+        const refs = [
+          { f: 130.8, label: '131Hz' },
+          { f: 261.6, label: '262Hz' },
+          { f: 523.3, label: '523Hz' },
+          { f: 1046.5, label: '1047Hz' },
+          { f: 2093.0, label: '2093Hz' }
+        ];
+        c.font = '10px Consolas, monospace';
+        refs.forEach((r) => {
+          const rx = (r.f / maxDisplayFreq) * w;
+          c.strokeStyle = 'rgba(155, 138, 102, 0.28)';
+          c.beginPath(); c.moveTo(rx, 0); c.lineTo(rx, usableH); c.stroke();
+          c.fillStyle = '#706343';
+          c.fillText(r.label, rx + 3, h - 3);
+        });
+
+        const barCount = Math.min(120, maxBin);
+        const step = maxBin / barCount;
+        const barW = Math.max(2, (w / barCount) - 1);
+
+        for (let b = 0; b < barCount; b++) {
+          const binStart = Math.floor(b * step);
+          const binEnd = Math.max(binStart + 1, Math.floor((b + 1) * step));
+          let peak = 0;
+          for (let k = binStart; k < binEnd && k < this.freqData.length; k++) {
+            if (this.freqData[k] > peak) peak = this.freqData[k];
+          }
+          const mag = peak / 255;
+          const barH = Math.max(1, mag * (usableH - 6));
+          const x = (b / barCount) * w;
+          const y = usableH - barH;
+
+          const grad = c.createLinearGradient(0, y, 0, usableH);
+          grad.addColorStop(0, '#8A0000');
+          grad.addColorStop(0.45, '#2D6A4F');
+          grad.addColorStop(1, '#24527A');
+          c.fillStyle = grad;
+          c.fillRect(x, y, barW, barH);
+        }
+
+        c.fillStyle = '#706343';
+        c.font = '11px Consolas, monospace';
+        c.fillText('SPECTRUM · 0 – 2600 Hz 泛音分布', 10, 15);
+      }
+      c.restore();
+    }
+  }
+
+  /* ============================================================================
+   * 5. 精密 2 八度钢琴键盘组件（C3=48 至 C5=72，黑键防点击穿透）
+   * ========================================================================== */
+  const KBD_KEY_MAP = {
+    'z': 48, 's': 49, 'x': 50, 'd': 51, 'c': 52, 'v': 53, 'g': 54,
+    'b': 55, 'h': 56, 'n': 57, 'j': 58, 'm': 59,
+    'q': 60, '2': 61, 'w': 62, '3': 63, 'e': 64, 'r': 65, '5': 66,
+    't': 67, '6': 68, 'y': 69, '7': 70, 'u': 71, 'i': 72
+  };
+  const MIDI_TO_KBD = {};
+  Object.keys(KBD_KEY_MAP).forEach((k) => { MIDI_TO_KBD[KBD_KEY_MAP[k]] = k.toUpperCase(); });
+
+  class PianoKeyboard {
+    constructor(container, options = {}) {
+      this.container = container;
+      this.startMidi = options.startMidi !== undefined ? options.startMidi : 48;
+      this.endMidi = options.endMidi !== undefined ? options.endMidi : 72;
+      this.onKeyDown = options.onKeyDown || (() => {});
+      this.onKeyUp = options.onKeyUp || (() => {});
+      this.labels = {
+        noteName: options.showNoteName !== false,
+        solfege: Boolean(options.showSolfege),
+        jianpu: Boolean(options.showJianpu),
+        freq: Boolean(options.showFreq),
+        kbd: Boolean(options.showKbd)
+      };
+      this.keyEls = new Map();
+      this.degreeEls = new Map();
+      this.activePointers = new Map();
+      this._build();
+    }
+
+    _build() {
+      this.container.innerHTML = '';
+      const inner = document.createElement('div');
+      inner.className = 'piano-inner';
+      const whiteWrap = document.createElement('div');
+      whiteWrap.className = 'white-keys';
+      const blackWrap = document.createElement('div');
+      blackWrap.className = 'black-keys';
+
+      const whites = [];
+      const blacks = [];
+      for (let m = this.startMidi; m <= this.endMidi; m++) {
+        if (!NOTE_META[m % 12].isBlack) whites.push(m);
+        else blacks.push({ midi: m, afterWhiteIdx: whites.length - 1 });
+      }
+
+      const whiteWidthPct = 100 / whites.length;
+      const blackWidthPct = whiteWidthPct * 0.62;
+
+      whites.forEach((midi) => {
+        const el = this._createKeyEl(midi, false);
+        whiteWrap.appendChild(el);
+        this.keyEls.set(midi, el);
+      });
+
+      blacks.forEach(({ midi, afterWhiteIdx }) => {
+        const el = this._createKeyEl(midi, true);
+        const centerPct = (afterWhiteIdx + 1) * whiteWidthPct;
+        el.style.width = `${blackWidthPct.toFixed(4)}%`;
+        el.style.left = `${(centerPct - blackWidthPct / 2).toFixed(4)}%`;
+        blackWrap.appendChild(el);
+        this.keyEls.set(midi, el);
+      });
+
+      inner.append(whiteWrap, blackWrap);
+      this.container.appendChild(inner);
+      this.innerEl = inner;
+      this.updateLabels(this.labels);
+    }
+
+    _createKeyEl(midi, isBlack) {
+      const el = document.createElement('div');
+      el.className = `piano-key ${isBlack ? 'black-key' : 'white-key'}`;
+      el.dataset.midi = String(midi);
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', midiToEnhName(midi));
+
+      const kbdTag = document.createElement('span');
+      kbdTag.className = 'key-kbd';
+      kbdTag.textContent = MIDI_TO_KBD[midi] || '';
+      el.appendChild(kbdTag);
+
+      const degTag = document.createElement('span');
+      degTag.className = 'key-degree-tag';
+      degTag.style.display = 'none';
+      el.appendChild(degTag);
+      this.degreeEls.set(midi, degTag);
+
+      const labels = document.createElement('div');
+      labels.className = 'key-labels';
+      const meta = NOTE_META[midi % 12];
+      const oct = Math.floor(midi / 12) - 1;
+      const freq = midiToFreq(midi);
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'key-name';
+      nameEl.innerHTML = isBlack ? `${meta.sharp}${oct}<br>${meta.flat}${oct}` : `${meta.sharp}${oct}`;
+
+      const solEl = document.createElement('span');
+      solEl.className = 'key-solfege';
+      solEl.textContent = meta.solfege;
+
+      const jpEl = document.createElement('span');
+      jpEl.className = 'key-jianpu';
+      jpEl.textContent = midiToJianpu(midi);
+
+      const freqEl = document.createElement('span');
+      freqEl.className = 'key-freq';
+      freqEl.textContent = `${freq.toFixed(0)}Hz`;
+
+      labels.append(nameEl, solEl, jpEl, freqEl);
+      el.appendChild(labels);
+
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (this.activePointers.has(e.pointerId)) return;
+        this.activePointers.set(e.pointerId, midi);
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        el.classList.add('pressed');
+        this.onKeyDown(midi, el);
+      });
+
+      const releasePointer = (e) => {
+        if (!this.activePointers.has(e.pointerId)) return;
+        e.stopPropagation();
+        this.activePointers.delete(e.pointerId);
+        el.classList.remove('pressed');
+        this.onKeyUp(midi, el);
+      };
+      el.addEventListener('pointerup', releasePointer);
+      el.addEventListener('pointercancel', releasePointer);
+
+      return el;
+    }
+
+    updateLabels(opts) {
+      this.labels = { ...this.labels, ...opts };
+      this.keyEls.forEach((el, midi) => {
+        const nameEl = el.querySelector('.key-name');
+        const solEl = el.querySelector('.key-solfege');
+        const jpEl = el.querySelector('.key-jianpu');
+        const freqEl = el.querySelector('.key-freq');
+        const kbdEl = el.querySelector('.key-kbd');
+        if (nameEl) nameEl.style.display = this.labels.noteName ? '' : 'none';
+        if (solEl) solEl.style.display = this.labels.solfege ? '' : 'none';
+        if (jpEl) jpEl.style.display = this.labels.jianpu ? '' : 'none';
+        if (freqEl) freqEl.style.display = this.labels.freq ? '' : 'none';
+        if (kbdEl) kbdEl.style.display = (this.labels.kbd && MIDI_TO_KBD[midi]) ? '' : 'none';
+      });
+    }
+
+    clearHighlights() {
+      const classes = ['hl-active', 'hl-root', 'hl-green', 'hl-amber', 'hl-red', 'hl-range'];
+      this.keyEls.forEach((el, midi) => {
+        el.classList.remove(...classes);
+        const deg = this.degreeEls.get(midi);
+        if (deg) { deg.style.display = 'none'; deg.textContent = ''; }
+      });
+    }
+
+    setHighlight(midi, cls, badgeText = '') {
+      const el = this.keyEls.get(midi);
+      if (!el) return;
+      if (cls) el.classList.add(cls);
+      const deg = this.degreeEls.get(midi);
+      if (deg && badgeText) {
+        deg.textContent = badgeText;
+        deg.style.display = 'inline-block';
+      }
+    }
+
+    setPressed(midi, isPressed) {
+      const el = this.keyEls.get(midi);
+      if (el) el.classList.toggle('pressed', isPressed);
+    }
+
+    getKeyTopCenter(midi, stageEl) {
+      const keyEl = this.keyEls.get(midi);
+      if (!keyEl || !stageEl) return null;
+      const kRect = keyEl.getBoundingClientRect();
+      const sRect = stageEl.getBoundingClientRect();
+      return { x: (kRect.left - sRect.left) + kRect.width / 2, y: (kRect.top - sRect.top) };
+    }
+  }
+
+  /* ============================================================================
+   * 6. 全局实例化与状态调度中心
+   * ========================================================================== */
+  const synth = new PolyphonicSynth();
+  const drone = new HarmonicDrone(synth);
+  const scope = new AcousticScope(document.getElementById('scopeCanvas'), synth);
+
+  // 优化黑键唱名竖排两行，避免窄屏裁切
+  document.querySelectorAll('.black-key .key-solfege').forEach((el) => {
+    if (el.textContent.includes('/')) {
+      el.innerHTML = el.textContent.replace('/', '<br>');
+    }
+  });
+
+  const elReadoutNote = document.getElementById('readoutNote');
+  const elReadoutMeta = document.getElementById('readoutMeta');
+  const elReadoutTimbre = document.getElementById('readoutTimbre');
+  const elStatusDot = document.getElementById('audioStatusDot');
+  const elStatusText = document.getElementById('audioStatusText');
+
+  synth.onReadoutChange = ({ notesText, metaText, timbreLabel }) => {
+    elReadoutNote.textContent = notesText;
+    elReadoutMeta.textContent = metaText;
+    elReadoutTimbre.textContent = timbreLabel;
+  };
+
+  synth.onStateChange = (state) => {
+    const isRunning = state === 'running';
+    elStatusDot.classList.toggle('ready', isRunning);
+    elStatusText.textContent = isRunning ? '音频就绪' : '待发声';
+  };
+
+  const unlockAudioOnce = () => { synth.ensureContext(); };
+  window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+  window.addEventListener('keydown', unlockAudioOnce, { once: true });
+
+  // 全局音色切换
+  document.getElementById('timbreSelector').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-timbre]');
+    if (!btn) return;
+    document.querySelectorAll('#timbreSelector button').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    synth.setTimbre(btn.dataset.timbre);
+  });
+
+  // 全局音量滑块
+  const volSlider = document.getElementById('masterVolume');
+  const volValEl = document.getElementById('masterVolumeVal');
+  volSlider.addEventListener('input', () => {
+    const v = Number(volSlider.value);
+    volValEl.textContent = `${v}%`;
+    synth.setVolume(v / 100);
+  });
+
+  // 示波器模式切换
+  const scopeSwitch = document.getElementById('scopeModeSwitch');
+  function setScopeMode(mode) {
+    scope.setMode(mode);
+    scopeSwitch.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+  }
+  scopeSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-mode]');
+    if (!btn) return;
+    setScopeMode(btn.dataset.mode);
+  });
+
+  // 统一停止器
+  const stopCallbacks = [];
+  function registerStopper(fn) { stopCallbacks.push(fn); }
+  function stopAllActivePlayback(includeVoices = true) {
+    stopCallbacks.forEach((fn) => { try { fn(); } catch (_) {} });
+    if (includeVoices) synth.stopAllVoices();
+  }
+  document.getElementById('panicStopBtn').addEventListener('click', () => stopAllActivePlayback(true));
+
+  // 左侧目录导航与窄屏抽屉
+  const sidebarEl = document.getElementById('sidebar');
+  const mobileNavBtn = document.getElementById('mobileNavBtn');
+  function setMobileNavOpen(open) {
+    sidebarEl.classList.toggle('open', open);
+    mobileNavBtn.setAttribute('aria-expanded', String(open));
+  }
+  mobileNavBtn.addEventListener('click', () => setMobileNavOpen(!sidebarEl.classList.contains('open')));
+
+  let activeModule = 'm1';
+  const navButtons = document.querySelectorAll('#sidebar .nav-item');
+  const moduleViews = document.querySelectorAll('.module-view');
+
+  function switchModule(modId, updateHash = true) {
+    if (!['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].includes(modId)) return;
+    setMobileNavOpen(false);
+    if (activeModule !== modId) {
+      stopAllActivePlayback(true);
+      activeModule = modId;
+      navButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.module === modId));
+      moduleViews.forEach((v) => v.classList.toggle('active', v.id === `view-${modId}`));
+      if (updateHash && window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, '', `#${modId}`); } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    requestAnimationFrame(() => {
+      if (modId === 'm1') m1RedrawArcs();
+      if (modId === 'm2') drawConsonanceWave(m2ActiveRatioKey);
+      if (modId === 'm5') m5RedrawArcs();
+    });
+  }
+
+  sidebarEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.nav-item[data-module]');
+    if (!btn) return;
+    switchModule(btn.dataset.module);
+  });
+
+  document.getElementById('brandHomeLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    switchModule('m1');
+  });
+
+  /* ============================================================================
+   * 7. 模块 1：键盘、音名、唱名与半音/全音测量实验室
+   * ========================================================================== */
+  const m1Stage = document.getElementById('m1PianoStage');
+  const m1ArcSvg = document.getElementById('m1ArcSvg');
+  const m1MeasureHint = document.getElementById('m1MeasureHint');
+  const m1MeasureStat = document.getElementById('m1MeasureStat');
+  const m1NaturalBadgeArea = document.getElementById('m1NaturalBadgeArea');
+
+  let m1Mode = 'play';
+  let m1MeasurePair = [];
+  let m1ShowingNaturalDemo = false;
+  const m1HeldVoices = new Map();
+
+  const INTERVAL_SHORT_NAMES = [
+    '纯一度', '小二度', '大二度', '小三度', '大三度', '纯四度',
+    '三全音（增四/减五）', '纯五度', '小六度', '大六度', '小七度', '大七度', '纯八度'
+  ];
+
+  const m1Piano = new PianoKeyboard(document.getElementById('m1Keyboard'), {
+    startMidi: 48,
+    endMidi: 72,
+    showNoteName: true,
+    showSolfege: true,
+    showJianpu: false,
+    showFreq: false,
+    showKbd: true,
+    onKeyDown(midi) {
+      if (m1Mode === 'measure') {
+        handleM1MeasureClick(midi);
+        return;
+      }
+      m1ShowingNaturalDemo = false;
+      m1Piano.clearHighlights();
+      m1ArcSvg.innerHTML = '';
+      const voice = synth.startNote(midi, { label: midiToEnhName(midi) });
+      m1HeldVoices.set(`ptr-${midi}`, voice);
+      const meta = NOTE_META[midi % 12];
+      const f = midiToFreq(midi);
+      m1MeasureStat.textContent = `${midiToEnhName(midi)} · 唱名 ${meta.solfege} · 简谱 ${midiToJianpu(midi)} · ${f.toFixed(2)} Hz`;
+      m1NaturalBadgeArea.innerHTML = '';
+    },
+    onKeyUp(midi) {
+      const k = `ptr-${midi}`;
+      const voice = m1HeldVoices.get(k);
+      if (voice) { synth.stopVoice(voice); m1HeldVoices.delete(k); }
+    }
+  });
+
+  // 给模块 1 黑键唱名也做两行防裁切排版
+  document.querySelectorAll('#m1Keyboard .black-key .key-solfege').forEach((el) => {
+    if (el.textContent.includes('/')) el.innerHTML = el.textContent.replace('/', '<br>');
+  });
+
+  function isNaturalSemitonePair(a, b) {
+    const lo = Math.min(a, b);
+    const hi = Math.max(a, b);
+    if (hi - lo !== 1) return false;
+    const pcLo = lo % 12;
+    return pcLo === 4 || pcLo === 11;
+  }
+
+  function handleM1MeasureClick(midi) {
+    m1ShowingNaturalDemo = false;
+    if (m1MeasurePair.length >= 2) m1MeasurePair = [];
+    m1MeasurePair.push(midi);
+    synth.playNote(midi, 0.55, { label: midiToEnhName(midi) });
+
+    m1Piano.clearHighlights();
+    m1NaturalBadgeArea.innerHTML = '';
+
+    if (m1MeasurePair.length === 1) {
+      m1Piano.setHighlight(midi, 'hl-root', '起点 A');
+      m1ArcSvg.innerHTML = '';
+      m1MeasureStat.textContent = `已选起点 A：${midiToEnhName(midi)}（${midiToFreq(midi).toFixed(2)} Hz）— 请再点击第二个琴键 B`;
+      return;
+    }
+
+    const [a, b] = m1MeasurePair;
+    const lo = Math.min(a, b);
+    const hi = Math.max(a, b);
+    const semis = hi - lo;
+    const tones = semis / 2;
+
+    for (let m = lo + 1; m < hi; m++) m1Piano.setHighlight(m, 'hl-range');
+    m1Piano.setHighlight(a, 'hl-root', 'A');
+    m1Piano.setHighlight(b, 'hl-amber', 'B');
+
+    const ratio = midiToFreq(hi) / midiToFreq(lo);
+    const intName = semis <= 12 ? INTERVAL_SHORT_NAMES[semis] : `复音程（${Math.floor(semis / 12)} 八度 + ${semis % 12} 半音）`;
+    const tonesText = Number.isInteger(tones) ? `${tones}` : tones.toFixed(1);
+
+    m1MeasureStat.textContent = `${midiToEnhName(a)} ↔ ${midiToEnhName(b)}：相差 ${semis} 个半音 = ${tonesText} 个全音（${intName}，频率比 ${ratio.toFixed(3)}:1）`;
+
+    if (isNaturalSemitonePair(a, b)) {
+      const pairLabel = (lo % 12 === 4) ? 'E – F' : 'B – C';
+      m1NaturalBadgeArea.innerHTML = `<div class="natural-semi-alert">★ 天然半音：${pairLabel} 之间没有黑键，天生紧挨着只差 1 个半音！</div>`;
+    } else {
+      const crossed = [];
+      for (let m = lo; m < hi; m++) {
+        if (m % 12 === 4) crossed.push(`E${Math.floor(m / 12) - 1}–F${Math.floor(m / 12) - 1}`);
+        if (m % 12 === 11) crossed.push(`B${Math.floor(m / 12) - 1}–C${Math.floor((m + 1) / 12) - 1}`);
+      }
+      if (crossed.length > 0) {
+        m1NaturalBadgeArea.innerHTML = `<div class="badge badge-dom">区间跨过天然半音（无黑键）：${crossed.join('、')}</div>`;
+      }
+    }
+
+    const ctx = synth.ensureContext();
+    const t0 = ctx.currentTime + 0.05;
+    synth.playNote(a, 0.38, { startTime: t0, label: midiToEnhName(a) });
+    synth.playNote(b, 0.38, { startTime: t0 + 0.42, label: midiToEnhName(b) });
+    synth.playNote(a, 0.72, { startTime: t0 + 0.90, label: midiToEnhName(a) });
+    synth.playNote(b, 0.72, { startTime: t0 + 0.90, label: midiToEnhName(b) });
+
+    m1RedrawArcs();
+  }
+
+  function createSvgCircle(cx, cy, r, fill) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', String(cx));
+    c.setAttribute('cy', String(cy));
+    c.setAttribute('r', String(r));
+    c.setAttribute('fill', fill);
+    return c;
+  }
+
+  function createSvgPill(cx, cy, text, bg, stroke, textColor = '#3C3424') {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const approxW = Math.max(46, text.length * 10 + 18);
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', String(cx - approxW / 2));
+    rect.setAttribute('y', String(cy - 11));
+    rect.setAttribute('width', String(approxW));
+    rect.setAttribute('height', '22');
+    rect.setAttribute('rx', '11');
+    rect.setAttribute('fill', bg);
+    rect.setAttribute('stroke', stroke);
+    rect.setAttribute('stroke-width', '1.4');
+
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', String(cx));
+    t.setAttribute('y', String(cy + 4));
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', textColor);
+    t.setAttribute('font-size', '11.5');
+    t.setAttribute('font-weight', '700');
+    t.setAttribute('font-family', 'KaiTi, STKaiti, Consolas, serif');
+    t.textContent = text;
+    g.append(rect, t);
+    return g;
+  }
+
+  function m1RedrawArcs() {
+    m1ArcSvg.innerHTML = '';
+    if (m1ShowingNaturalDemo) {
+      drawNaturalSemitoneDemoArcs();
+      return;
+    }
+    if (m1Mode !== 'measure' || m1MeasurePair.length !== 2) return;
+    const [a, b] = m1MeasurePair;
+    const pA = m1Piano.getKeyTopCenter(a, m1Stage);
+    const pB = m1Piano.getKeyTopCenter(b, m1Stage);
+    if (!pA || !pB) return;
+
+    const semis = Math.abs(b - a);
+    const isNat = isNaturalSemitonePair(a, b);
+    const strokeColor = isNat ? '#8A0000' : '#24527A';
+    const midX = (pA.x + pB.x) / 2;
+    const arcTop = Math.max(10, 52 - Math.min(36, Math.abs(pB.x - pA.x) * 0.14));
+    const yBase = 66;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M ${pA.x} ${yBase} Q ${midX} ${arcTop} ${pB.x} ${yBase}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', strokeColor);
+    path.setAttribute('stroke-width', '2.5');
+    path.setAttribute('stroke-linecap', 'round');
+
+    const dotA = createSvgCircle(pA.x, yBase, 4.5, '#24527A');
+    const dotB = createSvgCircle(pB.x, yBase, 4.5, '#9A6012');
+    const labelText = isNat ? '1 半音（天然半音）' : `${semis} 半音 = ${(semis / 2).toFixed(semis % 2 ? 1 : 0)} 全音`;
+    const pill = createSvgPill(
+      midX,
+      Math.max(18, (arcTop + yBase) / 2 - 8),
+      labelText,
+      isNat ? '#F5DFDC' : '#F9F4E3',
+      strokeColor,
+      strokeColor
+    );
+    m1ArcSvg.append(path, dotA, dotB, pill);
+  }
+
+  function drawNaturalSemitoneDemoArcs() {
+    const pairs = [
+      [52, 53, 'E3–F3'],
+      [59, 60, 'B3–C4'],
+      [64, 65, 'E4–F4'],
+      [71, 72, 'B4–C5']
+    ];
+    m1Piano.clearHighlights();
+    m1ArcSvg.innerHTML = '';
+    pairs.forEach(([lo, hi, text]) => {
+      m1Piano.setHighlight(lo, 'hl-amber', '天然');
+      m1Piano.setHighlight(hi, 'hl-amber', '半音');
+      const p1 = m1Piano.getKeyTopCenter(lo, m1Stage);
+      const p2 = m1Piano.getKeyTopCenter(hi, m1Stage);
+      if (!p1 || !p2) return;
+      const midX = (p1.x + p2.x) / 2;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${p1.x} 66 Q ${midX} 24 ${p2.x} 66`);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#8A0000');
+      path.setAttribute('stroke-width', '2.4');
+      m1ArcSvg.append(
+        path,
+        createSvgCircle(p1.x, 66, 3.8, '#8A0000'),
+        createSvgCircle(p2.x, 66, 3.8, '#8A0000'),
+        createSvgPill(midX, 24, text, '#F5DFDC', '#8A0000', '#8A0000')
+      );
+    });
+  }
+
+  document.getElementById('m1ModeSwitch').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-m1mode]');
+    if (!btn) return;
+    m1Mode = btn.dataset.m1mode;
+    m1MeasurePair = [];
+    m1ShowingNaturalDemo = false;
+    m1Piano.clearHighlights();
+    m1ArcSvg.innerHTML = '';
+    m1NaturalBadgeArea.innerHTML = '';
+    document.querySelectorAll('#m1ModeSwitch button').forEach((b) => b.classList.toggle('active', b === btn));
+    if (m1Mode === 'measure') {
+      m1MeasureHint.textContent = '测量模式已开启：依次点击任意两个琴键，自动连线计算半音与全音距离。';
+      m1MeasureStat.textContent = '请点击第 1 个琴键（起点 A）';
+    } else {
+      m1MeasureHint.textContent = '自由弹奏提示：鼠标点击，或按电脑键盘下排 Z~M（C3–B3）与上排 Q~I（C4–C5）弹奏；黑键用 S/D/G/H/J 与 2/3/5/6/7。';
+      m1MeasureStat.textContent = '已切换至自由弹奏模式';
+    }
+  });
+
+  document.getElementById('m1HighlightNaturalBtn').addEventListener('click', () => {
+    m1ShowingNaturalDemo = true;
+    m1MeasurePair = [];
+    drawNaturalSemitoneDemoArcs();
+    m1MeasureStat.textContent = '全键盘天然半音位置：E3–F3、B3–C4、E4–F4、B4–C5（白键之间直接相邻，没有黑键）';
+    m1NaturalBadgeArea.innerHTML = '<div class="natural-semi-alert">★ 记住这 2 组无黑键缝隙，是理解音阶步长公式的关键</div>';
+    const ctx = synth.ensureContext();
+    const t0 = ctx.currentTime + 0.04;
+    synth.playNote(64, 0.35, { startTime: t0 });
+    synth.playNote(65, 0.42, { startTime: t0 + 0.36 });
+    synth.playNote(71, 0.35, { startTime: t0 + 0.95 });
+    synth.playNote(72, 0.48, { startTime: t0 + 1.31 });
+  });
+
+  const labelBindings = [
+    ['lblNoteName', 'noteName'],
+    ['lblSolfege', 'solfege'],
+    ['lblJianpu', 'jianpu'],
+    ['lblFreq', 'freq'],
+    ['lblKbd', 'kbd']
+  ];
+  labelBindings.forEach(([id, prop]) => {
+    const input = document.getElementById(id);
+    input.addEventListener('change', () => {
+      input.closest('.pill-check').classList.toggle('checked', input.checked);
+      m1Piano.updateLabels({ [prop]: input.checked });
+    });
+  });
+
+  // 电脑键盘弹奏支持
+  const pressedKbdKeys = new Map();
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { stopAllActivePlayback(true); return; }
+    if (activeModule !== 'm1' || m1Mode !== 'play') return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+
+    const k = e.key.toLowerCase();
+    const midi = KBD_KEY_MAP[k];
+    if (midi === undefined || pressedKbdKeys.has(k)) return;
+    e.preventDefault();
+    const voice = synth.startNote(midi, { label: midiToEnhName(midi) });
+    pressedKbdKeys.set(k, { midi, voice });
+    m1Piano.setPressed(midi, true);
+    const meta = NOTE_META[midi % 12];
+    m1MeasureStat.textContent = `键盘 [${k.toUpperCase()}] → ${midiToEnhName(midi)} · ${meta.solfege} · ${midiToFreq(midi).toFixed(2)} Hz`;
+  });
+
+  window.addEventListener('keyup', (e) => {
+    const k = e.key.toLowerCase();
+    const rec = pressedKbdKeys.get(k);
+    if (!rec) return;
+    synth.stopVoice(rec.voice);
+    m1Piano.setPressed(rec.midi, false);
+    pressedKbdKeys.delete(k);
+  });
+
+  function releaseAllKeyboardVoices() {
+    pressedKbdKeys.forEach((rec) => {
+      synth.stopVoice(rec.voice, { immediate: true });
+      m1Piano.setPressed(rec.midi, false);
+    });
+    pressedKbdKeys.clear();
+    m1HeldVoices.forEach((v) => synth.stopVoice(v, { immediate: true }));
+    m1HeldVoices.clear();
+  }
+  window.addEventListener('blur', releaseAllKeyboardVoices);
+  registerStopper(releaseAllKeyboardVoices);
+
+  /* ============================================================================
+   * 8. 模块 2：泛音列叠加器与协和度 A/B 对比实验室
+   * ========================================================================== */
+  const harmonicsMixerEl = document.getElementById('harmonicsMixer');
+  const droneToggleBtn = document.getElementById('droneToggleBtn');
+  const harmonicControls = [];
+
+  const HARMONIC_NOTES_INFO = [
+    { num: 1, name: 'C3',  centsNote: '基音完全对齐' },
+    { num: 2, name: 'C4',  centsNote: '纯八度完全对齐' },
+    { num: 3, name: 'G4',  centsNote: '比平均律高约 2 音分' },
+    { num: 4, name: 'C5',  centsNote: '双八度完全对齐' },
+    { num: 5, name: 'E5',  centsNote: '比钢琴大三度低约 14 音分' },
+    { num: 6, name: 'G5',  centsNote: '比平均律高约 2 音分' },
+    { num: 7, name: 'Bb5', centsNote: '比钢琴低约 31 音分！' },
+    { num: 8, name: 'C6',  centsNote: '三八度完全对齐' }
+  ];
+
+  function buildHarmonicsMixer() {
+    harmonicsMixerEl.innerHTML = '';
+    const f0 = drone.baseFreq;
+
+    HARMONIC_NOTES_INFO.forEach((info, idx) => {
+      const f = f0 * info.num;
+      const nearestMidi = Math.round(69 + 12 * Math.log2(f / 440));
+      const nearestFreq = midiToFreq(nearestMidi);
+      const cents = Math.round(1200 * Math.log2(f / nearestFreq));
+      const centsStr = cents === 0 ? '0¢' : `${cents > 0 ? '+' : ''}${cents}¢`;
+      const centsClass = Math.abs(cents) >= 25 ? 'warn' : (Math.abs(cents) >= 10 ? 'mild' : '');
+
+      const strip = document.createElement('div');
+      strip.className = `harmonic-strip ${drone.enabled[idx] ? 'is-active' : ''} ${Math.abs(cents) >= 25 ? 'has-detune' : ''}`;
+      const sliderVal = Math.round(drone.levels[idx] * 100);
+
+      strip.innerHTML = `
+        <div class="harmonic-num">${info.num} 号 (${info.num}f₀)</div>
+        <div class="harmonic-note">${info.name}</div>
+        <div class="harmonic-freq">${f.toFixed(1)} Hz</div>
+        <div class="harmonic-cents ${centsClass}" title="${info.centsNote}">${centsStr}${Math.abs(cents) >= 25 ? ' 偏低' : ''}</div>
+        <div class="fader-wrap">
+          <input type="range" class="fader-vertical" min="0" max="100" value="${sliderVal}" aria-label="${info.num}号泛音音量">
+        </div>
+        <div class="harmonic-val">${sliderVal}%</div>
+        <button type="button" class="harmonic-toggle ${drone.enabled[idx] ? 'on' : ''}">${drone.enabled[idx] ? '开启' : '静音'}</button>
+      `;
+
+      const slider = strip.querySelector('input[type="range"]');
+      const valEl = strip.querySelector('.harmonic-val');
+      const toggleBtn = strip.querySelector('.harmonic-toggle');
+
+      const syncStrip = () => {
+        const lvl = Number(slider.value) / 100;
+        valEl.textContent = `${slider.value}%`;
+        toggleBtn.classList.toggle('on', drone.enabled[idx]);
+        toggleBtn.textContent = drone.enabled[idx] ? '开启' : '静音';
+        strip.classList.toggle('is-active', drone.enabled[idx] && lvl > 0);
+        drone.setHarmonic(idx, lvl, drone.enabled[idx]);
+      };
+
+      slider.addEventListener('input', () => {
+        if (!drone.enabled[idx] && Number(slider.value) > 0) drone.enabled[idx] = true;
+        syncStrip();
+      });
+      toggleBtn.addEventListener('click', () => {
+        drone.enabled[idx] = !drone.enabled[idx];
+        if (drone.enabled[idx] && Number(slider.value) === 0) slider.value = '40';
+        syncStrip();
+      });
+
+      harmonicsMixerEl.appendChild(strip);
+      harmonicControls.push({ slider, syncStrip });
+    });
+  }
+  buildHarmonicsMixer();
+
+  function updateDroneBtnUI() {
+    droneToggleBtn.textContent = drone.running ? '■ 停止持续发声' : '▶ 持续发声';
+    droneToggleBtn.classList.toggle('danger', drone.running);
+    droneToggleBtn.classList.toggle('primary', !drone.running);
+  }
+
+  droneToggleBtn.addEventListener('click', () => {
+    if (drone.running) {
+      drone.stop();
+    } else {
+      stopM2Consonance();
+      drone.start();
+      setScopeMode('spectrum');
+    }
+    updateDroneBtnUI();
+  });
+
+  document.getElementById('m2SwitchSpectrumBtn').addEventListener('click', () => setScopeMode('spectrum'));
+
+  const H_PRESETS = {
+    fundamental: [100, 0, 0, 0, 0, 0, 0, 0],
+    warm:        [90, 35, 16, 8, 4, 0, 0, 0],
+    bright:      [85, 65, 50, 40, 32, 26, 20, 16],
+    clarinet:    [95, 0, 58, 0, 34, 0, 18, 0]
+  };
+  document.querySelectorAll('button[data-hpreset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const arr = H_PRESETS[btn.dataset.hpreset];
+      if (!arr) return;
+      arr.forEach((v, idx) => {
+        drone.enabled[idx] = v > 0;
+        harmonicControls[idx].slider.value = String(v);
+        harmonicControls[idx].syncStrip();
+      });
+      if (!drone.running) {
+        stopM2Consonance();
+        drone.start();
+        setScopeMode('spectrum');
+        updateDroneBtnUI();
+      }
+    });
+  });
+
+  registerStopper(() => {
+    if (drone.running) { drone.stop(); updateDroneBtnUI(); }
+  });
+
+  // 协和度 A/B 对比实验室
+  const CONSONANCE_ITEMS = [
+    {
+      key: 'octave', name: '纯八度', ratioText: '2 : 1', ratio: 2 / 1,
+      level: '极度协和', badgeCls: 'badge-tonic', color: '#24527A',
+      desc: '高音每秒振动恰好是低音的 2 倍，每 1 个基音周期便完全重合，波形极其光滑平稳。'
+    },
+    {
+      key: 'fifth', name: '纯五度', ratioText: '3 : 2', ratio: 3 / 2,
+      level: '高度协和', badgeCls: 'badge-tonic', color: '#2B6291',
+      desc: '低音走 2 圈、高音刚好走 3 圈重新对齐，合成波形规整清晰，听感开阔稳固。'
+    },
+    {
+      key: 'major3', name: '大三度', ratioText: '5 : 4', ratio: 5 / 4,
+      level: '温暖协和', badgeCls: 'badge-subdom', color: '#2D6A4F',
+      desc: '低音 4 圈对应高音 5 圈，波形稍微丰富但依然规整周期重复，柔和明亮。'
+    },
+    {
+      key: 'minor2', name: '小二度', ratioText: '16 : 15', ratio: 16 / 15,
+      level: '强烈不协和', badgeCls: 'badge-dis', color: '#8A0000',
+      desc: '两音频率差仅约 17.4 Hz，波峰波谷反复相消再叠加，形成剧烈的“拍频颤动”（粗糙摩擦感）！'
+    },
+    {
+      key: 'tritone', name: '三全音', ratioText: '√2 : 1', ratio: Math.SQRT2,
+      level: '悬空不协和', badgeCls: 'badge-dom', color: '#9A6012',
+      desc: '频率比为无理数 1.4142:1，波形几乎找不到简单周期对齐点，充满悬空不安感。'
+    }
+  ];
+
+  const consonanceGrid = document.getElementById('consonanceGrid');
+  const consonanceCanvas = document.getElementById('consonanceCanvas');
+  const consonanceCaption = document.getElementById('consonanceCaption');
+  let m2ActiveRatioKey = 'octave';
+  let m2ConsonanceVoices = [];
+  let m2ConsonanceTimer = null;
+
+  function stopM2Consonance() {
+    if (m2ConsonanceTimer) { clearTimeout(m2ConsonanceTimer); m2ConsonanceTimer = null; }
+    m2ConsonanceVoices.forEach((v) => synth.stopVoice(v, { immediate: true }));
+    m2ConsonanceVoices = [];
+    consonanceGrid.querySelectorAll('.consonance-btn').forEach((b) => b.classList.remove('playing'));
+  }
+  registerStopper(stopM2Consonance);
+  document.getElementById('m2StopConsonanceBtn').addEventListener('click', stopM2Consonance);
+
+  CONSONANCE_ITEMS.forEach((item) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'consonance-btn';
+    btn.dataset.rkey = item.key;
+    btn.innerHTML = `
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;">
+        <span style="font-weight:700;font-size:15.5px;">${item.name}</span>
+        <span class="badge ${item.badgeCls}">${item.level}</span>
+      </div>
+      <div class="consonance-ratio" style="color:${item.color};">${item.ratioText}</div>
+      <div style="font-size:12.5px;color:var(--soft);">点击试听纯正弦双音</div>
+    `;
+    btn.addEventListener('click', () => {
+      if (drone.running) { drone.stop(); updateDroneBtnUI(); }
+      stopM2Consonance();
+      m2ActiveRatioKey = item.key;
+      btn.classList.add('playing');
+      setScopeMode('wave');
+
+      const f1 = midiToFreq(60);
+      const f2 = f1 * item.ratio;
+      const v1 = synth.playPureFreq(f1, 2.8, { velocity: 0.56, label: `C4 (${f1.toFixed(1)}Hz)` });
+      const v2 = synth.playPureFreq(f2, 2.8, { velocity: 0.56, label: `${item.name} (${f2.toFixed(1)}Hz)` });
+      m2ConsonanceVoices = [v1, v2];
+      synth.setCustomReadout(
+        `协和度对比 · ${item.name} (${item.ratioText})`,
+        `低音 C4 = ${f1.toFixed(2)} Hz + 高音 = ${f2.toFixed(2)} Hz | 频差 ${(f2 - f1).toFixed(2)} Hz`
+      );
+      drawConsonanceWave(item.key);
+
+      m2ConsonanceTimer = setTimeout(() => {
+        btn.classList.remove('playing');
+        m2ConsonanceVoices = [];
+        synth.setCustomReadout(null, null);
+      }, 2950);
+    });
+    consonanceGrid.appendChild(btn);
+  });
+
+  function drawConsonanceWave(key) {
+    const item = CONSONANCE_ITEMS.find((i) => i.key === key) || CONSONANCE_ITEMS[0];
+    const rect = consonanceCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, Math.floor(rect.width || 700));
+    const h = 170;
+    consonanceCanvas.width = Math.floor(w * dpr);
+    consonanceCanvas.height = Math.floor(h * dpr);
+
+    const ctx = consonanceCanvas.getContext('2d');
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    // 古纸声学图谱风格底色与参考线
+    ctx.fillStyle = '#FAF5E5';
+    ctx.fillRect(0, 0, w, h);
+
+    const topCenter = 46;
+    const botCenter = 126;
+    const ampTop = 24;
+    const ampBot = 31;
+    const cycles = item.key === 'minor2' ? 24 : (item.key === 'tritone' ? 10 : 6);
+
+    ctx.strokeStyle = 'rgba(155, 138, 102, 0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, topCenter); ctx.lineTo(w, topCenter);
+    ctx.moveTo(0, botCenter); ctx.lineTo(w, botCenter);
+    ctx.stroke();
+
+    // 低音正弦波（靛蓝）
+    ctx.strokeStyle = 'rgba(36, 82, 122, 0.68)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x++) {
+      const t = (x / w) * cycles * Math.PI * 2;
+      const y = topCenter - Math.sin(t) * ampTop;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // 高音正弦波（对应功能色）
+    ctx.strokeStyle = item.color;
+    ctx.globalAlpha = 0.72;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x++) {
+      const t = (x / w) * cycles * Math.PI * 2;
+      const y = topCenter - Math.sin(t * item.ratio) * ampTop;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // 合成叠加波形（深墨褐粗线，古籍铜版波形图质感）
+    ctx.strokeStyle = '#3C3424';
+    ctx.lineWidth = 2.3;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x++) {
+      const t = (x / w) * cycles * Math.PI * 2;
+      const sum = (Math.sin(t) + Math.sin(t * item.ratio)) * 0.5;
+      const y = botCenter - sum * ampBot;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.font = '12px KaiTi, STKaiti, Consolas, serif';
+    ctx.fillStyle = '#24527A';
+    ctx.fillText('上方：低音 C4（靛蓝）与高音（' + item.ratioText + '）各自正弦波', 10, 16);
+    ctx.fillStyle = item.key === 'minor2' ? '#8A0000' : '#3C3424';
+    ctx.fillText('下方：两者同时发声的合成波 — ' + (item.key === 'minor2' ? '明显拍频包络起伏！' : item.level), 10, 91);
+
+    ctx.restore();
+
+    consonanceCaption.innerHTML = `
+      <span><strong style="color:${item.color};">${item.name}（${item.ratioText}）</strong>：${item.desc}</span>
+      <span style="font-family:var(--mono);color:var(--soft);">展示 ${cycles} 个基音周期</span>
+    `;
+  }
+
+  /* ============================================================================
+   * 9. 模块 3：音符时值、节拍器与切分/三连音
+   * ========================================================================== */
+  const m3BpmSlider = document.getElementById('m3BpmSlider');
+  const m3BpmVal = document.getElementById('m3BpmVal');
+  let m3Bpm = 96;
+  let m3RunToken = 0;
+  let m3Timers = [];
+  let metronomeRunning = false;
+
+  function clearM3Playback() {
+    m3RunToken++;
+    m3Timers.forEach((id) => clearTimeout(id));
+    m3Timers = [];
+    document.querySelectorAll('.duration-row.playing').forEach((r) => r.classList.remove('playing'));
+    document.querySelectorAll('.duration-seg.lit').forEach((s) => s.classList.remove('lit'));
+    document.querySelectorAll('.beat-cell.lit').forEach((c) => c.classList.remove('lit'));
+    document.querySelectorAll('.pattern-step.lit').forEach((s) => s.classList.remove('lit'));
+    metronomeRunning = false;
+    updateMetronomeBtnUI();
+  }
+  registerStopper(clearM3Playback);
+
+  document.getElementById('m3StopBtn').addEventListener('click', clearM3Playback);
+  m3BpmSlider.addEventListener('input', () => {
+    m3Bpm = Number(m3BpmSlider.value);
+    m3BpmVal.textContent = `${m3Bpm} BPM`;
+  });
+
+  const DURATION_ROWS = [
+    { id: 'whole', name: '全音符', subtitle: '4 拍 · 占满整小节', segments: [{ beats: 4, label: '4 拍', secondary: false }] },
+    { id: 'half', name: '二分音符', subtitle: '2 拍 · 每小节 2 个', segments: [{ beats: 2, label: '2 拍', secondary: false }, { beats: 2, label: '2 拍', secondary: false }] },
+    { id: 'quarter', name: '四分音符', subtitle: '1 拍 · 标准节拍单位', segments: Array.from({ length: 4 }, () => ({ beats: 1, label: '1 拍', secondary: false })) },
+    { id: 'eighth', name: '八分音符', subtitle: '0.5 拍 · 1 拍均分 2 下', segments: Array.from({ length: 8 }, () => ({ beats: 0.5, label: '0.5', secondary: false })) },
+    { id: 'sixteenth', name: '十六分音符', subtitle: '0.25 拍 · 1 拍均分 4 下', segments: Array.from({ length: 16 }, () => ({ beats: 0.25, label: '¼', secondary: false })) },
+    {
+      id: 'dotted_quarter', name: '附点四分音符', subtitle: '1.5 拍 (1+0.5) + 八分补拍',
+      segments: [
+        { beats: 1.5, label: '附点四分 1.5 拍', secondary: false },
+        { beats: 0.5, label: '八分 0.5', secondary: true },
+        { beats: 1.5, label: '附点四分 1.5 拍', secondary: false },
+        { beats: 0.5, label: '八分 0.5', secondary: true }
+      ]
+    }
+  ];
+
+  const durationListEl = document.getElementById('durationList');
+  DURATION_ROWS.forEach((row) => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'duration-row';
+    rowEl.innerHTML = `
+      <div class="duration-meta">
+        <span class="duration-name">▶ ${row.name}</span>
+        <span class="duration-beats">${row.subtitle}</span>
+      </div>
+      <div class="duration-track"></div>
+    `;
+    const track = rowEl.querySelector('.duration-track');
+    const segEls = row.segments.map((seg) => {
+      const s = document.createElement('div');
+      s.className = `duration-seg ${seg.secondary ? 'secondary' : ''}`;
+      s.style.flex = `${seg.beats} 0 0%`;
+      s.textContent = seg.label;
+      track.appendChild(s);
+      return s;
+    });
+
+    rowEl.addEventListener('click', () => {
+      clearM3Playback();
+      const token = m3RunToken;
+      rowEl.classList.add('playing');
+      const ctx = synth.ensureContext();
+      const beatSec = 60 / m3Bpm;
+      const baseTime = ctx.currentTime + 0.05;
+
+      for (let bar = 0; bar < 2; bar++) {
+        const barStart = baseTime + bar * 4 * beatSec;
+        for (let b = 0; b < 4; b++) {
+          synth.playPercussion(b === 0 ? 'strong' : (b === 2 ? 'substrong' : 'weak'), barStart + b * beatSec);
+        }
+        let cursorBeats = 0;
+        row.segments.forEach((seg, sIdx) => {
+          const noteStart = barStart + cursorBeats * beatSec;
+          const noteDur = Math.max(0.08, seg.beats * beatSec * 0.86);
+          synth.playNote(seg.secondary ? 64 : 60, noteDur, { startTime: noteStart, velocity: 0.72 });
+
+          const delayMs = Math.max(0, (noteStart - ctx.currentTime) * 1000);
+          m3Timers.push(setTimeout(() => {
+            if (token !== m3RunToken) return;
+            segEls.forEach((el) => el.classList.remove('lit'));
+            segEls[sIdx].classList.add('lit');
+          }, delayMs));
+          m3Timers.push(setTimeout(() => {
+            if (token !== m3RunToken) return;
+            segEls[sIdx].classList.remove('lit');
+          }, delayMs + noteDur * 1000));
+
+          cursorBeats += seg.beats;
+        });
+      }
+
+      m3Timers.push(setTimeout(() => {
+        if (token !== m3RunToken) return;
+        rowEl.classList.remove('playing');
+      }, 8 * beatSec * 1000 + 180));
+    });
+    durationListEl.appendChild(rowEl);
+  });
+
+  const METERS = {
+    '4/4': {
+      desc: '4/4 拍：每小节 4 拍，强弱规律为“强 - 弱 - 次强 - 弱”，流行、摇滚与古典最常见。',
+      beats: [
+        { num: 1, type: 'strong', label: '强' },
+        { num: 2, type: 'weak', label: '弱' },
+        { num: 3, type: 'substrong', label: '次强' },
+        { num: 4, type: 'weak', label: '弱' }
+      ],
+      unitScale: 1
+    },
+    '3/4': {
+      desc: '3/4 拍：每小节 3 拍，强弱规律为“强 - 弱 - 弱”，典型圆舞曲（华尔兹）旋转律动。',
+      beats: [
+        { num: 1, type: 'strong', label: '强' },
+        { num: 2, type: 'weak', label: '弱' },
+        { num: 3, type: 'weak', label: '弱' }
+      ],
+      unitScale: 1
+    },
+    '6/8': {
+      desc: '6/8 拍：每小节 6 个八分音符，强弱为“强 - 弱 - 弱 - 次强 - 弱 - 弱”，摇曳柔和的复拍子。',
+      beats: [
+        { num: 1, type: 'strong', label: '强' },
+        { num: 2, type: 'weak', label: '弱' },
+        { num: 3, type: 'weak', label: '弱' },
+        { num: 4, type: 'substrong', label: '次强' },
+        { num: 5, type: 'weak', label: '弱' },
+        { num: 6, type: 'weak', label: '弱' }
+      ],
+      unitScale: 0.55
+    }
+  };
+
+  let activeMeter = '4/4';
+  const meterGridEl = document.getElementById('meterGrid');
+  const meterDescEl = document.getElementById('meterDesc');
+  const metronomeToggleBtn = document.getElementById('metronomeToggleBtn');
+  let meterCellEls = [];
+
+  function renderMeterGrid() {
+    const cfg = METERS[activeMeter];
+    meterDescEl.textContent = cfg.desc;
+    meterGridEl.innerHTML = '';
+    meterCellEls = cfg.beats.map((b) => {
+      const cell = document.createElement('div');
+      cell.className = `beat-cell ${b.type}`;
+      cell.innerHTML = `
+        <div class="beat-bar"></div>
+        <div style="font-family:var(--latin);font-weight:700;font-size:17px;">${b.num}</div>
+        <div style="font-size:13px;color:var(--soft);">${b.label}</div>
+      `;
+      meterGridEl.appendChild(cell);
+      return cell;
+    });
+  }
+  renderMeterGrid();
+
+  function updateMetronomeBtnUI() {
+    metronomeToggleBtn.textContent = metronomeRunning ? '■ 停止节拍器' : '▶ 启动节拍器';
+    metronomeToggleBtn.classList.toggle('danger', metronomeRunning);
+    metronomeToggleBtn.classList.toggle('primary', !metronomeRunning);
+  }
+
+  function startMetronomeLoop() {
+    clearM3Playback();
+    metronomeRunning = true;
+    updateMetronomeBtnUI();
+    const token = m3RunToken;
+    const ctx = synth.ensureContext();
+    let stepIdx = 0;
+    let nextTime = ctx.currentTime + 0.05;
+
+    function tick() {
+      if (!metronomeRunning || token !== m3RunToken) return;
+      const cfg = METERS[activeMeter];
+      const cellIdx = stepIdx % cfg.beats.length;
+      const b = cfg.beats[cellIdx];
+      const stepSec = (60 / m3Bpm) * cfg.unitScale;
+
+      synth.playPercussion(b.type, nextTime);
+      const delayMs = Math.max(0, (nextTime - ctx.currentTime) * 1000);
+      m3Timers.push(setTimeout(() => {
+        if (!metronomeRunning || token !== m3RunToken) return;
+        meterCellEls.forEach((c) => c.classList.remove('lit'));
+        if (meterCellEls[cellIdx]) meterCellEls[cellIdx].classList.add('lit');
+      }, delayMs));
+
+      stepIdx++;
+      nextTime += stepSec;
+      const waitNext = Math.max(20, (nextTime - ctx.currentTime - 0.04) * 1000);
+      m3Timers.push(setTimeout(tick, waitNext));
+    }
+    tick();
+  }
+
+  document.getElementById('meterSelector').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-meter]');
+    if (!btn) return;
+    activeMeter = btn.dataset.meter;
+    document.querySelectorAll('#meterSelector button').forEach((b) => b.classList.toggle('active', b === btn));
+    const wasRunning = metronomeRunning;
+    renderMeterGrid();
+    if (wasRunning) startMetronomeLoop();
+  });
+
+  metronomeToggleBtn.addEventListener('click', () => {
+    if (metronomeRunning) clearM3Playback();
+    else startMetronomeLoop();
+  });
+
+  // 切分音与三连音对比
+  const syncVisualEl = document.getElementById('syncVisual');
+  const tripletVisualEl = document.getElementById('tripletVisual');
+
+  function renderSyncVisual(mode) {
+    const labels = ['1', '&', '2', '&', '3', '&', '4', '&'];
+    const hits = mode === 'sync' ? [0, 2, 3, 6] : [0, 2, 4, 6];
+    syncVisualEl.innerHTML = '';
+    return labels.map((lb, idx) => {
+      const div = document.createElement('div');
+      const isHit = hits.includes(idx);
+      const isSyncAccent = mode === 'sync' && idx === 3;
+      div.className = `pattern-step ${isSyncAccent ? 'syncopated' : (isHit ? 'hit' : '')}`;
+      div.textContent = isSyncAccent ? '& ★' : (isHit ? lb : (mode === 'sync' && idx === 4 ? '—延—' : lb));
+      syncVisualEl.appendChild(div);
+      return div;
+    });
+  }
+  renderSyncVisual('straight');
+
+  function playSyncComparison(mode) {
+    clearM3Playback();
+    const token = m3RunToken;
+    const stepEls = renderSyncVisual(mode);
+    const ctx = synth.ensureContext();
+    const beatSec = 60 / m3Bpm;
+    const eighthSec = beatSec / 2;
+    const baseTime = ctx.currentTime + 0.05;
+
+    const pattern = mode === 'sync'
+      ? [
+          { idx: 0, dur: 1.0, midi: 60, vel: 0.72 },
+          { idx: 2, dur: 0.48, midi: 62, vel: 0.65 },
+          { idx: 3, dur: 1.45, midi: 67, vel: 0.90 },
+          { idx: 6, dur: 0.95, midi: 64, vel: 0.72 }
+        ]
+      : [
+          { idx: 0, dur: 0.85, midi: 60, vel: 0.76 },
+          { idx: 2, dur: 0.85, midi: 62, vel: 0.70 },
+          { idx: 4, dur: 0.85, midi: 64, vel: 0.74 },
+          { idx: 6, dur: 0.85, midi: 67, vel: 0.70 }
+        ];
+
+    for (let bar = 0; bar < 2; bar++) {
+      const barStart = baseTime + bar * 4 * beatSec;
+      for (let b = 0; b < 4; b++) synth.playPercussion(b === 0 ? 'strong' : 'weak', barStart + b * beatSec);
+      pattern.forEach((p) => {
+        const t = barStart + p.idx * eighthSec;
+        synth.playNote(p.midi, p.dur * eighthSec, { startTime: t, velocity: p.vel });
+        const ms = Math.max(0, (t - ctx.currentTime) * 1000);
+        m3Timers.push(setTimeout(() => {
+          if (token !== m3RunToken) return;
+          stepEls.forEach((el) => el.classList.remove('lit'));
+          stepEls[p.idx].classList.add('lit');
+        }, ms));
+      });
+    }
+    m3Timers.push(setTimeout(() => {
+      if (token !== m3RunToken) return;
+      stepEls.forEach((el) => el.classList.remove('lit'));
+    }, 8 * beatSec * 1000 + 150));
+  }
+
+  document.getElementById('btnStraight4').addEventListener('click', () => playSyncComparison('straight'));
+  document.getElementById('btnSyncopated').addEventListener('click', () => playSyncComparison('sync'));
+
+  function renderTripletVisual(subdiv) {
+    const total = subdiv * 2;
+    tripletVisualEl.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
+    tripletVisualEl.innerHTML = '';
+    const els = [];
+    for (let i = 0; i < total; i++) {
+      const beatNum = Math.floor(i / subdiv) + 1;
+      const posInBeat = i % subdiv;
+      const div = document.createElement('div');
+      div.className = `pattern-step ${subdiv === 3 ? 'syncopated' : 'hit'}`;
+      div.textContent = posInBeat === 0 ? `拍${beatNum}` : (subdiv === 2 ? '&' : (posInBeat === 1 ? 'tri' : 'plet'));
+      tripletVisualEl.appendChild(div);
+      els.push(div);
+    }
+    return els;
+  }
+  renderTripletVisual(2);
+
+  function playTupletComparison(subdiv) {
+    clearM3Playback();
+    const token = m3RunToken;
+    const stepEls = renderTripletVisual(subdiv);
+    const ctx = synth.ensureContext();
+    const beatSec = 60 / m3Bpm;
+    const subSec = beatSec / subdiv;
+    const baseTime = ctx.currentTime + 0.05;
+    const melodic = subdiv === 3 ? [60, 64, 67] : [60, 67];
+
+    for (let b = 0; b < 4; b++) {
+      const bStart = baseTime + b * beatSec;
+      synth.playPercussion(b === 0 ? 'strong' : 'weak', bStart);
+      for (let s = 0; s < subdiv; s++) {
+        const t = bStart + s * subSec;
+        synth.playNote(melodic[s], Math.max(0.08, subSec * 0.78), { startTime: t, velocity: s === 0 ? 0.78 : 0.58 });
+        const visualIdx = (b % 2) * subdiv + s;
+        const ms = Math.max(0, (t - ctx.currentTime) * 1000);
+        m3Timers.push(setTimeout(() => {
+          if (token !== m3RunToken) return;
+          stepEls.forEach((el) => el.classList.remove('lit'));
+          if (stepEls[visualIdx]) stepEls[visualIdx].classList.add('lit');
+        }, ms));
+      }
+    }
+    m3Timers.push(setTimeout(() => {
+      if (token !== m3RunToken) return;
+      stepEls.forEach((el) => el.classList.remove('lit'));
+    }, 4 * beatSec * 1000 + 160));
+  }
+
+  document.getElementById('btnDuplet').addEventListener('click', () => playTupletComparison(2));
+  document.getElementById('btnTriplet').addEventListener('click', () => playTupletComparison(3));
+
+  /* ============================================================================
+   * 10. 模块 4：全套音程实验室（0~12 半音）与盲听测验
+   * ========================================================================== */
+  const INTERVALS_13 = [
+    { semi: 0,  abbr: 'P1', name: '纯一度',           target: 'C4',  grade: '极度协和',   badge: 'badge-tonic',  hl: 'hl-root',  desc: '完全同一个音，零距离重合，没有任何张力。' },
+    { semi: 1,  abbr: 'm2', name: '小二度',           target: 'Db4', grade: '极不协和',   badge: 'badge-dis',    hl: 'hl-red',   desc: '紧贴摩擦刺耳，像《大白鲨》逼近的警报声。' },
+    { semi: 2,  abbr: 'M2', name: '大二度',           target: 'D4',  grade: '不协和',     badge: 'badge-dom',    hl: 'hl-amber', desc: '迈出轻快一步，像《生日快乐》开头的前两个音。' },
+    { semi: 3,  abbr: 'm3', name: '小三度',           target: 'Eb4', grade: '不完全协和', badge: 'badge-subdom', hl: 'hl-green', desc: '柔和略带忧伤，是小调情感色彩的灵魂。' },
+    { semi: 4,  abbr: 'M3', name: '大三度',           target: 'E4',  grade: '不完全协和', badge: 'badge-subdom', hl: 'hl-green', desc: '明亮阳光舒展，像温暖微笑的大调基石。' },
+    { semi: 5,  abbr: 'P4', name: '纯四度',           target: 'F4',  grade: '完全协和',   badge: 'badge-tonic',  hl: 'hl-green', desc: '昂扬坚定，像《婚礼进行曲》或号角起音。' },
+    { semi: 6,  abbr: 'TT', name: '增四/减五(三全音)', target: 'F#4', grade: '强烈不协和', badge: 'badge-dis',    hl: 'hl-red',   desc: '把八度正好劈成两半，悬空怪异、迫切想落地。' },
+    { semi: 7,  abbr: 'P5', name: '纯五度',           target: 'G4',  grade: '完全协和',   badge: 'badge-tonic',  hl: 'hl-green', desc: '极其空旷稳固，像《小星星》开头的一跃。' },
+    { semi: 8,  abbr: 'm6', name: '小六度',           target: 'Ab4', grade: '不完全协和', badge: 'badge-subdom', hl: 'hl-green', desc: '深情宽广又略带叹息，富有抒情张力。' },
+    { semi: 9,  abbr: 'M6', name: '大六度',           target: 'A4',  grade: '不完全协和', badge: 'badge-subdom', hl: 'hl-green', desc: '温暖浪漫上扬，民谣与经典流行常用跳进。' },
+    { semi: 10, abbr: 'm7', name: '小七度',           target: 'Bb4', grade: '不协和',     badge: 'badge-dom',    hl: 'hl-amber', desc: '微带爵士蓝调的慵懒悬念，渴望向内收束。' },
+    { semi: 11, abbr: 'M7', name: '大七度',           target: 'B4',  grade: '强烈不协和', badge: 'badge-dis',    hl: 'hl-red',   desc: '梦幻又锐利，像只差半步就能踏进高八度的家门。' },
+    { semi: 12, abbr: 'P8', name: '纯八度',           target: 'C5',  grade: '极度协和',   badge: 'badge-tonic',  hl: 'hl-green', desc: '频率正好翻倍，听起来是更高一层的“同一个音”。' }
+  ];
+
+  const intervalCardsGrid = document.getElementById('intervalCardsGrid');
+  const m4SelectedInfo = document.getElementById('m4SelectedInfo');
+  let m4PlayMode = 'up';
+
+  const m4Piano = new PianoKeyboard(document.getElementById('m4Keyboard'), {
+    startMidi: 48, endMidi: 72, showNoteName: true, showSolfege: false,
+    onKeyDown(midi) { synth.playNote(midi, 0.55, { label: midiToEnhName(midi) }); }
+  });
+
+  function playIntervalPair(baseMidi, semi, mode = m4PlayMode) {
+    const targetMidi = baseMidi + semi;
+    const ctx = synth.ensureContext();
+    const t0 = ctx.currentTime + 0.03;
+    if (mode === 'harmonic') {
+      synth.playNote(baseMidi, 1.15, { startTime: t0, label: midiToNoteName(baseMidi) });
+      synth.playNote(targetMidi, 1.15, { startTime: t0, label: midiToNoteName(targetMidi) });
+    } else if (mode === 'down') {
+      synth.playNote(targetMidi, 0.55, { startTime: t0, label: midiToNoteName(targetMidi) });
+      synth.playNote(baseMidi, 0.72, { startTime: t0 + 0.56, label: midiToNoteName(baseMidi) });
+    } else {
+      synth.playNote(baseMidi, 0.55, { startTime: t0, label: midiToNoteName(baseMidi) });
+      synth.playNote(targetMidi, 0.72, { startTime: t0 + 0.56, label: midiToNoteName(targetMidi) });
+    }
+  }
+
+  function highlightIntervalOnM4(item) {
+    m4Piano.clearHighlights();
+    if (item.semi === 0) {
+      m4Piano.setHighlight(60, 'hl-root', 'C4=C4');
+    } else {
+      m4Piano.setHighlight(60, 'hl-root', '基准');
+      m4Piano.setHighlight(60 + item.semi, item.hl, `+${item.semi}`);
+    }
+  }
+
+  INTERVALS_13.forEach((item) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'interval-card';
+    card.dataset.semi = String(item.semi);
+    card.innerHTML = `
+      <div class="interval-card-top">
+        <span class="interval-name">${item.name}</span>
+        <span class="badge ${item.badge}">${item.semi} 半音</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--mono);color:var(--soft);">
+        <span>C4–${item.target} (${item.abbr})</span>
+        <span>${item.grade}</span>
+      </div>
+      <div class="interval-desc">${item.desc}</div>
+    `;
+    card.addEventListener('click', () => {
+      intervalCardsGrid.querySelectorAll('.interval-card').forEach((c) => c.classList.remove('selected'));
+      card.classList.add('selected');
+      highlightIntervalOnM4(item);
+      playIntervalPair(60, item.semi, m4PlayMode);
+      const modeDesc = m4PlayMode === 'up'
+        ? `上行：C4 → ${item.target}`
+        : (m4PlayMode === 'down' ? `下行：${item.target} → C4` : `同时：C4 + ${item.target}`);
+      m4SelectedInfo.textContent = `当前音程：${item.name}（${item.semi} 半音 · ${item.grade}）｜${modeDesc}`;
+    });
+    intervalCardsGrid.appendChild(card);
+  });
+
+  document.getElementById('m4PlayMode').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-pmode]');
+    if (!btn) return;
+    m4PlayMode = btn.dataset.pmode;
+    document.querySelectorAll('#m4PlayMode button').forEach((b) => b.classList.toggle('active', b === btn));
+  });
+
+  // 盲听测验
+  const quizScopeSwitch = document.getElementById('quizScopeSwitch');
+  const quizNextBtn = document.getElementById('quizNextBtn');
+  const quizReplayBtn = document.getElementById('quizReplayBtn');
+  const quizResetBtn = document.getElementById('quizResetBtn');
+  const quizPrompt = document.getElementById('quizPrompt');
+  const quizOptionsEl = document.getElementById('quizOptions');
+  const quizStatsEl = document.getElementById('quizStats');
+
+  let quizScope = 'beginner';
+  let quizCurrent = null;
+  let quizAnswered = false;
+  let quizTotal = 0;
+  let quizCorrect = 0;
+  let quizStreak = 0;
+
+  function getQuizPool() {
+    return quizScope === 'beginner'
+      ? INTERVALS_13.filter((i) => [1, 4, 7, 12].includes(i.semi))
+      : INTERVALS_13.filter((i) => i.semi >= 1 && i.semi <= 12);
+  }
+
+  function updateQuizStatsUI() {
+    const pct = quizTotal > 0 ? `${Math.round((quizCorrect / quizTotal) * 100)}%` : '—';
+    quizStatsEl.innerHTML = `<span>已答: ${quizTotal}</span><span>正确: ${quizCorrect}</span><span>正确率: ${pct}</span><span>连胜: ${quizStreak}</span>`;
+  }
+
+  function renderQuizOptions() {
+    quizOptionsEl.innerHTML = '';
+    getQuizPool().forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt-btn';
+      btn.dataset.semi = String(item.semi);
+      btn.textContent = `${item.name} (${item.semi}半音)`;
+      btn.addEventListener('click', () => handleQuizAnswer(item, btn));
+      quizOptionsEl.appendChild(btn);
+    });
+  }
+  renderQuizOptions();
+
+  function startNewQuizQuestion() {
+    const pool = getQuizPool();
+    quizCurrent = pool[Math.floor(Math.random() * pool.length)];
+    quizAnswered = false;
+    quizReplayBtn.disabled = false;
+    m4Piano.clearHighlights();
+    intervalCardsGrid.querySelectorAll('.interval-card').forEach((c) => c.classList.remove('selected'));
+    quizOptionsEl.querySelectorAll('button').forEach((b) => b.classList.remove('correct', 'wrong'));
+    quizPrompt.textContent = '正在盲听：请辨别刚才播放的是哪一个音程？（可点“重听本题”）';
+    playIntervalPair(60, quizCurrent.semi, m4PlayMode);
+  }
+
+  function handleQuizAnswer(picked, btnEl) {
+    if (!quizCurrent) { startNewQuizQuestion(); return; }
+    if (quizAnswered) return;
+    quizAnswered = true;
+    quizTotal++;
+    if (picked.semi === quizCurrent.semi) {
+      quizCorrect++; quizStreak++;
+      btnEl.classList.add('correct');
+      quizPrompt.innerHTML = `<span style="color:var(--subdom);">✓ 回答正确！</span> 这正是 <strong>${quizCurrent.name}（${quizCurrent.semi} 半音）</strong> — ${quizCurrent.desc}`;
+    } else {
+      quizStreak = 0;
+      btnEl.classList.add('wrong');
+      const rightBtn = quizOptionsEl.querySelector(`button[data-semi="${quizCurrent.semi}"]`);
+      if (rightBtn) rightBtn.classList.add('correct');
+      quizPrompt.innerHTML = `<span style="color:var(--accent);">✕ 稍有偏差。</span> 正确答案是 <strong>${quizCurrent.name}（${quizCurrent.semi} 半音）</strong> — ${quizCurrent.desc}`;
+    }
+    highlightIntervalOnM4(quizCurrent);
+    updateQuizStatsUI();
+  }
+
+  quizScopeSwitch.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-scope]');
+    if (!btn) return;
+    quizScope = btn.dataset.scope;
+    quizScopeSwitch.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+    quizCurrent = null; quizReplayBtn.disabled = true;
+    renderQuizOptions();
+    quizPrompt.textContent = '已切换测试范围，点击“随机出题”开始盲听。';
+  });
+  quizNextBtn.addEventListener('click', startNewQuizQuestion);
+  quizReplayBtn.addEventListener('click', () => { if (quizCurrent) playIntervalPair(60, quizCurrent.semi, m4PlayMode); });
+  quizResetBtn.addEventListener('click', () => {
+    quizTotal = 0; quizCorrect = 0; quizStreak = 0;
+    quizCurrent = null; quizAnswered = false; quizReplayBtn.disabled = true;
+    quizOptionsEl.querySelectorAll('button').forEach((b) => b.classList.remove('correct', 'wrong'));
+    quizPrompt.textContent = '战绩已清空，点击“随机出题”重新开始。';
+    updateQuizStatsUI();
+  });
+
+  /* ============================================================================
+   * 11. 模块 5：音阶与调性构造器（严谨七声音阶字母级数拼写，修复导音拼写）
+   * ========================================================================== */
+  const m5RootPicker = document.getElementById('m5RootPicker');
+  const m5ScaleTypePicker = document.getElementById('m5ScaleTypePicker');
+  const m5InfoStrip = document.getElementById('m5InfoStrip');
+  const m5Stage = document.getElementById('m5PianoStage');
+  const m5ArcSvg = document.getElementById('m5ArcSvg');
+  const m5CompareExplain = document.getElementById('m5CompareExplain');
+
+  const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+  const LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+  const SCALE_DEFS = {
+    major: {
+      name: '自然大调', steps: [2, 2, 1, 2, 2, 2, 1],
+      degrees: ['1(主)', '2', '3', '4', '5', '6', '7', '1\''],
+      mood: '明亮、开朗、稳定、积极'
+    },
+    natural_minor: {
+      name: '自然小调', steps: [2, 1, 2, 2, 1, 2, 2],
+      degrees: ['1(主)', '2', 'b3', '4', '5', 'b6', 'b7', '1\''],
+      mood: '安静、内敛、略带忧郁抒情'
+    },
+    harmonic_minor: {
+      name: '和声小调', steps: [2, 1, 2, 2, 1, 3, 1],
+      degrees: ['1(主)', '2', 'b3', '4', '5', 'b6', '#7', '1\''],
+      mood: '神秘戏剧感（升高第7级产生强烈回归引力）'
+    },
+    pentatonic: {
+      name: '中国五声音阶（宫商角徴羽）', steps: [2, 2, 3, 2, 3],
+      degrees: ['宫', '商', '角', '徴', '羽', '高宫'],
+      mood: '清澈东方韵味（省去尖锐半音，怎么弹都柔和）'
+    }
+  };
+
+  // 大调与自然小调的标准主音字母与调号
+  const MAJOR_KEYS = [
+    { root: 'C',  sig: '0 升降号（全白键）' },
+    { root: 'Db', sig: '5 降号 (Bb Eb Ab Db Gb)' },
+    { root: 'D',  sig: '2 升号 (F# C#)' },
+    { root: 'Eb', sig: '3 降号 (Bb Eb Ab)' },
+    { root: 'E',  sig: '4 升号 (F# C# G# D#)' },
+    { root: 'F',  sig: '1 降号 (Bb)' },
+    { root: 'F#', sig: '6 升号 (F# C# G# D# A# E#)' },
+    { root: 'G',  sig: '1 升号 (F#)' },
+    { root: 'Ab', sig: '4 降号 (Bb Eb Ab Db)' },
+    { root: 'A',  sig: '3 升号 (F# C# G#)' },
+    { root: 'Bb', sig: '2 降号 (Bb Eb)' },
+    { root: 'B',  sig: '5 升号 (F# C# G# D# A#)' }
+  ];
+
+  const MINOR_KEYS = [
+    { root: 'C',  sig: '3 降号 (Bb Eb Ab)' },
+    { root: 'C#', sig: '4 升号 (F# C# G# D#)' },
+    { root: 'D',  sig: '1 降号 (Bb)' },
+    { root: 'Eb', sig: '6 降号 (Bb Eb Ab Db Gb Cb)' },
+    { root: 'E',  sig: '1 升号 (F#)' },
+    { root: 'F',  sig: '4 降号 (Bb Eb Ab Db)' },
+    { root: 'F#', sig: '3 升号 (F# C# G#)' },
+    { root: 'G',  sig: '2 降号 (Bb Eb)' },
+    { root: 'G#', sig: '5 升号 (F# C# G# D# A#)' },
+    { root: 'A',  sig: '0 升降号（全白键）' },
+    { root: 'Bb', sig: '5 降号 (Bb Eb Ab Db Gb)' },
+    { root: 'B',  sig: '2 升号 (F# C#)' }
+  ];
+
+  // 按标准乐理七音级字母顺序拼写每个音（如 D 和声小调严格输出 D E F G A Bb C# D）
+  function spellByLetter(letter, targetPc) {
+    const basePc = LETTER_PC[letter];
+    let diff = (targetPc - basePc + 12) % 12;
+    if (diff > 6) diff -= 12;
+    if (diff === 0) return letter;
+    if (diff === 1) return letter + '#';
+    if (diff === 2) return letter + '×';
+    if (diff === -1) return letter + 'b';
+    if (diff === -2) return letter + 'bb';
+    return NOTE_META[targetPc].sharp;
+  }
+
+  function spellScaleNoteNames(rootPc, scaleType, midiNotes) {
+    const keyInfo = (scaleType === 'major' || scaleType === 'pentatonic') ? MAJOR_KEYS[rootPc] : MINOR_KEYS[rootPc];
+    const startLetterIdx = LETTERS.indexOf(keyInfo.root[0]);
+    if (scaleType === 'pentatonic') {
+      // 大调五声对应大调 1, 2, 3, 5, 6, 8 级字母
+      const letterOffsets = [0, 1, 2, 4, 5, 0];
+      return midiNotes.map((m, idx) => spellByLetter(LETTERS[(startLetterIdx + letterOffsets[idx]) % 7], m % 12));
+    }
+    return midiNotes.map((m, idx) => spellByLetter(LETTERS[(startLetterIdx + idx) % 7], m % 12));
+  }
+
+  let m5RootPc = 0;
+  let m5ScaleType = 'major';
+  let m5PlayToken = 0;
+  let m5Timers = [];
+
+  function stopM5Playback() {
+    m5PlayToken++;
+    m5Timers.forEach((id) => clearTimeout(id));
+    m5Timers = [];
+  }
+  registerStopper(stopM5Playback);
+
+  const m5Piano = new PianoKeyboard(document.getElementById('m5Keyboard'), {
+    startMidi: 48, endMidi: 72, showNoteName: true, showSolfege: false,
+    onKeyDown(midi) { synth.playNote(midi, 0.55, { label: midiToEnhName(midi) }); }
+  });
+
+  ROOT_LABELS.forEach((lbl, pc) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `note-pick-btn ${pc === 0 ? 'active' : ''}`;
+    btn.dataset.pc = String(pc);
+    btn.textContent = lbl;
+    btn.addEventListener('click', () => {
+      stopM5Playback();
+      m5RootPc = pc;
+      m5CompareExplain.classList.remove('visible');
+      updateM5View();
+    });
+    m5RootPicker.appendChild(btn);
+  });
+
+  m5ScaleTypePicker.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-scale]');
+    if (!btn) return;
+    stopM5Playback();
+    m5ScaleType = btn.dataset.scale;
+    m5CompareExplain.classList.remove('visible');
+    updateM5View();
+  });
+
+  function getScaleMidiNotes(rootPc, scaleType) {
+    const def = SCALE_DEFS[scaleType];
+    const startMidi = rootPc === 0 ? 60 : (48 + rootPc);
+    const notes = [startMidi];
+    let cur = startMidi;
+    def.steps.forEach((st) => { cur += st; notes.push(cur); });
+    return notes;
+  }
+
+  function updateM5View() {
+    m5RootPicker.querySelectorAll('button').forEach((b) => b.classList.toggle('active', Number(b.dataset.pc) === m5RootPc));
+    m5ScaleTypePicker.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.scale === m5ScaleType));
+
+    const def = SCALE_DEFS[m5ScaleType];
+    const notes = getScaleMidiNotes(m5RootPc, m5ScaleType);
+    const keyInfo = (m5ScaleType === 'major' || m5ScaleType === 'pentatonic') ? MAJOR_KEYS[m5RootPc] : MINOR_KEYS[m5RootPc];
+    const noteNames = spellScaleNoteNames(m5RootPc, m5ScaleType, notes);
+
+    let sigDisplay = keyInfo.sig;
+    if (m5ScaleType === 'harmonic_minor') {
+      sigDisplay = `${keyInfo.sig} + 临时升高第7级导音 (${noteNames[6]})`;
+    } else if (m5ScaleType === 'pentatonic') {
+      sigDisplay = `${keyInfo.root} 宫调式（基于 ${keyInfo.root} 大调省去 4、7 级）`;
+    }
+
+    m5InfoStrip.innerHTML = `
+      <div class="info-tile">
+        <div class="info-tile-label">当前调性与音阶</div>
+        <div class="info-tile-val" style="color:var(--accent);">${keyInfo.root} ${def.name}</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">组成音（按标准乐理级数拼写）</div>
+        <div class="info-tile-val" style="font-family:var(--mono);font-size:14.5px;">${noteNames.join(' - ')}</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">调号 / 升降号数量</div>
+        <div class="info-tile-val" style="color:var(--tonic);font-size:14px;">${sigDisplay}</div>
+      </div>
+      <div class="info-tile">
+        <div class="info-tile-label">色彩听感特征</div>
+        <div class="info-tile-val" style="font-size:14px;color:var(--subdom);">${def.mood}</div>
+      </div>
+    `;
+
+    m5Piano.clearHighlights();
+    notes.forEach((midi, idx) => {
+      const isRoot = idx === 0 || idx === notes.length - 1;
+      m5Piano.setHighlight(midi, isRoot ? 'hl-root' : 'hl-green', def.degrees[idx] || '');
+    });
+
+    requestAnimationFrame(m5RedrawArcs);
+  }
+
+  function m5RedrawArcs() {
+    m5ArcSvg.innerHTML = '';
+    const def = SCALE_DEFS[m5ScaleType];
+    const notes = getScaleMidiNotes(m5RootPc, m5ScaleType);
+
+    for (let i = 0; i < def.steps.length; i++) {
+      const p1 = m5Piano.getKeyTopCenter(notes[i], m5Stage);
+      const p2 = m5Piano.getKeyTopCenter(notes[i + 1], m5Stage);
+      if (!p1 || !p2) continue;
+
+      const step = def.steps[i];
+      const midX = (p1.x + p2.x) / 2;
+      const yBase = 66;
+      const apex = step === 1 ? 30 : (step === 2 ? 20 : 12);
+
+      let stroke = '#24527A', bg = '#E1EAF0', label = '全';
+      if (step === 1) {
+        stroke = '#8A0000'; bg = '#F5DFDC'; label = '半';
+      } else if (step === 3) {
+        stroke = '#68437C'; bg = '#EBE3F0'; label = m5ScaleType === 'harmonic_minor' ? '增2(3)' : '3半';
+      }
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${p1.x} ${yBase} Q ${midX} ${apex} ${p2.x} ${yBase}`);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', stroke);
+      path.setAttribute('stroke-width', '2.1');
+      m5ArcSvg.append(
+        path,
+        createSvgCircle(p1.x, yBase, 3, stroke),
+        createSvgCircle(p2.x, yBase, 3, stroke),
+        createSvgPill(midX, Math.max(16, (apex + yBase) / 2 - 8), label, bg, stroke, stroke)
+      );
+    }
+  }
+
+  function playScaleSequence(notes, onDone) {
+    stopM5Playback();
+    const token = m5PlayToken;
+    const ctx = synth.ensureContext();
+    const stepSec = 0.34;
+    const t0 = ctx.currentTime + 0.04;
+
+    notes.forEach((midi, idx) => {
+      const startAt = t0 + idx * stepSec;
+      const dur = idx === notes.length - 1 ? 0.62 : 0.30;
+      synth.playNote(midi, dur, { startTime: startAt, label: midiToNoteName(midi) });
+      const delayMs = Math.max(0, (startAt - ctx.currentTime) * 1000);
+      m5Timers.push(setTimeout(() => {
+        if (token !== m5PlayToken) return;
+        m5Piano.keyEls.forEach((el) => el.classList.remove('hl-active'));
+        const el = m5Piano.keyEls.get(midi);
+        if (el) el.classList.add('hl-active');
+      }, delayMs));
+    });
+
+    m5Timers.push(setTimeout(() => {
+      if (token !== m5PlayToken) return;
+      m5Piano.keyEls.forEach((el) => el.classList.remove('hl-active'));
+      if (onDone) onDone();
+    }, notes.length * stepSec * 1000 + 360));
+  }
+
+  document.getElementById('m5PlayUpBtn').addEventListener('click', () => playScaleSequence(getScaleMidiNotes(m5RootPc, m5ScaleType)));
+  document.getElementById('m5PlayDownBtn').addEventListener('click', () => playScaleSequence(getScaleMidiNotes(m5RootPc, m5ScaleType).slice().reverse()));
+  document.getElementById('m5PlayBothBtn').addEventListener('click', () => {
+    const up = getScaleMidiNotes(m5RootPc, m5ScaleType);
+    playScaleSequence(up.concat(up.slice(0, -1).reverse()));
+  });
+
+  document.getElementById('m5CmpRelativeBtn').addEventListener('click', () => {
+    stopM5Playback();
+    m5RootPc = 0; m5ScaleType = 'major'; updateM5View();
+    m5CompareExplain.classList.add('visible');
+    m5CompareExplain.innerHTML = '<strong>正在对比 [1/2] C 大调（全部白键 C–D–E–F–G–A–B–C）</strong> → 紧接着播放 <strong>A 自然小调（同样全部白键 A–B–C–D–E–F–G–A）</strong>，听出仅仅移动“主音之家”如何翻转情绪！';
+    playScaleSequence(getScaleMidiNotes(0, 'major'), () => {
+      m5RootPc = 9; m5ScaleType = 'natural_minor'; updateM5View();
+      m5CompareExplain.innerHTML = '<strong>正在对比 [2/2] A 自然小调（A–B–C–D–E–F–G–A）</strong>：与 C 大调共用相同的 7 个白键（0 升降号），但半音位置移到第 2–3 级与 5–6 级，氛围立刻安静忧伤。';
+      playScaleSequence(getScaleMidiNotes(9, 'natural_minor'));
+    });
+  });
+
+  document.getElementById('m5CmpParallelBtn').addEventListener('click', () => {
+    stopM5Playback();
+    m5RootPc = 0; m5ScaleType = 'major'; updateM5View();
+    m5CompareExplain.classList.add('visible');
+    m5CompareExplain.innerHTML = '<strong>正在对比 [1/2] C 大调（C–D–E–F–G–A–B–C）</strong> → 紧接着保持主音 C 不变，将第 3、6、7 级各降低半音进入 <strong>C 自然小调</strong>，直接对比由明转暗！';
+    playScaleSequence(getScaleMidiNotes(0, 'major'), () => {
+      m5RootPc = 0; m5ScaleType = 'natural_minor'; updateM5View();
+      m5CompareExplain.innerHTML = '<strong>正在对比 [2/2] C 自然小调（C–D–Eb–F–G–Ab–Bb–C）</strong>：同起点 C，仅把 E→Eb、A→Ab、B→Bb 拉低半音，明亮色彩立刻转为柔和阴影。';
+      playScaleSequence(getScaleMidiNotes(0, 'natural_minor'));
+    });
+  });
+
+  updateM5View();
+
+  /* ============================================================================
+   * 12. 模块 6：和弦解剖台、C 大调顺阶全家桶与经典和弦进行循环播放器
+   * ========================================================================== */
+  const CHORD_DEFS = {
+    maj:  { label: '大三和弦', suffix: '',     intervals: [0, 4, 7],     color: '阳光、稳定、开朗' },
+    min:  { label: '小三和弦', suffix: 'm',    intervals: [0, 3, 7],     color: '忧郁、温柔、内敛' },
+    dim:  { label: '减三和弦', suffix: 'dim',  intervals: [0, 3, 6],     color: '收缩、悬疑、强烈紧张' },
+    aug:  { label: '增三和弦', suffix: 'aug',  intervals: [0, 4, 8],     color: '扩张、奇幻、悬空迷离' },
+    maj7: { label: '大七和弦', suffix: 'maj7', intervals: [0, 4, 7, 11], color: '爵士浪漫、通透梦幻' },
+    min7: { label: '小七和弦', suffix: 'm7',   intervals: [0, 3, 7, 10], color: '都市松弛、微苦柔和' },
+    dom7: { label: '属七和弦', suffix: '7',    intervals: [0, 4, 7, 10], color: '内含三全音，强烈渴望回家' }
+  };
+
+  let m6RootPc = 0;
+  let m6ChordType = 'maj';
+  let m6Inversion = 0;
+  let m6PlayStyle = 'block';
+
+  const m6RootPicker = document.getElementById('m6RootPicker');
+  const m6TypePicker = document.getElementById('m6TypePicker');
+  const m6InvPicker = document.getElementById('m6InvPicker');
+  const m6Readout = document.getElementById('m6ChordReadout');
+
+  const m6Piano = new PianoKeyboard(document.getElementById('m6Keyboard'), {
+    startMidi: 48, endMidi: 72, showNoteName: true, showSolfege: false,
+    onKeyDown(midi) { synth.playNote(midi, 0.65, { label: midiToEnhName(midi) }); }
+  });
+
+  ROOT_LABELS.forEach((lbl, pc) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `note-pick-btn ${pc === 0 ? 'active' : ''}`;
+    btn.dataset.pc = String(pc);
+    btn.textContent = lbl;
+    btn.addEventListener('click', () => { stopProgressionLoop(); m6RootPc = pc; updateM6Chord(true); });
+    m6RootPicker.appendChild(btn);
+  });
+
+  m6TypePicker.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ctype]');
+    if (!btn) return;
+    stopProgressionLoop(); m6ChordType = btn.dataset.ctype; updateM6Chord(true);
+  });
+
+  m6InvPicker.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-inv]');
+    if (!btn) return;
+    stopProgressionLoop(); m6Inversion = Number(btn.dataset.inv); updateM6Chord(true);
+  });
+
+  document.getElementById('m6PlayStyle').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-cstyle]');
+    if (!btn) return;
+    m6PlayStyle = btn.dataset.cstyle;
+    document.querySelectorAll('#m6PlayStyle button').forEach((b) => b.classList.toggle('active', b === btn));
+  });
+
+  function buildChordMidiNotes(rootPc, chordType, inversion = 0) {
+    const def = CHORD_DEFS[chordType];
+    let notes = def.intervals.map((iv) => 48 + rootPc + iv);
+    for (let i = 0; i < inversion; i++) notes.push(notes.shift() + 12);
+    while (notes[notes.length - 1] > 72 && notes[0] - 12 >= 48) notes = notes.map((n) => n - 12);
+    if (notes[notes.length - 1] + 12 <= 72 && notes[0] < 55) notes = notes.map((n) => n + 12);
+    return notes;
+  }
+
+  function playChordNotes(notes, style = 'block', durationSec = 1.05, startTime = null) {
+    const ctx = synth.ensureContext();
+    const t0 = startTime !== null ? Math.max(ctx.currentTime, startTime) : ctx.currentTime + 0.03;
+    if (style === 'arp') {
+      const step = Math.min(0.18, durationSec / Math.max(3, notes.length + 0.5));
+      notes.forEach((m, idx) => {
+        synth.playNote(m, Math.max(0.45, durationSec - idx * step * 0.65), {
+          startTime: t0 + idx * step, velocity: idx === 0 ? 0.72 : 0.62, label: midiToNoteName(m)
+        });
+      });
+    } else {
+      notes.forEach((m, idx) => {
+        synth.playNote(m, durationSec, {
+          startTime: t0, velocity: idx === 0 ? 0.68 : 0.58, label: midiToNoteName(m)
+        });
+      });
+    }
+  }
+
+  function updateM6Chord(shouldPlay = false) {
+    m6RootPicker.querySelectorAll('button').forEach((b) => b.classList.toggle('active', Number(b.dataset.pc) === m6RootPc));
+    m6TypePicker.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.ctype === m6ChordType));
+    m6InvPicker.querySelectorAll('button').forEach((b) => b.classList.toggle('active', Number(b.dataset.inv) === m6Inversion));
+
+    const def = CHORD_DEFS[m6ChordType];
+    const notes = buildChordMidiNotes(m6RootPc, m6ChordType, m6Inversion);
+    const gaps = [];
+    for (let i = 1; i < notes.length; i++) gaps.push(notes[i] - notes[i - 1]);
+
+    const rootName = ROOT_SHORT[m6RootPc];
+    const bassName = midiToNoteName(notes[0]).replace(/\d/g, '');
+    const symbol = `${rootName}${def.suffix}${m6Inversion > 0 ? '/' + bassName : ''}`;
+    const invNames = ['原位', '第一转位', '第二转位'];
+    const noteLabels = notes.map((m) => midiToNoteName(m));
+
+    m6Readout.innerHTML = `
+      <div class="chord-big-name">${symbol}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="badge badge-tonic">${def.label} · ${invNames[m6Inversion]}</span>
+        <span class="badge badge-subdom">组成音：${noteLabels.join(' - ')}</span>
+        <span class="badge badge-dom">半音间距结构：${gaps.join(' + ')}</span>
+        <span style="font-size:14px;color:var(--soft);">听感：${def.color}</span>
+      </div>
+    `;
+
+    m6Piano.clearHighlights();
+    notes.forEach((m) => {
+      const isActualRoot = (m % 12) === m6RootPc;
+      m6Piano.setHighlight(m, isActualRoot ? 'hl-root' : 'hl-green', isActualRoot ? '根' : '');
+    });
+
+    if (shouldPlay) playChordNotes(notes, m6PlayStyle, 1.15);
+  }
+
+  document.getElementById('m6PlayChordBtn').addEventListener('click', () => { stopProgressionLoop(); updateM6Chord(true); });
+
+  const DIATONIC_C = [
+    { degree: 'I',    symbol: 'C',    rootPc: 0,  ctype: 'maj', func: 'T', funcLabel: 'T 主功能',   cls: 'func-T',     badge: 'badge-tonic',  notes: 'C-E-G' },
+    { degree: 'ii',   symbol: 'Dm',   rootPc: 2,  ctype: 'min', func: 'S', funcLabel: 'S 下属功能', cls: 'func-S',     badge: 'badge-subdom', notes: 'D-F-A' },
+    { degree: 'iii',  symbol: 'Em',   rootPc: 4,  ctype: 'min', func: 'T', funcLabel: 'T 主代理',   cls: 'func-T',     badge: 'badge-tonic',  notes: 'E-G-B' },
+    { degree: 'IV',   symbol: 'F',    rootPc: 5,  ctype: 'maj', func: 'S', funcLabel: 'S 下属功能', cls: 'func-S',     badge: 'badge-subdom', notes: 'F-A-C' },
+    { degree: 'V',    symbol: 'G',    rootPc: 7,  ctype: 'maj', func: 'D', funcLabel: 'D 属功能',   cls: 'func-D',     badge: 'badge-dom',    notes: 'G-B-D' },
+    { degree: 'vi',   symbol: 'Am',   rootPc: 9,  ctype: 'min', func: 'T', funcLabel: 'T 主代理',   cls: 'func-T',     badge: 'badge-tonic',  notes: 'A-C-E' },
+    { degree: 'vii°', symbol: 'Bdim', rootPc: 11, ctype: 'dim', func: 'D', funcLabel: 'D 减属张力', cls: 'func-D-dim', badge: 'badge-dis',    notes: 'B-D-F' }
+  ];
+
+  const diatonicGridEl = document.getElementById('diatonicGrid');
+  const diatonicCardMap = new Map();
+
+  DIATONIC_C.forEach((ch) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `diatonic-card ${ch.cls}`;
+    card.innerHTML = `
+      <span class="diatonic-roman">${ch.degree}</span>
+      <span class="diatonic-symbol">${ch.symbol}</span>
+      <span class="badge ${ch.badge}">${ch.funcLabel}</span>
+      <span class="diatonic-notes">${ch.notes}</span>
+    `;
+    card.addEventListener('click', () => {
+      stopProgressionLoop();
+      m6RootPc = ch.rootPc; m6ChordType = ch.ctype; m6Inversion = 0;
+      diatonicGridEl.querySelectorAll('.diatonic-card').forEach((c) => c.classList.remove('playing'));
+      card.classList.add('playing');
+      updateM6Chord(true);
+      setTimeout(() => card.classList.remove('playing'), 950);
+    });
+    diatonicGridEl.appendChild(card);
+    diatonicCardMap.set(ch.degree, card);
+  });
+
+  const PROGRESSIONS = {
+    '1451': {
+      title: 'I–IV–V–I（正格经典终止）',
+      steps: [
+        { degree: 'I',  stage: 'home',    emotion: '家（T 主功能）：安定温暖的起点' },
+        { degree: 'IV', stage: 'away',    emotion: '外出（S 下属功能）：开阔明亮地迈出家门' },
+        { degree: 'V',  stage: 'tension', emotion: '紧张（D 属功能）：张力拉满，渴望回归解决' },
+        { degree: 'I',  stage: 'return',  emotion: '回家（T 主功能）：圆满落定，释放全部张力' }
+      ]
+    },
+    '1564': {
+      title: 'I–V–vi–IV（1-5-6-4 流行万能进行）',
+      steps: [
+        { degree: 'I',  stage: 'home',    emotion: '家（C）：阳光开篇' },
+        { degree: 'V',  stage: 'tension', emotion: '推进（G）：迅速推升能量与期待' },
+        { degree: 'vi', stage: 'away',    emotion: '转折（Am）：巧妙滑入温柔伤感色彩' },
+        { degree: 'IV', stage: 'away',    emotion: '铺垫（F）：温暖托起情绪，流畅回环到家' }
+      ]
+    },
+    '4536251': {
+      title: 'IV–V–iii–vi–ii–V–I（4536251 华语流行黄金进行）',
+      steps: [
+        { degree: 'IV',  stage: 'away',    emotion: '起势（F · S）：直接从开阔抒情出发' },
+        { degree: 'V',   stage: 'tension', emotion: '推升（G · D）：向上蓄力' },
+        { degree: 'iii', stage: 'away',    emotion: '细腻过渡（Em · T代理）：轻盈转柔' },
+        { degree: 'vi',  stage: 'away',    emotion: '情感深化（Am · T代理）：副歌情绪核心' },
+        { degree: 'ii',  stage: 'away',    emotion: '预备收束（Dm · S）：向属功能滑行' },
+        { degree: 'V',   stage: 'tension', emotion: '终极蓄力（G · D）：临门一脚张力拉满' },
+        { degree: 'I',   stage: 'return',  emotion: '圆满回家（C · T）：情感彻底着陆' }
+      ]
+    }
+  };
+
+  let activeProgKey = '1451';
+  let progAccomp = 'block';
+  let progBpm = 92;
+  let progRunning = false;
+  let progToken = 0;
+  let progTimers = [];
+
+  const progStepsTrack = document.getElementById('progStepsTrack');
+  const progToggleBtn = document.getElementById('progToggleBtn');
+  const progBpmSlider = document.getElementById('progBpmSlider');
+  const progBpmVal = document.getElementById('progBpmVal');
+  const progEmotionText = document.getElementById('progEmotionText');
+  const emotionStagesEl = document.getElementById('emotionStages');
+  let progStepPillEls = [];
+
+  function renderProgSteps() {
+    const prog = PROGRESSIONS[activeProgKey];
+    progStepsTrack.innerHTML = '';
+    progStepPillEls = prog.steps.map((st) => {
+      const ch = DIATONIC_C.find((d) => d.degree === st.degree);
+      const pill = document.createElement('div');
+      pill.className = `prog-step-pill func-${ch.func}`;
+      pill.innerHTML = `
+        <span style="font-size:12px;font-family:var(--latin);opacity:0.88;">${ch.degree} · ${ch.func}</span>
+        <strong style="font-size:18px;font-family:var(--latin);">${ch.symbol}</strong>
+      `;
+      progStepsTrack.appendChild(pill);
+      return pill;
+    });
+  }
+  renderProgSteps();
+
+  function clearEmotionStages() {
+    emotionStagesEl.querySelectorAll('.emotion-stage').forEach((el) => {
+      el.classList.remove('active-home', 'active-away', 'active-tension', 'active-return');
+    });
+  }
+
+  function updateProgToggleBtnUI() {
+    progToggleBtn.textContent = progRunning ? '■ 停止循环播放' : '▶ 循环播放进行';
+    progToggleBtn.classList.toggle('danger', progRunning);
+    progToggleBtn.classList.toggle('primary', !progRunning);
+  }
+
+  function stopProgressionLoop() {
+    progRunning = false;
+    progToken++;
+    progTimers.forEach((id) => clearTimeout(id));
+    progTimers = [];
+    progStepPillEls.forEach((p) => p.classList.remove('active'));
+    diatonicGridEl.querySelectorAll('.diatonic-card').forEach((c) => c.classList.remove('playing'));
+    clearEmotionStages();
+    updateProgToggleBtnUI();
+  }
+  registerStopper(stopProgressionLoop);
+
+  function startProgressionLoop() {
+    stopProgressionLoop();
+    progRunning = true;
+    updateProgToggleBtnUI();
+    const token = progToken;
+    const ctx = synth.ensureContext();
+    let idx = 0;
+    let nextTime = ctx.currentTime + 0.05;
+
+    function scheduleNextBar() {
+      if (!progRunning || token !== progToken) return;
+      const prog = PROGRESSIONS[activeProgKey];
+      const stepIdx = idx % prog.steps.length;
+      const step = prog.steps[stepIdx];
+      const ch = DIATONIC_C.find((d) => d.degree === step.degree);
+
+      const beatSec = 60 / progBpm;
+      const barSec = beatSec * 2;
+      const upperNotes = buildChordMidiNotes(ch.rootPc, ch.ctype, 0);
+      const bassNote = 48 + ch.rootPc;
+
+      if (progAccomp === 'block') {
+        synth.playNote(bassNote, barSec * 0.92, { startTime: nextTime, velocity: 0.66 });
+        playChordNotes(upperNotes, 'block', beatSec * 0.92, nextTime);
+        playChordNotes(upperNotes, 'block', beatSec * 0.85, nextTime + beatSec);
+      } else {
+        const arpSeq = [bassNote, upperNotes[0], upperNotes[1], upperNotes[2]];
+        const subSec = barSec / 4;
+        arpSeq.forEach((m, k) => {
+          synth.playNote(m, Math.max(0.28, subSec * 1.45), {
+            startTime: nextTime + k * subSec, velocity: k === 0 ? 0.72 : 0.56
+          });
+        });
+      }
+
+      const delayMs = Math.max(0, (nextTime - ctx.currentTime) * 1000);
+      progTimers.push(setTimeout(() => {
+        if (!progRunning || token !== progToken) return;
+        progStepPillEls.forEach((p, i) => p.classList.toggle('active', i === stepIdx));
+        diatonicGridEl.querySelectorAll('.diatonic-card').forEach((c) => c.classList.remove('playing'));
+        const dCard = diatonicCardMap.get(ch.degree);
+        if (dCard) dCard.classList.add('playing');
+
+        m6RootPc = ch.rootPc; m6ChordType = ch.ctype; m6Inversion = 0;
+        updateM6Chord(false);
+        m6Piano.setHighlight(bassNote, 'hl-amber', '低音');
+
+        clearEmotionStages();
+        const stEl = emotionStagesEl.querySelector(`.emotion-stage[data-stage="${step.stage}"]`);
+        if (stEl) stEl.classList.add(`active-${step.stage}`);
+        progEmotionText.textContent = `[${ch.degree} · ${ch.symbol}] ${step.emotion}`;
+      }, delayMs));
+
+      idx++;
+      nextTime += barSec;
+      const waitMs = Math.max(40, (nextTime - ctx.currentTime - 0.05) * 1000);
+      progTimers.push(setTimeout(scheduleNextBar, waitMs));
+    }
+    scheduleNextBar();
+  }
+
+  document.getElementById('progSelector').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-prog]');
+    if (!btn) return;
+    activeProgKey = btn.dataset.prog;
+    document.querySelectorAll('#progSelector button').forEach((b) => b.classList.toggle('active', b === btn));
+    const wasRunning = progRunning;
+    stopProgressionLoop();
+    renderProgSteps();
+    progEmotionText.textContent = PROGRESSIONS[activeProgKey].title;
+    if (wasRunning) startProgressionLoop();
+  });
+
+  document.getElementById('progAccompSwitch').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-accomp]');
+    if (!btn) return;
+    progAccomp = btn.dataset.accomp;
+    document.querySelectorAll('#progAccompSwitch button').forEach((b) => b.classList.toggle('active', b === btn));
+  });
+
+  progBpmSlider.addEventListener('input', () => {
+    progBpm = Number(progBpmSlider.value);
+    progBpmVal.textContent = `${progBpm} BPM`;
+  });
+
+  progToggleBtn.addEventListener('click', () => {
+    if (progRunning) stopProgressionLoop();
+    else startProgressionLoop();
+  });
+
+  updateM6Chord(false);
+
+  // 初始化支持 URL hash 直达特定模块
+  const initHash = (window.location.hash || '').replace('#', '');
+  if (['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].includes(initHash)) {
+    switchModule(initHash, false);
+  }
+
+  window.addEventListener('resize', () => {
+    if (activeModule === 'm1') m1RedrawArcs();
+    if (activeModule === 'm2') drawConsonanceWave(m2ActiveRatioKey);
+    if (activeModule === 'm5') m5RedrawArcs();
+  });
+})();
+</script>
+</body>
+</html>

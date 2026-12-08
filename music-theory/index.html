@@ -782,8 +782,85 @@
   .emotion-stage.active-tension { background: var(--dom-bg);    border-color: var(--dom);    color: var(--dom);    font-weight: 700; }
   .emotion-stage.active-return  { background: var(--dis-bg);    border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
+  /* ================= 零基础知识点讲解面板（对齐主站书卷折叠札记） ================= */
+  .guide-panel {
+    padding: 18px clamp(20px, 3vw, 38px);
+    background: #F6F0D9;
+  }
+  .guide-summary {
+    list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; font-size: 18px; font-weight: 700; color: var(--accent);
+    user-select: none;
+  }
+  .guide-summary::-webkit-details-marker { display: none; }
+  .guide-summary-title {
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .guide-summary-badge {
+    font-size: 12.5px; font-weight: 700; color: #FFF8E6; background: var(--accent);
+    padding: 1px 9px; border-radius: 999px;
+  }
+  .guide-summary-toggle {
+    font-size: 13.5px; font-weight: 400; color: var(--soft); white-space: nowrap;
+  }
+  .guide-panel[open] .guide-summary {
+    padding-bottom: 13px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .guide-panel[open] .guide-summary-toggle::before { content: "▲ 收起说明"; }
+  .guide-panel:not([open]) .guide-summary-toggle::before { content: "▼ 展开说明"; }
+
+  .guide-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  }
+  .guide-card {
+    background: var(--sheet-light); border: var(--line); border-left: 3.5px solid var(--tonic);
+    border-radius: 13px; padding: 13px 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .guide-card.accent-red   { border-left-color: var(--accent); }
+  .guide-card.accent-green { border-left-color: var(--subdom); }
+  .guide-card.accent-amber { border-left-color: var(--dom); }
+  .guide-card.span-all { grid-column: 1 / -1; }
+
+  .guide-card h3 {
+    font-size: 16.5px; color: var(--ink); line-height: 1.38;
+  }
+  .guide-card p {
+    font-size: 15px; color: var(--soft); line-height: 1.68; margin: 0;
+  }
+  .guide-card strong { color: var(--ink); }
+  .guide-card .term { color: var(--accent); font-weight: 700; }
+  .guide-card code {
+    font-family: var(--mono); font-size: 13px; background: var(--tint);
+    padding: 1px 5px; border-radius: 5px; color: var(--ink);
+  }
+
+  .guide-demos {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px;
+  }
+  .inline-play {
+    border: 1px solid rgba(138, 0, 0, .38); background: #FCF6E3; color: var(--accent);
+    border-radius: 999px; padding: 2px 11px; font-size: 13.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .inline-play:hover {
+    background: var(--accent); border-color: var(--accent); color: #FFF8E6;
+  }
+
+  .guide-table {
+    width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14px;
+  }
+  .guide-table th, .guide-table td {
+    border-bottom: 1px solid var(--border); padding: 5px 8px; text-align: left;
+  }
+  .guide-table th { color: var(--ink); font-weight: 700; background: var(--tint); }
+  .guide-table td { color: var(--soft); }
+
   /* ================= 响应式窄屏适配（对齐主站断点） ================= */
   @media (max-width: 1120px) {
+    .guide-grid { grid-template-columns: 1fr; }
     .control-pill.vol-group, .control-pill.status-group { display: none; }
     .scope-bar { grid-template-columns: 1fr; }
     .scope-mode-switch { flex-direction: row; }
@@ -946,6 +1023,58 @@
           </p>
         </header>
 
+        <details class="sheet guide-panel" open>
+          <summary class="guide-summary">
+            <span class="guide-summary-title"><span class="guide-summary-badge">零基础先读</span>这一讲的术语和键盘符号是什么意思？</span>
+            <span class="guide-summary-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>1. 键盘为什么长这样？C3 / C4 / C5 里的数字是什么？</h3>
+              <p>
+                观察黑键排列：它们总是按<strong>“2 个一组 + 3 个一组”</strong>循环重复。每重复一整轮（7 个白键 + 5 个黑键 = 12 个键），声音就升高一个<span class="term">八度（Octave）</span>——物理上频率恰好翻倍，听起来像“同一个音拔高了一层”。字母后面的数字代表在第几个八度区：<strong>C4（MIDI 60）就是钢琴正中间的“中央 C”</strong>，C3 低一层，C5 高一层。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="octave_c">▶ 听 C3 → C4 → C5（三个八度的同一个 C）</button>
+              </div>
+            </article>
+
+            <article class="guide-card accent-green">
+              <h3>2. 音名、唱名与简谱有什么区别？</h3>
+              <p>
+                <strong>音名（C D E F G A B）</strong>是琴键固定不变的“身份证名”，用来精确标注音高；<strong>唱名（Do Re Mi Fa Sol La Si）</strong>是张嘴唱出来的声音名字（本页键盘使用“固定唱名”，即 C 永远唱 Do）；<strong>简谱（1 2 3 4 5 6 7）</strong>则是把唱名写成数字，下方加点（<code>1̣</code>）表示低八度，上方加点（<code>1̇</code>）表示高八度。
+              </p>
+            </article>
+
+            <article class="guide-card accent-amber">
+              <h3>3. 升号 #、降号 b 与黑键上的“两个名字”</h3>
+              <p>
+                <span class="term">升号（#）</span>表示把某个音向右挪 1 格（升高半音），<span class="term">降号（b）</span>表示向左挪 1 格（降低半音）。因此夹在 C 和 D 中间的黑键，往右看是 <code>C#</code>，往左看是 <code>Db</code>——<strong>同一个琴键、完全相同的声音、根据调性记成两个名字</strong>，乐理上叫“同音异名”。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="enharmonic">▶ 听 C4 → C#4/Db4 → D4</button>
+              </div>
+            </article>
+
+            <article class="guide-card accent-red">
+              <h3>4. 半音、全音与“天然半音（E–F / B–C）”</h3>
+              <p>
+                在钢琴上，<strong>只要紧挨着（不论黑白）都相差 1 个半音</strong>，这是现代十二平均律里的最小距离；中间隔开 1 个键则相差 2 个半音，合称 <strong>1 个全音</strong>（如 C 到 D 中间夹着黑键 C#，所以差 1 全音）。唯独 <strong>E 与 F</strong>、<strong>B 与 C</strong> 之间没有黑键，它们两个白键天生紧挨着，所以叫<span class="term">天然半音</span>。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="semi_vs_whole">▶ 对比听：C–D（全音）vs. E–F（天然半音）</button>
+              </div>
+            </article>
+
+            <article class="guide-card span-all">
+              <h3>5. 顺便看懂顶部常驻声学面板上的符号</h3>
+              <p>
+                <strong>Hz（赫兹）</strong>＝ 声波每秒振动的次数，数字越大音越高（国际标准音 <code>A4 = 440 Hz</code>）；<strong>12-TET（十二平均律）</strong>＝ 现代钢琴把每个八度按相同比例均分 12 份的定音法；<strong>MIDI 编号</strong>＝ 电子音乐里给每个琴键编的整数门牌号（中央 C4 = 60，每高半音 +1）；<strong>实时波形</strong>展示空气振动的起伏形状，<strong>频谱</strong>展示声音里包含哪些高低频率成分。
+              </p>
+            </article>
+          </div>
+        </details>
+
         <div class="sheet">
           <div class="panel-header">
             <h2 class="panel-title">C3 – C5 交互钢琴键盘（支持鼠标点击与电脑键盘弹奏）</h2>
@@ -993,6 +1122,45 @@
             真实琴弦振动时，除了决定音高的“基音”（1 号），还会同时产生 2 倍、3 倍、4 倍……整数倍频率的“泛音”，它们的强弱比例直接塑造了乐器音色。两个音同时发声时，频率比越简单（如 2:1、3:2），波形周期越平稳协和；频率过于接近则会出现刺耳的“拍频”颤动。
           </p>
         </header>
+
+        <details class="sheet guide-panel" open>
+          <summary class="guide-summary">
+            <span class="guide-summary-title"><span class="guide-summary-badge">零基础先读</span>什么是基音、泛音、音分（¢）与拍频？</span>
+            <span class="guide-summary-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>1. 什么是基音（1f₀）与泛音列（2f₀ ~ 8f₀）？</h3>
+              <p>
+                你拨一下吉他弦，肉眼看是整根弦上下大幅晃动（产生频率最低、决定我们听出音高的<span class="term">1 号基音 f₀</span>），但实际上弦还会同时分成 2 半、3 段、4 段一起细微振动，产生频率为 <code>2f₀、3f₀、4f₀…</code> 的微弱伴随音，叫做<span class="term">泛音</span>。它们按整数倍排成一队，就是“泛音列”。
+              </p>
+            </article>
+
+            <article class="guide-card accent-green">
+              <h3>2. 为什么钢琴、弦乐、单簧管弹同一个音听起来不同？</h3>
+              <p>
+                秘密全在<strong>各号泛音的音量配比</strong>！只有 1 号基音时就是电子味很重的“纯正弦波”；加上柔和的 2~5 号泛音会变温暖（类似电钢琴）；高次泛音全拉高会变明亮尖锐（类似弦乐）；只保留奇数号泛音（1、3、5、7）会产生中空木管感（类似单簧管）。点击下方 4 个预设滑块即可亲耳验证。
+              </p>
+            </article>
+
+            <article class="guide-card accent-red">
+              <h3>3. 推子上的“音分（¢）”和 7 号泛音“-31¢”什么意思？</h3>
+              <p>
+                声学里把 1 个半音再细分成 <strong>100 等份</strong>，每份叫 <code>1 音分（¢）</code>。自然界琴弦的整数倍泛音叫“纯律”，而现代钢琴为了弹任何调都不跑音，强行把八度均分成 12 个等比半音（十二平均律）。两者一对比：<strong>5 号泛音</strong>比钢琴 E5 低 14 音分，<strong>7 号泛音</strong>竟比钢琴 Bb5 低了 <span class="term">-31 音分</span>（差了近 1/3 个半音），所以钢琴弹不出自然 7 号泛音。
+              </p>
+            </article>
+
+            <article class="guide-card accent-amber">
+              <h3>4. 什么是“协和度”与“拍频（Beating）”？</h3>
+              <p>
+                两个音同时响起时，声波会在空气里相加。如果频率比是简单整数（如纯八度 <code>2:1</code>、纯五度 <code>3:2</code>），两列波每隔极短时间就整齐对齐一次，波形光滑，耳朵觉得安稳融洽（<strong>协和</strong>）。如果像小二度（<code>16:15</code>）频率挨得太近，两列波反复互相抵消再增强，音量一秒钟剧烈抖动十几下，这种“嗡嗡打颤的粗糙感”就叫<span class="term">拍频</span>。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="cons_vs_dis">▶ 对比听：纯五度（平稳）vs. 小二度（拍频摩擦）</button>
+              </div>
+            </article>
+          </div>
+        </details>
 
         <div class="sheet">
           <div class="panel-header">
@@ -1047,6 +1215,43 @@
             音符时值规定每个音唱多久：在常见的 4/4 拍中以四分音符为 1 拍，其余时值呈严格的 2 倍分割关系，附点则把原音符延长自身的一半。拍号界定每小节的强弱循环，而切分音与三连音通过打破均匀网格，带来摇摆与推进感。
           </p>
         </header>
+
+        <details class="sheet guide-panel" open>
+          <summary class="guide-summary">
+            <span class="guide-summary-title"><span class="guide-summary-badge">零基础先读</span>时值、附点、拍号（4/4、3/4、6/8）与切分怎么理解？</span>
+            <span class="guide-summary-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>1. 音符时值为什么叫“全 / 二分 / 四分 / 八分”？</h3>
+              <p>
+                音乐不用“唱 0.5 秒”记谱，而是按<strong>比例切蛋糕</strong>：把最长的<span class="term">全音符</span>当作一块完整蛋糕（占 4 拍），切两半得到 2 个<strong>二分音符</strong>（各 2 拍），切四份得到 4 个<strong>四分音符</strong>（各 1 拍），继续对半切就是<strong>八分音符</strong>（0.5 拍）和<strong>十六分音符</strong>（0.25 拍）。看下方等宽色块的长度就能一眼看懂。
+              </p>
+            </article>
+
+            <article class="guide-card accent-green">
+              <h3>2. “附点音符”后面的点是什么意思？</h3>
+              <p>
+                只要在音符右边加一个圆点（附点），意思固定是<strong>“在原时值基础上，再延长自身的一半”</strong>。所以<code>附点四分音符 = 1 拍 + 0.5 拍 = 1.5 拍</code>。因为多了半拍，实际乐谱里常紧跟一个八分音符（0.5 拍），两者拼起来正好是工整的 2 拍（听起来是“哒——哒”一长一短）。
+              </p>
+            </article>
+
+            <article class="guide-card accent-amber">
+              <h3>3. 拍号 4/4、3/4、6/8 与 BPM 分别怎么读？</h3>
+              <p>
+                拍号写成上下两个数（注意<strong>不是数学分数，不能把 6/8 约分成 3/4</strong>！）：<strong>下面的数</strong>规定“拿哪种音符当 1 拍”（4 = 四分音符，8 = 八分音符），<strong>上面的数</strong>规定“每小节数几拍”。
+                例如 <code>4/4</code> = 每小节 4 拍（强-弱-次强-弱）；<code>3/4</code> = 每小节 3 拍（强-弱-弱，华尔兹感）；<code>6/8</code> = 以八分音符为 1 拍、每小节 6 拍（强-弱-弱-次强-弱-弱，摇曳感）。<strong>BPM</strong> 是每分钟拍数（Beats Per Minute），60 BPM 就是 1 秒 1 拍。
+              </p>
+            </article>
+
+            <article class="guide-card accent-red">
+              <h3>4. 什么是“切分音”与“三连音”？</h3>
+              <p>
+                平时走路节奏重音踩在整拍 <code>1、2、3、4</code> 上；<span class="term">切分音</span>故意把重音提前到两个整拍中间的反拍（记作 <code>&amp;</code>），并且拉长跨过原本的重拍，把规律“切开”，产生流行和爵士最迷人的弹跳摇摆感。<span class="term">三连音</span>则是打破 2 的倍数规则，在原本放 2 个八分音符的 1 拍时间里均匀塞进 3 个音（念作 <code>1-tri-plet</code>）。
+              </p>
+            </article>
+          </div>
+        </details>
 
         <div class="sheet">
           <div class="panel-header">
@@ -1139,6 +1344,51 @@
           </p>
         </header>
 
+        <details class="sheet guide-panel" open>
+          <summary class="guide-summary">
+            <span class="guide-summary-title"><span class="guide-summary-badge">零基础先读</span>音程名字里的“度”和“纯 / 大 / 小 / 增 / 减”是什么意思？</span>
+            <span class="guide-summary-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>1. “几度”是怎么数出来的？</h3>
+              <p>
+                看两个音之间<strong>一共跨了几个音名字母（包含头和尾）</strong>！比如从 C 到 E，数 <code>C(1) – D(2) – E(3)</code>，共 3 个字母，就叫<strong>三度</strong>；从 C 到 G，数 <code>C–D–E–F–G</code> 共 5 个字母，就叫<strong>五度</strong>；同一个音 C 到 C 叫一度，C4 到 C5 叫八度。
+              </p>
+            </article>
+
+            <article class="guide-card accent-green">
+              <h3>2. 前面的“大、小、纯、增、减”又是什么意思？</h3>
+              <p>
+                字母跨度相同，半音数可能差 1 格，所以需要前缀精准区分：
+                <strong>大（M）/ 小（m）</strong>用在二、三、六、七度上，大的比小的多 1 个半音（例如大三度 4 半音、小三度 3 半音）；
+                <strong>纯（P）</strong>用在一、四、五、八度上，因为它们声学融合度极高；比纯或大再宽 1 半音叫<strong>增</strong>，比纯或小再窄 1 半音叫<strong>减</strong>。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="m3_vs_M3">▶ 对比听：小三度(3半音·柔和忧郁) vs. 大三度(4半音·明亮)</button>
+              </div>
+            </article>
+
+            <article class="guide-card accent-red">
+              <h3>3. 什么是“三全音（TT，6 半音）”？</h3>
+              <p>
+                从 C 到 F#（或 Gb）刚好相差 <strong>6 个半音 = 3 个全音</strong>，所以叫<span class="term">三全音</span>。它把 12 半音的八度正好切在正中间，左右对称却失去重心，听感悬空紧张，在古典和流行乐里专门用来制造悬念与推动和弦解决。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="tritone_resolve">▶ 听三全音（悬空紧张）如何解决到稳定音</button>
+              </div>
+            </article>
+
+            <article class="guide-card accent-amber">
+              <h3>4. “协和等级”和“三种播放方式”怎么用？</h3>
+              <p>
+                <strong>先后播放（上行/下行）</strong>练的是“旋律音程”，帮你听出歌里两个音跳了多远；<strong>同时发声</strong>练的是“和声音程”，帮你听出叠加在一起是安稳还是刺激。
+                一般把 <code>P1/P8/P5/P4</code> 归为完全协和（稳固开阔），<code>大小三/六度</code> 归为不完全协和（色彩最丰满），<code>大小二/七度与三全音</code> 归为不协和（推进张力）。
+              </p>
+            </article>
+          </div>
+        </details>
+
         <div class="sheet">
           <div class="panel-header">
             <h2 class="panel-title">0 – 12 半音全套音程卡片（基准音 C4）</h2>
@@ -1205,6 +1455,48 @@
           </p>
         </header>
 
+        <details class="sheet guide-panel" open>
+          <summary class="guide-summary">
+            <span class="guide-summary-title"><span class="guide-summary-badge">零基础先读</span>什么是主音、大调/小调、调号（升降号）与五声音阶？</span>
+            <span class="guide-summary-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>1. 什么是“音阶”、“主音”和“某某调”？</h3>
+              <p>
+                把 12 个半音全混在一起弹会很杂乱，所以作曲家像画画配调色盘一样，只挑出 7 个（或 5 个）音排成楼梯，这就是<span class="term">音阶</span>。楼梯的起点和最后停靠的“家”叫<strong>主音（标记 1）</strong>。“G 大调”翻译成大白话就是：<strong>以 G 作为“家”，按大调步长公式挑出来的那一套音</strong>。
+              </p>
+            </article>
+
+            <article class="guide-card accent-green">
+              <h3>2. 步长公式（2-2-1-2-2-2-1）与“调号”是怎么来的？</h3>
+              <p>
+                数字 <code>2</code> 代表跨 1 个全音，<code>1</code> 代表跨 1 个半音。如果你从 C 出发走 <code>全-全-半-全-全-全-半</code>，奇迹般地全部落在白键上（<strong>0 升降号</strong>）；但如果你改从 G 出发套同一个公式，第 7 个音必须踩到黑键 <code>F#</code> 才能保证最后一步是半音——这必须固定弹黑键的 <code>1 个升号</code>，就叫 G 大调的<span class="term">调号</span>。
+              </p>
+            </article>
+
+            <article class="guide-card accent-amber">
+              <h3>3. 为什么“和声小调”要单独升高第 7 级（导音）？</h3>
+              <p>
+                在自然小调里，第 7 级音离高八度主音差 1 个全音（2 半音），听起来“回家”的迫切感不够强。音乐家把第 7 级特意升高半音变成<span class="term">导音（#7）</span>，让它紧贴在主音下方只差 1 个半音，回归引力瞬间暴增！代价是第 6 级到第 7 级之间出现了一个极具异域戏剧感的 3 半音跨步（<code>增二度</code>）。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="leading_tone">▶ 对比听：自然小调 7→1 vs. 和声小调 #7→1（强回归引力）</button>
+              </div>
+            </article>
+
+            <article class="guide-card accent-red">
+              <h3>4. 中国五声音阶（宫商角徴羽）为什么怎么弹都好听？</h3>
+              <p>
+                大调里最容易产生刺耳半音冲突的是第 4 级（Fa）和第 7 级（Si）。中国传统五声音阶直接删掉了这两个容易打架的音，只保留大调的 <code>1 2 3 5 6</code>（对应<strong>宫、商、角、徴、羽</strong>），相邻音距只有 2 半音或 3 半音，完全没有 1 半音摩擦，所以即兴乱弹也很清澈和谐。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="pentatonic_demo">▶ 听一段 C 宫五声音阶（宫商角徴羽）</button>
+              </div>
+            </article>
+          </div>
+        </details>
+
         <div class="sheet">
           <div class="panel-header">
             <h2 class="panel-title">选择主音起点与音阶类型</h2>
@@ -1256,6 +1548,56 @@
             将三个或更多音按三度规律纵向叠加同时发声，便构成“和弦”。调内每个和弦都承担着稳定（主功能 T）、舒展外出（下属功能 S）或制造张力（属功能 D）的角色，按功能串联就形成了百听不厌的经典和弦进行。
           </p>
         </header>
+
+        <details class="sheet guide-panel" open>
+          <summary class="guide-summary">
+            <span class="guide-summary-title"><span class="guide-summary-badge">零基础先读</span>根音、大小三/七和弦、转位、罗马数字与 T/S/D 功能全解</span>
+            <span class="guide-summary-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>1. 和弦怎么叠？大三（4+3）和小三（3+4）差在哪？</h3>
+              <p>
+                在音阶里“隔一个挑一个”把 3 个音叠在一起就是<strong>三和弦</strong>：最底层起名用的叫<span class="term">根音</span>，往上依次叫<strong>三音、五音</strong>；再往上多叠一个“七音”就是<strong>七和弦</strong>。
+                看相邻半音距离：<strong>大三和弦 = 4 + 3</strong>（阳光稳定），只要把中间的三音降 1 个半音变成 <strong>小三和弦 = 3 + 4</strong>，情绪立刻由晴转阴！<strong>减三（3+3）</strong>收缩紧张，<strong>增三（4+4）</strong>奇幻悬空。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="maj_vs_min">▶ 对比听：C 大三 (C-E-G) vs. C 小三 (C-Eb-G)</button>
+              </div>
+            </article>
+
+            <article class="guide-card accent-green">
+              <h3>2. 什么是“第一转位 / 第二转位”？为什么要用？</h3>
+              <p>
+                同一个和弦（比如 C 的组成音永远是 <code>C、E、G</code>），<strong>原位</strong>是根音 C 在最底下；把 C 挪高一个八度让三音 E 垫底，就叫<span class="term">第一转位（记作 C/E）</span>；让五音 G 垫底叫<span class="term">第二转位（C/G）</span>。转位让和弦色彩更柔和，也让换和弦时低音平稳滑行，手不用大幅跳来跳去。
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="inversions_demo">▶ 依次听：C 原位 → 第一转位 C/E → 第二转位 C/G</button>
+              </div>
+            </article>
+
+            <article class="guide-card accent-amber">
+              <h3>3. 什么是“顺阶和弦”和罗马数字（I、ii、iii、IV…）？</h3>
+              <p>
+                只使用 C 大调的 7 个白键，从每个白键出发往上“隔一个叠三个音”，就会自然长出 7 个与 C 大调天生契合的<strong>顺阶和弦</strong>。乐理用罗马数字标它们在调里的排位，并且<strong>用大小写直接告诉你明暗性质</strong>：
+                <code>大写 I、IV、V</code> = 大三和弦（明亮），<code>小写 ii、iii、vi</code> = 小三和弦（柔和忧郁），<code>加圆圈 vii°</code> = 减三和弦（尖锐不稳定）。
+              </p>
+            </article>
+
+            <article class="guide-card accent-red">
+              <h3>4. T（主）/ S（下属）/ D（属）和声功能是什么？</h3>
+              <p>
+                和弦进行就像讲故事的起承转合：
+                <strong style="color:var(--tonic);">T 主功能（I、iii、vi）</strong>＝<strong>“家”</strong>，安定、没有悬念；
+                <strong style="color:var(--subdom);">S 下属功能（IV、ii）</strong>＝<strong>“外出”</strong>，舒展离开家门但还未紧张；
+                <strong style="color:var(--dom);">D 属功能（V、vii°）</strong>＝<strong>“紧张蓄力”</strong>，内部包含紧贴主音的导音，强烈催促音乐立刻回到 T（家）！
+              </p>
+              <div class="guide-demos">
+                <button type="button" class="inline-play" data-demo="dom_to_tonic">▶ 听 G7（D 紧张蓄力）→ C（T 稳稳回家）</button>
+              </div>
+            </article>
+          </div>
+        </details>
 
         <div class="sheet">
           <div class="panel-header">
@@ -4080,6 +4422,65 @@
   });
 
   updateM6Chord(false);
+
+  // 零基础讲义内联「▶ 听一下」即时声音示范引擎
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button.inline-play[data-demo]');
+    if (!btn) return;
+    stopAllActivePlayback(true);
+    const ctx = synth.ensureContext();
+    const t0 = ctx.currentTime + 0.04;
+    const key = btn.dataset.demo;
+
+    if (key === 'octave_c') {
+      synth.playNote(48, 0.48, { startTime: t0, label: 'C3 (130.8Hz)' });
+      synth.playNote(60, 0.48, { startTime: t0 + 0.52, label: 'C4 (261.6Hz)' });
+      synth.playNote(72, 0.75, { startTime: t0 + 1.04, label: 'C5 (523.3Hz)' });
+    } else if (key === 'enharmonic') {
+      synth.playNote(60, 0.45, { startTime: t0, label: 'C4' });
+      synth.playNote(61, 0.65, { startTime: t0 + 0.50, label: 'C#4/Db4' });
+      synth.playNote(62, 0.65, { startTime: t0 + 1.22, label: 'D4' });
+    } else if (key === 'semi_vs_whole') {
+      synth.playNote(60, 0.35, { startTime: t0, label: 'C4 (全音起点)' });
+      synth.playNote(62, 0.55, { startTime: t0 + 0.38, label: 'D4 (+2半音=1全音)' });
+      synth.playNote(64, 0.35, { startTime: t0 + 1.15, label: 'E4 (天然半音起点)' });
+      synth.playNote(65, 0.65, { startTime: t0 + 1.53, label: 'F4 (+1天然半音)' });
+    } else if (key === 'cons_vs_dis') {
+      const f1 = midiToFreq(60);
+      synth.playPureFreq(f1, 1.0, { startTime: t0, velocity: 0.54, label: 'C4 (纯五度)' });
+      synth.playPureFreq(f1 * 1.5, 1.0, { startTime: t0, velocity: 0.54, label: 'G4 (3:2)' });
+      synth.playPureFreq(f1, 1.25, { startTime: t0 + 1.25, velocity: 0.54, label: 'C4 (小二度拍频)' });
+      synth.playPureFreq(f1 * (16 / 15), 1.25, { startTime: t0 + 1.25, velocity: 0.54, label: 'Db4 (16:15)' });
+    } else if (key === 'm3_vs_M3') {
+      synth.playNote(60, 0.85, { startTime: t0, label: 'C4' });
+      synth.playNote(63, 0.85, { startTime: t0 + 0.25, label: 'Eb4 (小三度·3半音)' });
+      synth.playNote(60, 0.95, { startTime: t0 + 1.35, label: 'C4' });
+      synth.playNote(64, 0.95, { startTime: t0 + 1.60, label: 'E4 (大三度·4半音)' });
+    } else if (key === 'tritone_resolve') {
+      synth.playNote(60, 1.0, { startTime: t0, label: 'C4 (三全音)' });
+      synth.playNote(66, 1.0, { startTime: t0, label: 'F#4 (悬空)' });
+      synth.playNote(59, 1.1, { startTime: t0 + 1.08, label: 'B3 (解决)' });
+      synth.playNote(67, 1.1, { startTime: t0 + 1.08, label: 'G4 (稳定)' });
+    } else if (key === 'leading_tone') {
+      synth.playNote(67, 0.45, { startTime: t0, label: 'G4 (自然小调第7级)' });
+      synth.playNote(69, 0.65, { startTime: t0 + 0.48, label: 'A4 (主音)' });
+      synth.playNote(68, 0.48, { startTime: t0 + 1.38, label: 'G#4 (和声导音·差半音!)' });
+      synth.playNote(69, 0.85, { startTime: t0 + 1.88, label: 'A4 (强烈归位)' });
+    } else if (key === 'pentatonic_demo') {
+      const seq = [60, 62, 64, 67, 69, 72, 69, 67, 64, 60];
+      seq.forEach((m, i) => synth.playNote(m, i === seq.length - 1 ? 0.72 : 0.24, { startTime: t0 + i * 0.23 }));
+    } else if (key === 'maj_vs_min') {
+      playChordNotes([60, 64, 67], 'block', 0.95, t0);
+      playChordNotes([60, 63, 67], 'block', 1.15, t0 + 1.15);
+    } else if (key === 'inversions_demo') {
+      playChordNotes([60, 64, 67], 'arp', 0.82, t0);
+      playChordNotes([64, 67, 72], 'arp', 0.82, t0 + 0.95);
+      playChordNotes([55, 60, 64], 'arp', 0.95, t0 + 1.90);
+    } else if (key === 'dom_to_tonic') {
+      playChordNotes([55, 59, 62, 65], 'block', 1.05, t0);
+      playChordNotes([48, 60, 64, 67], 'block', 1.35, t0 + 1.12);
+    }
+  });
 
   // 初始化支持 URL hash 直达特定模块
   const initHash = (window.location.hash || '').replace('#', '');

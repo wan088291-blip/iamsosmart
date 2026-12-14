@@ -245,6 +245,124 @@ footer a{color:var(--red)}
  .map{display:none}.mrow{min-height:36px}
  .hero svg,.bar,.mrow .on{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+.favor{background:var(--leaf);padding:20px 25px 23px;margin:0 0 20px;border-block:1px solid var(--line);break-inside:avoid}
+.favor figcaption{color:var(--soft);font-size:14px;margin-bottom:14px}
+.favor h3{font-size:18px;color:var(--teal);margin:0 0 6px}
+.favor blockquote{font-size:21px;margin:.3em 0;color:var(--red)}
+.favor .grid3>div+div{border-left:1px solid #cfc5a0;padding-left:20px}
+#theme .note{margin-block:20px 25px}
+#theme .trail{margin-top:17px}
+#theme .trail b{font-size:17px}
+#theme details,#readings{scroll-margin-top:76px}
+#readings{margin-top:25px;border-top:1px solid #b1a17c;padding-top:24px}
+.read-intro{margin:11px 0 17px;max-width:46em}
+.read-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.read-header h3{font-size:23px}
+.read-header .action{font-size:15px;padding:5px 10px}
+#readings details{margin:0;border-top:1px solid var(--line)}
+#readings summary{display:flex;align-items:center;margin:0;padding:14px 0;gap:11px}
+#readings summary>b{font:italic 16px var(--latin);color:var(--red)}
+#readings summary::before{order:3;margin-left:auto}
+#readings summary .tuck{margin-left:13px;text-align:left}
+#readings details:not([open]) summary:hover{background:#efe9ce}
+#readings details[open] summary{color:var(--red)}
+#readings .reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 30px;margin-bottom:14px}
+.reading article{padding:14px 0;border-top:1px dashed #c6b88d;break-inside:avoid}
+.reading article span{color:var(--red);font-size:14px}
+.reading h4{margin:4px 0 8px}
+.reading article p+p{color:var(--teal);font-size:15px;margin-top:7px}
+#readings .cast{margin:20px 0 0;gap:20px 30px}
+#readings .cast>div{break-inside:avoid}
+#readings .caption{margin:0 0 10px}
+.crosslinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:17px}
+.crosslinks a{color:var(--teal);font-size:15px;border-bottom:1px solid #bab18f}
+.crosslinks a:hover{color:var(--red)}
+@media(min-width:981px) and (max-height:790px){aside{gap:16px;padding-block:18px}.imprint{padding:14px 0 12px}nav a{padding-block:7px}}
+@media(max-width:876px){nav i{display:none}}
+@media(max-width:675px){nav a span{display:none}nav{gap:6px}nav a{font-size:16px}aside{padding-inline:13px}}
+@media(max-width:760px){
+ .favor{padding:16px 18px}
+ .favor .grid3>div+div{padding:10px 0 0;border-left:0;border-top:1px solid var(--line)}
+ #readings summary{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:baseline;font-size:17px}
+ #readings summary b{grid-row:1/3}
+ #readings summary::before{grid-column:3;grid-row:1}
+ #readings summary .tuck{grid-column:2/4;grid-row:2;margin:0}
+ #readings .reading{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:365px){nav a{font-size:15px}aside{padding-inline:9px}nav{gap:3px}}
+@media print{
+ #readings{break-before:page}
+ #readings .reading{display:block}
+ #readings .action,.crosslinks{display:none}
+ #readings summary{break-after:avoid}
+ #readings .cast{display:block;break-inside:auto}
+ #readings .cast>div{margin-top:12px}
+ .reading article{padding:7px 0}
+ .reading article p+p{font-size:11pt}
+}
+
+.jumpgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.jumpgrid a{padding:10px 0;border-bottom:1px solid var(--line)}
+.jumpgrid b{color:var(--red);font:italic 16px var(--latin);margin-right:12px}
+#archive .sub{padding-top:28px;margin-top:18px;border-top:1.5px solid #b5a883}
+#archive .sub,#archive details,#archive .archive-item{scroll-margin-top:80px}
+#archive .sub>h3{font-size:23px;line-height:1.52;color:var(--teal);margin-bottom:14px}
+#archive .tline{margin-top:24px}#archive .tline h4{margin:0 0 7px}
+#archive details{margin-top:15px}#archive summary{padding-top:13px}
+#archive details[open] summary{margin-bottom:14px}
+#archive .sub p{max-width:51em}
+#archive .choice{margin:14px 0 0}
+.choice>div{display:grid;grid-template-columns:minmax(135px,24%) minmax(0,1fr);gap:25px;padding:15px 0;border-top:1px dashed #c4b794;break-inside:avoid}
+.choice dt{color:var(--teal);font-size:17px;font-weight:600}
+.choice dd em{display:block;margin-top:5px}
+.pastime{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin-top:19px}
+.pastime article{border-top:1px solid var(--line);padding-top:15px;break-inside:avoid}
+.pastime article:last-child{grid-column:1/-1}
+#archive h4{margin:15px 0 8px}#archive article>h4{margin-top:0}
+#archive a:not(.jumpgrid a){color:var(--red);text-decoration:underline;text-decoration-color:#ba9e79;text-underline-offset:4px}
+#archive a:hover{text-decoration-color:var(--red)}
+#archive .caption{margin-top:6px}
+#archive .relay{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:16px 0;padding:12px 14px;background:var(--leaf);color:var(--teal);font-weight:600}
+#archive .relay i{color:var(--red)}
+#archive .folio{padding:12px 0;border-bottom:1px dashed var(--line);break-inside:avoid}
+#archive .folio p{margin:5px 0 0}
+#archive .folio b{font-weight:600;color:var(--teal)}
+#archive .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.plates figure{break-inside:avoid}
+.plates button{display:block;cursor:zoom-in}
+.plates img{width:100%;height:auto;display:block;border-radius:7px}
+.plates b{display:block;margin:7px 0 2px;font-size:17px;color:var(--teal)}
+.plates figcaption{font-size:15px;line-height:1.6}
+.viewer{border:0;border-radius:12px;padding:12px;max-width:min(1250px,96vw);max-height:95dvh;background:var(--paper);color:var(--ink)}
+.viewer::backdrop{background:#151c19cc}
+.viewer img{display:block;max-width:100%;max-height:76dvh;margin:10px auto}
+.viewer .read-header{gap:12px}
+#archive .analysisbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:17px 0 12px}
+.analysisbar input{border:1px solid #a89a75;border-radius:6px;padding:9px 12px;min-width:120px;flex:1;background:#fcf7e6;color:var(--ink);font:inherit}
+#archive .archive-item{padding:18px 0 12px;border-top:1px dashed #c2b38c;break-inside:avoid}
+#archive .archive-item h4{font-size:17px;line-height:1.55}
+#archive .archive-item span{font-size:14px;font-weight:400;color:var(--red);margin-right:11px}
+#archive .archive-item a{margin-inline:4px;font-size:14px}
+#archive .shelf>details>summary{display:flex;align-items:baseline;gap:7px}
+#archive .shelf>details>summary span{margin-left:auto;min-width:46px}
+#archive .shelf>details .loc{font-size:15px;padding:12px 18px;margin:0 0 14px;background:var(--leaf);color:var(--teal)}
+#archive .early-notes{border-inline-start:2px solid var(--line);padding-left:16px;margin-top:8px}
+#archive .early-notes p{font-size:15px}
+#archive .early-notes b{color:var(--red);margin-right:8px}
+#archive .sub [hidden]{display:none!important}
+#archive a.jump{margin-top:8px}
+#archive table{width:100%;margin:14px 0;border-collapse:collapse;font-size:15px}
+#archive th,#archive td{padding:7px 3px;text-align:center;border-bottom:1px solid var(--line);font-weight:400}
+#archive th{color:var(--teal)}
+#archive th:first-child,#archive td:first-child{text-align:left}
+@media(max-width:960px){nav a{font-size:15px}nav{gap:10px}}
+@media(max-width:960px) and (min-width:676px){nav i{display:none}}
+@media(max-width:760px){.choice>div,.pastime,.jumpgrid{grid-template-columns:1fr;gap:4px}.pastime article{margin-top:13px}#archive .plates{grid-template-columns:1fr}.analysisbar input{flex-basis:100%}#archive .sub>h3{font-size:21px}#archive th,#archive td{font-size:14px}#archive .sub{padding-top:19px}}
+@media(max-width:675px){nav{gap:4px}}
+@media(max-width:380px){aside{padding-inline:7px}nav{gap:2px}nav a{font-size:14px}#archive .shelf>details>summary{font-size:16px}}
+@media print{#archive .analysisbar,.jumpgrid,#archive .crosslinks,.viewer,#matchcount{display:none}#archive .sub{break-before:page;padding-top:4px}#archive summary{break-after:avoid}#archive .plates{grid-template-columns:repeat(2,1fr)}#archive a{color:inherit}#archive .archive-item{padding:10px 0}}
+
+
 </style>
 </head>
 <body>
@@ -254,20 +372,22 @@ footer a{color:var(--red)}
  <a class="imprint" href="#book"><span><strong>旧历社</strong><small>全书设定手记</small></span><span class="seal" aria-hidden="true">錯頁<br>手記</span></a>
  <nav aria-label="图解目录">
   <a href="#book" aria-current="location"><i>01</i>开篇</a>
-  <a href="#rules"><i>02</i>错页<span>规矩</span></a>
-  <a href="#volumes"><i>03</i>五卷<span>路线</span></a>
-  <a href="#cast"><i>04</i>人物<span>关系</span></a>
-  <a href="#ledger"><i>05</i><span>北仓</span>三账</a>
-  <a href="#case"><i>06</i>三夜<span>查案</span></a>
-  <a href="#pending"><i>07</i>待定<span>的事</span></a>
+  <a href="#theme"><i>02</i>主旨<span>与人物</span></a>
+  <a href="#rules"><i>03</i>错页<span>规矩</span></a>
+  <a href="#volumes"><i>04</i>五卷<span>路线</span></a>
+  <a href="#cast"><i>05</i>人物<span>关系</span></a>
+  <a href="#ledger"><i>06</i><span>北仓</span>三账</a>
+  <a href="#case"><i>07</i>三夜<span>查案</span></a>
+  <a href="#pending"><i>08</i>待定<span>的事</span></a>
+  <a href="#archive"><i>09</i><span>创作</span>档案</a>
  </nav>
  <div class="s-end"><small>创作快照 · 2026.12.15</small><a href="#case" id="to-spoilers">查看卷一底案 ↓</a><a href="https://iamsosmart.me/#interests">← 返回爱好探究</a></div>
 </aside>
 <main>
 <section class="sheet" id="book">
- <div class="mast"><span>小说手记　/　五卷架构与设定</span><small>2026.12.15　·　含后文剧透</small></div>
+ <div class="mast"><span>小说手记　/　五卷架构与创作档案</span><small>2026.12.15　·　含后文剧透</small></div>
  <div class="hero">
-  <div><h1>旧历社</h1><p class="lede">陈砚替一个脚夫算清了十四引盐。<em>孙铭等的就是他算对。</em></p><a class="jump" href="#volumes">翻看五卷路线 <span>↓</span></a></div>
+  <div><h1>旧历社</h1><p class="lede">陈砚替一个脚夫算清了十四引盐。<em>孙铭等的就是他算对。</em></p><a class="jump" href="#volumes">翻看五卷路线 <span>↓</span></a><a class="jump" href="#theme" style="margin-left:18px">主旨 <span>↓</span></a></div>
   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" role="img" aria-label="仪真河埠的帆船和盐仓，远山前驶过一艘大西洋客轮。两卷场景拼图。"><defs>
 <linearGradient id="sky" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#eae0c5"/><stop offset=".68" stop-color="#faf3d8"/><stop offset="1" stop-color="#b7c1ac"/></linearGradient>
 <linearGradient id="fog" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b6b6a0"/><stop offset=".92" stop-color="#f7edd2"/></linearGradient>
@@ -279,6 +399,7 @@ footer a{color:var(--red)}
  <p class="deck">一个学材料的年轻人，在明朝的盐仓醒来。他会写那个管事的字，读得懂案头的账页，偏偏认不出叫他起床的熟人。更麻烦的是，这个熟人已经替他想好了，今晚该让谁去顶罪。</p>
  <p class="deck">他往后还会碰见那位脚夫，碰见一个正追查旧交易的女人。三个人在不同年代办案、做买卖，也会为一件闲事误了正事。回到今天，他们得重新认识彼此，还得查一查，手上那几份记载究竟经过了谁的手。</p>
  <div class="meta"><span>暂用书名《旧历社》</span><span>备选《非完备协议》</span><span>五卷工作稿，早期估算 30 至 35 万字</span></div>
+ <div class="crosslinks"><a href="#theme">主旨的几种读法</a><a href="#archive">创作与取舍</a><a href="#afternoons">五卷的闲事</a><a href="#early">查 89 条审读</a></div>
  <div class="opening">
   <div class="overline">已写到　·　第一章《谁说我不在》前半场</div>
   <div class="grid3">
@@ -291,8 +412,133 @@ footer a{color:var(--red)}
  </div>
  <p class="caption">阅读范围　·　上面是现稿进度。以下用“约定”标明目前沿用的规则，用“暂拟”“备选”标明还可以改的走法。卷一底案另行折叠。</p>
 </section>
+<section class="sheet" id="theme" aria-labelledby="theme-title">
+ <div class="sechead">
+  <div class="overline">壹　/　主旨与人物 · 一种读法</div>
+  <h2 id="theme-title">替你办事，办到哪一步就成了替你做主？</h2>
+  <p>早期设定把全书的母题写成“代人签字的僭越”。到了《谁说我不在》，笔还没递到陈砚手上，钱贵已经在路上告诉他，孙铭打算把谁的名字写进去。</p>
+ </div>
+ <figure class="favor" aria-labelledby="favor-title">
+  <figcaption id="favor-title">北仓这一趟，钱贵托孙铭卖个人情</figcaption>
+  <div class="grid3">
+   <div><h3>钱贵办成了</h3><p>书办答应不写陈砚的名字。钱贵连他见了人该怎么回话，都替他想好了。</p></div>
+   <div><h3>陈砚多问了一句</h3><blockquote>“那他写谁？”</blockquote><p>听到名字也没用，这个人他压根不认识。</p></div>
+   <div><h3>陆大川也有话说</h3><p>他开口跟陈砚攀交情。钱贵急着撇清，亲口替他证实了头一天来做工的日子。刚才还不肯让他攀交情的人，成了他的证人。</p></div>
+  </div>
+ </figure>
+ <p class="deck">钱贵那句“你看你肯听我的，哪回吃过亏？”问得很有道理。要是只问陈砚一个人，这笔人情账兴许回回都算得平。<em>这一回，陆大川也站在桌边。</em></p>
+ <div class="crosslinks"><a href="#readings">延伸阅读 · 十组主题 ↓</a><a href="#old-ending">旧版的终局 ↓</a><a href="#outcomes">六个终局推演 ↓</a></div>
+ <hr class="rule">
+ <h3>五卷一路问下去，最后轮到谁拿笔？</h3>
+ <ol class="trail">
+  <li><span>一 · 盐仓</span><b>谁来认货</b><p>陈砚能担保秤上的斤数。孙铭还想让他担保这批盐的来历。</p></li>
+  <li><span>二 · 客轮</span><b>谁托付过谁</b><p>报房收报，未必人人都读过。另有一份文书，当事人真心愿意请人代签。</p></li>
+  <li><span>三 · 极北</span><b>“大家”包括谁</b><p>每一票都发自真心。那个要承受结果的人，答应让这场表决替他选吗？</p></li>
+  <li><span>四 · 深海</span><b>答应了哪件事</b><p>这回声音确实来自本人。只要把问答接错，他就会同意一项自己还没听见的条件。</p></li>
+  <li><span>五 · 旧案</span><b>谁想重来一次</b><p>假如终于能回到那一天，旧历社打算改掉的往事里，还有哪些人也过了那一天？</p></li>
+ </ol>
+ <div class="note"><h4>第二卷，留住那个愿意让人代签的人</h4><p>倘若一个人考虑得很清楚，特意把这件事托给你，你坚持把笔推回去，他得再说几遍，你才肯听他这一回？有这份委托在，最后一卷就没法靠一句“谁也不能替谁签”轻易收场。</p></div>
+ <hr class="rule">
+ <div class="grid2">
+  <div><h3>陈砚和周明远，都喜欢把事情理顺</h3><p>陈砚一看四十三和五十七，就想抢在孙铭前头报出老斤数。周明远面对几张乱七八糟的图，大概也有这种兴致。等线条终于对齐了，谁还肯翻回去，看看原来那处不合拍的地方？</p><p>陈砚在北仓差一点就吃了这个亏。他好不容易把数算齐，别人马上就有了用处。到第五卷，想让四张图合在一起的人里，也可能有他自己。</p></div>
+  <div><h3>三个人最好认两次</h3><p>头一回在吴家，认出对方也从今天来。第二回到了修复行，眼前的人年纪、模样、说话的身份全变了。上回一起跑了半座城，这回办完取书的事，还一起去吃面吗？</p><p>这是这段交情可以有的趣味。那顿面可以吃得很久，聊的全是水果店。谁负责把话题拐到水果上，谁偏偏还真有一家店可以推荐，都比“咱们以后常联系”来得亲近。</p></div>
+ </div>
+ <p class="caption">钱贵与陈砚的引语出自第一章现稿。五卷串读、两人的相似处和第二次吃面是对现有材料的解读与设想，情节仍可改。</p>
+ <details id="old-ending"><summary>旧稿里，最后那支笔给了谁？ <span class="tuck">旧版结局剧透</span></summary>
+  <p>早期版本里，陈砚赢得了最后的签字权。窗口把空白页推回来，他停了笔，把笔杆调头递给沈昭。回溯通道从此关闭。他保留了现实中的异议记录，重启审理，替故人洗清污名。</p>
+  <p>现行框架重新放开了这些结果。周明远动过哪些地方、回去的机会是否存在、故人案要不要重启，都得看前四卷写出来的人。哪怕还留着递笔的动作，也值得先听听沈昭那时想请陈砚做什么。</p>
+ </details>
+<div id="readings">
+ <div class="read-header"><h3>从一张签字页，还能读出什么？</h3><button type="button" class="action" id="read-toggle" aria-controls="thread-list" aria-expanded="false">展开全部十组</button></div>
+ <p class="read-intro">十组，四十则。可以从一笔生意、一回好胜或一顿没约成的饭读起。“现稿”引用已经写出的事，卷名指向工作框架。“读法”和“推演”留给想象，人物用不着挨个去做。</p>
+ <div id="thread-list">
+<details id="thread-1"><summary><b>01</b><span>做主与托付</span><span class="tuck">人情、代签、沉默、受托的范围</span></summary>
+<div class="reading">
+<article><span>现稿</span><h4>钱贵的好意能照顾到几个人</h4><p>钱贵怕陈砚吃亏，费钱费口舌把名字保下来。假如陆大川始终没到场，陈砚可能真会觉得这个副管事不错。钱贵甚至用不着讨厌那个脚夫，只消跟他不熟。</p><p>问钱贵办得周不周到，要看桌边坐了几个人。</p></article>
+<article><span>卷二</span><h4>把事托给你，也是一种做主</h4><p>客轮上的一份文书，物主确实乐意交给别人代签。这里可以留一场干脆利落的合作，受托人甚至比本人更懂行情，办得又快又好。</p><p>少了这么一次靠得住的托付，后面每回拒签都太容易。</p></article>
+<article><span>推演</span><h4>沉默是谁的方便</h4><p>会上问有无异议，足足等了五十九秒。提出异议的人却得先说明自己的私事，席间偏偏坐着一个他绝不想告诉的人。他决定闭嘴，记录员也确实没听见反对。</p><p>怎样让他保住秘密，又不把这份沉默算成赞成？</p></article>
+<article><span>卷四</span><h4>一个“行”字能用几回</h4><p>同一个人，隔着同一条通信线路，对第一次请求爽快答应。第二次只多了一个条件。台上那个人急得要命，手里偏偏有一声货真价实的“行”。</p><p>他若知道对方平日一向肯帮忙，挪用这声答复的诱惑会更大。</p></article>
+</div></details>
+<details id="thread-2"><summary><b>02</b><span>事实与相信</span><span class="tuck">称量、错觉、手艺、推理的限度</span></summary>
+<div class="reading">
+<article><span>现稿</span><h4>算对的人最容易在哪儿吃亏</h4><p>陈砚刚亲手证明斤数吻合，下一张文书就顺着这份得意递来了。换了一个不会算的人，反而得把管事、秤手、船家全叫来，孙铭的事还未必办得这么顺。</p><p>聪明能救人。有时别人的计划里，最靠得住的恰好也是你的聪明。</p></article>
+<article><span>卷一、二</span><h4>两个诚实的人可以作出相反的证词</h4><p>门口的人只见盘边有白，靠近的人后来见过真冰。到了客轮，玻璃又把另一处的人影送到眼前。每个人若把自己的位置说得够仔细，矛盾的两句话反而能帮忙还原现场。</p><p>若其中一人先受了压力，改口迁就别人，线索反倒少了一条。</p></article>
+<article><span>卷一</span><h4>一个外行有什么资格教内行</h4><p>陈砚能讲盐水的道理，胡铁头却先问那一勺是从哪儿舀的。底卤取偏，后面量得再准也白忙。可以让陈砚回城试做，做砸了，真心想再找胡铁头问一遍。</p><p>他学到一门手艺的那份高兴，值得单独写。</p></article>
+<article><span>卷四</span><h4>排除了一件事，剩下的就一定对吗</h4><p>一秒内收到回复，按这条声路的条件，足可排除对方听完新问题才回答。可前面也许不止一问。把这声回复往前挪一格，还是有人在替说话人接句子。</p><p>破了别人的推理，轮到自己补全经过时，肯不肯留一处空白？</p></article>
+</div></details>
+<details id="thread-3"><summary><b>03</b><span>规矩与代价</span><span class="tuck">期限、例外、公平、无法兼得</span></summary>
+<div class="reading">
+<article><span>卷一</span><h4>案子破了，谁的银子还没回来</h4><p>县里带走孙铭，二房要的仍是那批盐。查出了卖盐的人，柜上也未必凑得出足银。负责查案、负责保管、真正赔钱的，可能是三拨人。</p><p>一卷可以先让人痛快地破案，再让几个人坐回桌前谈一笔难做的买卖。</p></article>
+<article><span>推演</span><h4>再等一个时辰，谁出这一个时辰的钱</h4><p>第三趟船可能马上靠岸，等下去有望查到实据。船上的人等得起，已经干完活的脚夫却要再留一宿。真要延期，先有人愿意把他们这一宿的工钱掏出来。</p><p>“查到底”也有开销，最坚持查的人未必是那个付钱的人。</p></article>
+<article><span>卷三</span><h4>人人守规矩，照样能挑出赢家</h4><p>三个人选电影，谁都没撒谎，安排先后的人已经知道自己爱看的那部怎么才能赢。拿这点聪明选电影，很可爱。第二天他又排了一张关系别人去留的议程。</p><p>可把两张议程并排摆着，让同一个小聪明自己变味。</p></article>
+<article><span>五卷贯穿</span><h4>一条漏洞堵住以后，谁回不了家</h4><p>验同能替调包的人遮丑，也能让一位拿不回原包、却愿意担责的保管人结账。它一旦被用去出页，下一次连急需这条路的好人也用不上。</p><p>四格越少，能乱认的事越少，能办成的事也可能越少。第五卷把后果落在一件具体的旧案上。</p></article>
+</div></details>
+<details id="thread-4"><summary><b>04</b><span>人情与生意</span><span class="tuck">面子、讲义气、信用、利益</span></summary>
+<div class="reading">
+<article><span>现稿</span><h4>陆大川究竟舍不得哪两句话</h4><p>陆大川坚持只求了两句。钱贵正要替他复述，他马上认了半个时辰。被人误会求得久，他忍一忍就过了。求人的原话要是当众重听一遍，那可不行。</p><p>一个人愿意吃什么亏、不肯吃什么亏，比给他写一句“死要面子”有趣。</p></article>
+<article><span>卷一</span><h4>好心为什么总要带着一本账</h4><p>另五个人先拿足，陆大川自己往里垫钱，回头为八十四文追个没完。若旁人劝他既然讲义气就别计较，他大概更要把账算仔细。</p><p>他愿意替同伴垫二十七文，钱贵凭什么也能沾光？</p></article>
+<article><span>现稿</span><h4>坏事也得找个守信用的人办</h4><p>钱贵夸孙铭有信用，还拿“多给钱也不写名字”作保。孙铭守着这句约，照样把纸铺到了陈砚面前。他能把一桩委托履行得很漂亮，同时把委托人逼得够呛。</p><p>孙铭最难缠的地方，可以是你下回有事还想找他。</p></article>
+<article><span>推演</span><h4>卖消息的人，哪一次会不肯卖</h4><p>林渡手里有个只他知道来路的冷门物件。买家把价码抬到他平日足以出手的数，他却开始解释东西多么不值钱。原来他自己也想留着玩。</p><p>让他有一次真舍不得，下一次开价才未必能把他看透。</p></article>
+</div></details>
+<details id="thread-5"><summary><b>05</b><span>聪明与自由</span><span class="tuck">天赋、好胜、兴趣、拒绝既定角色</span></summary>
+<div class="reading">
+<article><span>现稿</span><h4>有本事的人也想让人看见</h4><p>陈砚明明有更要紧的事，却惦记着抢在翻折边之前报数。孙铭轻轻一句话，剥掉了他本来能享受的那一小会儿。盐还是算对了，他也还是扫兴。</p><p>这点虚荣不必罚。让他下一回碰到快他一步的人，还肯追上去问人家怎么算的。</p></article>
+<article><span>推演</span><h4>会做一件事，就得一直做吗</h4><p>陈砚头回帮人看账是为了救急。隔天再来，账已经齐齐整整摞在他的座位上，连茶都倒好了。大家真心喜欢这个管事，他却想去看河埠上做绳结的人。</p><p>被人欣赏，同样可能把一个人固定在他没选过的位置上。</p></article>
+<article><span>人物读法</span><h4>喜欢什么和擅长什么，可以各走各的</h4><p>他算账用不了多久，学一门小手艺偏肯花掉半个下午。别人说他有天分，他最想让对方夸的，没准是那件做得歪歪扭扭的东西。</p><p>写他把空出来的时间给了谁，比列一张才华表更容易认出陈砚。</p></article>
+<article><span>推演</span><h4>知道规矩之后，才有余裕乱来</h4><p>陆大川把一条旧工约弄得滚瓜烂熟，末了拿来替几个脚夫挑出一笔商号忘记付的零头。他忙得兴致勃勃，旁人分完钱却还嫌他耽误吃饭。</p><p>跳脱也可以出自极熟练的本事。旁人有权嫌他烦。</p></article>
+</div></details>
+<details id="thread-6"><summary><b>06</b><span>同行与亲近</span><span class="tuck">友情、偏心、默契、爱情的余地</span></summary>
+<div class="reading">
+<article><span>推演</span><h4>三个人是谁先开始等谁的</h4><p>头一次约在修复行，迟到的人没来，另两位怕出了事，留在店里等。再后来明知他只是去买一件便宜货，饭都点齐了，筷子还摆着三双。</p><p>同一个动作，第一次有案情作理由，第二次已经用不上了。</p></article>
+<article><span>人物读法</span><h4>懂得太快，也会看错人</h4><p>沈昭从信纸上拼出一个过世的丈夫，也会从陈砚欲言又止的半句话里拼出他接下来要做的事。她往往猜得准，这才让一次猜错格外麻烦。</p><p>越熟悉一个人，越容易省掉亲口问他的那一步。这也能发生在朋友之间。</p></article>
+<article><span>推演</span><h4>有了偏心，谁还放心让你选</h4><p>三个人里有一个人算得最快，另两个便把最难的一笔留给他。等他终于有了私心，还能不能像头一回那样，人人都放心把纸递给他？</p><p>偏心能让交情有分量，也能让一次公事变难。暂不指定谁爱谁。</p></article>
+<article><span>推演</span><h4>可以只在一个年代里合得来吗</h4><p>在吴家聊得停不下来，回到今天，几个人的年龄、作息、花钱的习惯差得很远。手机里已经存了名字，一周过去，谁也想不出该发点什么。</p><p>下一次有个人发来一张跟案子毫无关系的照片。这段交情或许从这里才开始。</p></article>
+</div></details>
+<details id="thread-7"><summary><b>07</b><span>时间与身份</span><span class="tuck">借来的身体、旧身份、记忆、选择</span></summary>
+<div class="reading">
+<article><span>卷一</span><h4>字是我写的，旧账算谁的</h4><p>陈砚一眼读懂毛笔字，却不认识自己的两只手。旧管事签过的收件栏给了他今天的位置，也给了他得担的责任。他能用这个身份发号施令，能推掉多少旧承诺？</p><p>同一份身份带来的方便和麻烦，最好让读者在同一天都看见。</p></article>
+<article><span>人物读法</span><h4>两个人认识的到底是哪一个我</h4><p>沈昭能靠旧信知道亡夫从前怎么称呼她。若有人拿这声称呼向她求一件旧日答应过的事，她既不知道当时为何答应，也不知道自己愿不愿答应。</p><p>这件事可以很小。替人赴一顿饭约，就足够让她犯难。</p></article>
+<article><span>推演</span><h4>只有几小时，足够交上一个老朋友吗</h4><p>页里一同奔走几天，回城后现实中的朋友还在等陈砚回上一条消息。他跟这个人在外面仅仅失联了一下午，脑子里却多了几个人好多天的事。</p><p>两边的熟悉程度和钟表不一定走得一样快。流速仍按每次经历单记。</p></article>
+<article><span>人物读法</span><h4>明知可能记偏，还想留住哪一段</h4><p>三人回去各写亲历，补线的方向要反复核对。至于那天究竟谁带错了路，人人记得不一样，也许争到散席都没人肯改口。</p><p>有的分歧关乎责任，有的分歧能供他们下次见面再吵一次。</p></article>
+</div></details>
+<details id="thread-8"><summary><b>08</b><span>记录与解释</span><span class="tuck">证据、幸存者、整理者、知识的归属</span></summary>
+<div class="reading">
+<article><span>框架读法</span><h4>活着回来的人，容易相信总能回来</h4><p>老手们见过许多稀奇古怪的错页，翻到末尾都有个脱身办法。所有这些记录，恰好又都出自能回来拿笔的人。真没有出口的地方，谁能交稿？</p><p>这个漏洞足够让人怀疑必有生路，也不足以证明某一页一定无解。</p></article>
+<article><span>卷三</span><h4>一份错字能繁殖出几个证人</h4><p>两份记录署着不同的名，连涂掉的字也长在同一处。顺着纸张和借阅史查回去，也许那两个人都很诚实，只是曾抄过同一份底稿。</p><p>记录多一份，见过现场的人未必多一个。</p></article>
+<article><span>卷五</span><h4>周明远把一张图理得太漂亮了</h4><p>所有人都受过他的好。字迹难认、方向各异的草图，交给他就能用。偏有一天，大家最想找回的，正是那条当初画歪、后来被他理直的线。</p><p>究竟是校正、习惯、先入为主还是故意动手，得等初稿和修改痕迹说话。</p></article>
+<article><span>推演</span><h4>谁有权把别人的经历拿去换书</h4><p>《错页录》用新见闻换旧见闻。一个人把三个人一起碰上的事写下来，另两人有一个没意见，另一个只求略去某个称呼。少了那个称呼，下一批人偏偏可能认不出线索。</p><p>写下这段经历的人、故事里的人、以后要靠它脱身的人，各有理由。</p></article>
+</div></details>
+<details id="thread-9"><summary><b>09</b><span>冒险与浪漫</span><span class="tuck">无用的兴致、时代之隔、错过与重逢</span></summary>
+<div class="reading">
+<article><span>创作取向</span><h4>能去四百年前，最想干的事就这么小？</h4><p>陈砚也许惦记一件小手艺，陆大川想把没做成的买卖再谈一回。可以让他们认真筹备下一次见面，只求把上次那点私事办完。</p><p>给好奇心一段完整的时间。学来的东西即使往后从没救过命，照样值得高兴。</p></article>
+<article><span>另拟一次出游</span><h4>谁本来可以不跟着跑</h4><p>有人听出一个熟悉的声音，拔腿就追。第二个人怕他认错，跟着去。第三个人明知道自己还得去找船，还是想亲眼看看他们到底认出了谁。</p><p>最招人喜欢的可能是最后跟上去的那个人。他连借口都懒得找。</p></article>
+<article><span>卷一设想</span><h4>这趟白跑，下一回还去不去</h4><p>船开了，三个人只好去行栈查运费凭单。允许那趟冤枉路一件线索也没带来。回头各自讲起这趟经历，偏偏把这一段说得最细。</p><p>误船要真耽误工夫。快乐也用不着靠事后发现关键证据来补票。</p></article>
+<article><span>推演</span><h4>有些人没有下周六</h4><p>陈、沈、陆能约回城取书。假如陈砚真跟胡铁头学了点本事，回去做得像样了，最想拿给他看看。三个人碰头容易，带他去给胡铁头看一眼却没个准日子。</p><p>时代之间的距离，可以等一个人学会一件小事才忽然变得很远。</p></article>
+</div></details>
+<details id="thread-10"><summary><b>10</b><span>回去与重来</span><span class="tuck">悔意、代价、愿望的分歧、结局</span></summary>
+<div class="reading">
+<article><span>旧稿延伸</span><h4>回去的念头，最初是为谁起的</h4><p>若保留故人案，陈砚想追回一个洗清污名的机会。等到他找回一份足以重查的现实记录，他还想不想回到那一天？想查清案子和想再见一个人，到这儿才分得开。</p><p>旧案仍是备选，不必给每个人配一桩非赎不可的往事。</p></article>
+<article><span>终卷推演</span><h4>把一个人的遗憾改掉，旁人会失去哪一天</h4><p>同一趟误船，一个人丢了买卖，另两个人却因此多走了一段路，认识了本来遇不见的人。把它放大到一条可以重走的过去，几个人未必肯挑同一天改。</p><p>这是一种终局假设。现稿没有规定改动一定抹掉后来的相遇。</p></article>
+<article><span>人物读法</span><h4>开始时想回去，后来为什么还要同行</h4><p>找入口的人也许只想办成自己的事。等入口迟迟没找到，三个人还愿意定期在旧书摊、洗衣房碰头，可能有谁早就不相信那条路了。</p><p>他仍然按时赴约，就已经回答了另一个问题。</p></article>
+<article><span>现行框架</span><h4>允许一件事暂时没有公认的结尾</h4><p>让那份异议记录保留下来。它未必立即救人，也未必证明写异议的人是对的。下一个来查的人至少知道，当时有人在这里停过笔。</p><p>案件可以有清楚的经过，人物可以各作决定，读者仍然可以对那一笔有不同看法。</p></article>
+</div></details>
+</div><details class="debate" id="outcomes">
+ <summary>走到最后，这些问题可能怎样收场？ <span class="tuck">六个终局推演</span></summary>
+ <p class="caption">以下只改变最后一个决定，看看前面哪些事会因此变得要紧。与上方收录的旧版结局分开。</p>
+ <dl class="cast">
+  <div><dt>把笔给她，她又递回来</dt><dd>沈昭听完条件，明明白白托陈砚代签。若他仍坚持拒绝，轮到他说明自己害怕承担什么。第二卷那份自愿委托，到这里才显出分量。</dd></div>
+  <div><dt>同桌三人，三份决定</dt><dd>一个人想回去，一个人想留在今天，一个人只想先见一见有关的当事人。若规则允许分开处理，他们能否替彼此保住各走各路的机会？</dd></div>
+  <div><dt>案子查清了，仍想回去</dt><dd>现实的材料已经够用。有人嘴上再也找不到办案的理由，还是按原计划去找入口。这才说出口，他只想再见一面。那个人也可以是错页里的普通朋友。</dd></div>
+  <div><dt>能回去，也可以改天再去</dt><dd>入口真找到了。几个人先回去把答应家里、同事、朋友的事做完。倘若门可以等人，谁还会回来？这条走法必须提前交代入口能否保留。</dd></div>
+  <div><dt>找不到路，留下可复查的原稿</dt><dd>四张图原本对不上。即使通道落空，社员还可以把未整理的底稿、异议和证人各自的说法留下来。终卷要查清错在哪里，至于故人能不能翻案，另看证据。</dd></div>
+  <div><dt>散伙以后，又碰上了一件闲事</dt><dd>旧案有了交代，三个人也各自回到原来的生活。隔了些日子，有人拿着一件没弄明白的小东西来找他们。下一次碰头，谁都用不着给自己编一个非来不可的理由。</dd></div>
+ </dl>
+</details>
+<div class="crosslinks"><a href="#theme">回到主旨 ↑</a><a href="#rules">接着看错页规矩 ↓</a></div>
+</div>
+</section>
 <section class="sheet" id="rules">
- <div class="sechead"><div class="overline">壹　/　世界约定</div><h2>从现实进一张错页，什么能跟回来？</h2>
+ <div class="sechead"><div class="overline">贰　/　世界约定</div><h2>从现实进一张错页，什么能跟回来？</h2>
  <p>社里管这样的地方叫“错页”。那是历史记载含混处的一段时空，人还在过日子，事还没办完。来客说一句话、挪一只碗，后面都可能跟着变。</p></div>
  <figure class="grid4 route" aria-label="入页和返程的四步示意">
   <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8h31v32H6zM37 12h5v32H10v-4M13 8v32M18 15h13v9H18zM3 14h6M3 22h6M3 30h6"/></svg>
@@ -315,7 +561,7 @@ footer a{color:var(--red)}
  </details>
 </section>
 <section class="sheet" id="volumes">
- <div class="sechead"><div class="overline">贰　/　五卷路线 · 结构剧透</div><h2>四个签押位，越用越少</h2>
+ <div class="sechead"><div class="overline">叁　/　五卷路线 · 结构剧透</div><h2>四个签押位，越用越少</h2>
  <p>错页暂时允许人从一件已知的事，多认一步。譬如两批盐一样重，由有资格的保管人签下“验同”，便能按原货交割。<strong>只有拿这一格真正办成出页，它才从后面的错页中注销。</strong>算对账、写下普通收条、在现实开会投票，都不会耗掉它。</p></div>
  <div class="matrix" id="matrix" role="group" aria-label="选择卷名，查看当卷签押状态与故事">
   <div class="mrow"><span>卷名</span><span>验同</span><span>收讫</span><span>公议</span><span>允诺</span></div>
@@ -348,7 +594,7 @@ footer a{color:var(--red)}
  </details>
 </section>
 <section class="sheet" id="cast">
- <div class="sechead"><div class="overline">叁　/　五个人与旧历社</div><h2>三个人到了仪真，各有一件私事</h2><p>陈砚想先弄懂自己替谁管了什么。陆大川要钱，也要留票。沈昭另有一笔账，查到吴家来了。回到今天，还有一个替他们收拾资料的人，和一个知道这些资料能卖多少钱的人。</p></div>
+ <div class="sechead"><div class="overline">肆　/　五个人与旧历社</div><h2>三个人到了仪真，各有一件私事</h2><p>陈砚想先弄懂自己替谁管了什么。陆大川要钱，也要留票。沈昭另有一笔账，查到吴家来了。回到今天，还有一个替他们收拾资料的人，和一个知道这些资料能卖多少钱的人。</p></div>
  <div class="people">
   <figure>
    <div class="map" id="peopleMap" role="group" aria-label="五人关系图，点人名读各自的打算">
@@ -376,7 +622,7 @@ footer a{color:var(--red)}
  </details>
 </section>
 <section class="sheet" id="ledger">
- <div class="sechead"><div class="overline">肆　/　盐引残页 · 三笔账</div><h2>十四引没了，为什么又欠了八十四文？</h2>
+ <div class="sechead"><div class="overline">伍　/　盐引残页 · 三笔账</div><h2>十四引没了，为什么又欠了八十四文？</h2>
  <p>天启四年腊月，仪真，吴记北仓。桌上有上月的收货条，也有本月的工票。孙铭把纸叠起来，最下面只露出“经手陆大川”。先把它们按时间拆开。</p></div>
  <div class="flow">
   <div><h3>十一月 · 收货</h3><p>陈管事外出，回来签了交割抄件的收件栏。收过一份抄件，能证明他看到了多少？</p></div>
@@ -405,7 +651,7 @@ footer a{color:var(--red)}
  <p class="caption">斤引折算、工约、底联与签认条件按小说中这宗契约绘制，不宜套到所有明代盐仓。</p>
 </section>
 <section class="sheet" id="case">
- <div class="sechead"><div class="overline">伍　/　卷一事件线 · 暂拟</div><h2>三声锣过去，各有什么来不及了？</h2>
+ <div class="sechead"><div class="overline">陆　/　卷一事件线 · 暂拟</div><h2>三声锣过去，各有什么来不及了？</h2>
  <p>一昼夜一声。锣响以后人还记得发生过什么，票据也还在。每次新定下来的是一组不能再补的条件。查命案和结保管账各走各的。</p></div>
  <ol class="tline">
   <li><b>第一夜之前</b><div>旧簿的补线把陈砚带进了吴记。原委可以等他回到修复行再交代。眼下他得先认人、拆票、拦住自己那支笔。老秤手周师傅已经死在东垛，县里接了报。</div></li>
@@ -435,7 +681,7 @@ footer a{color:var(--red)}
  </details>
 </section>
 <section class="sheet" id="pending">
- <div class="sechead"><div class="overline">陆　/　当前取舍</div><h2>还有几件事，写到跟前再定</h2></div>
+ <div class="sechead"><div class="overline">柒　/　当前取舍</div><h2>还有几件事，写到跟前再定</h2></div>
  <div class="grid2">
   <div><h3>先留住这一场的好玩</h3><p>陈砚算得快，也确实想抢在孙铭前头报出老斤数。偏偏孙铭先叫他翻折边。陈砚那一点扫兴，跟救陆大川并不冲突。</p><p>钱贵愿意替熟人跑腿，陆大川连求过几句话都舍不得丢脸。每个人都能把别人的一句话拿去办自己的事。这样写，最出彩的那句随时可以落到配角嘴里。</p></div>
   <div><h3>也给三个人留个下午</h3><p>看人做一点自己不会的小手艺，约好找船却被别的声音引走，把正经话聊成水果店，都能留。真误了船，下一站就去行栈找船主，别让那条船还在原处等他们。</p><p>这一版允许局部写得漂亮，人物也可以有点装、爱较劲、佩服别人。没有规定他们每遇一桩案子都要悟出点什么。</p></div>
@@ -450,8 +696,295 @@ footer a{color:var(--red)}
  </ol>
  <div class="note"><h4>版本说明</h4><p>这份图解整理的是截至 2026 年 12 月 15 日的五卷工作稿。开头以《谁说我不在》现稿为准，其余按共用框架、卷一事件表和近期创作调整整理。旧版对偏折、人物宿命和终局的设想只作参考。图里的算例用于说明故事规则，封面是跨卷合绘。</p></div>
 </section>
-<footer><a href="https://iamsosmart.me/#interests">← 爱好探究</a><span>旧历社　·　创作手记</span><a href="#book">回到开篇 ↑</a></footer>
+<section class="sheet" id="archive" aria-labelledby="archive-title">
+ <div class="sechead">
+  <div class="overline">捌　/　创作档案 · 包含各版剧透</div>
+  <h2 id="archive-title">一本《非完备协议》，怎样写到了《谁说我不在》</h2>
+  <p>翻过去几版，有一件事很有意思。最初，最费脑筋的是陈砚到了终点该替谁签字。真正写第一章，倒要先想清楚，为什么钱贵刚说陈管事在睡觉，转头又说他回家了。</p>
+  <p>这里按版本先后，留下那些当时认真想过、后来换掉、也许还舍不得扔的东西。<b>版本回看</b>依据设定稿和创作讨论，<b>构思推演</b>是整理时倒推的可能理由。后一类不代表作者曾经这样想。人物私事、试写和审读建议，均以页面前半部的现行进度为准。</p>
+ </div>
+ <div class="jumpgrid" aria-label="档案索引">
+  <a href="#history"><b>01</b> 主旨的几次变化</a><a href="#workshop"><b>02</b> 构思怎么长出来</a>
+  <a href="#drawer"><b>03</b> 搁下的设定</a><a href="#afternoons"><b>04</b> 五卷的闲事</a>
+  <a href="#desk"><b>05</b> 逐卷调研与反证</a><a href="#plates"><b>06</b> 六景与北仓复测</a>
+  <a href="#early"><b>07</b> 检索早期 89 条审读</a><a href="#next"><b>08</b> 写前值得再试的事</a>
+ </div>
+ <section class="sub" id="history"><h3>01　从「所有人都得结案」到「我想要好玩的」</h3>
+  <p class="caption">能从材料里看清的变化。保留各种版本的先后，不把相似处当作谁采纳了谁的证明。</p>
+  <ol class="tline">
+   <li><b>早期构想</b><div><h4>如果一个地方非得把矛盾处理掉呢？</h4>急着办完，可能认错人。慢慢查，可以永远没有结果。逼人人说出实情，大家又各有不便公开的秘密。最初的“三脚凳”想把这三难写成错页的底层法则。难处在于，即便三个好处不能全占，也无法保证至少留一条生路。<p class="caption">依据早期审读复原。第一版完整设定原件没有在本次整理中取得。</p></div></li>
+   <li><b>V2.0</b><div><h4>四百年间，谁有资格替人落笔？</h4>把一套很难判定的“旧办法逐渐失灵”，改写成四项具体推认。每一项都省掉了向某个人查问的一步。旧设想还要把这种方便反过来用在主角身上，等陈砚终于有机会改正当年的错误，他有没有权动别人的过去？<p>“三脚凳”退回行内经验。社里读到的案例，原本就得有人回来才能写下。</p></div></li>
+   <li><b>第一案推敲</b><div><h4>算术可以成立，案子还差得远</h4>一开始是两种斤额的算术题。后来分成工钱、原货、保管责任。脚夫领过钱，管事收过抄件，书办动过笔，每句话都可以独立成立。谁要是故意把它们压到一处，就可能做成另一桩事。<p>胡铁头、船家、伙计和孩子各能补上一块，现代人的知识无法代替他们亲历的部分。</p></div></li>
+   <li><b>试写转向</b><div><h4>一本书可以同时对好些事感兴趣</h4>创作讨论里明确提出，希望把几个问题放在一起，看看它们各自讲得通时会闹出什么。趣味、人物和起伏放在前面。此前有的写法每段都下判断，每个包袱都得陈砚立刻说完，人物越聪明，读起来反而越像同一个人在说话。<p>于是出现了吃面、跟丢船、沈昭研究自己的婚姻、陆大川想做生意。几个聪明人可以一起白跑一下午。</p></div></li>
+   <li><b>现行框架</b><div><h4>原来有两种“替人签字”</h4>替一个毫不知情的人决定去留，和替一个明明白白委托过自己的人办完事，手里的笔可以是同一支。第一卷把人情摆上桌，第二卷留一份自愿的委托。第五卷原定的答案，重新成了问题。</div></li>
+   <li><b>现在的第一章</b><div><h4>陈砚连自己在哪儿都得听人商量</h4>“在账房睡觉”和“他回家了”先后都有人说，陈砚偏偏亲耳听见了。这时读者还不知道什么是错页，却已经看见几个人为了让自己这边好过些，能把一个大活人安顿到什么地方去。<p class="caption">这里是对成稿的读法。把标题里的“不在”与往后那些不在场的人联起来，也只是一种可用的回声。</p></div></li>
+  </ol>
+  <details><summary>早先议过的三套主旨，为什么可以同时留着</summary>
+   <h4>一桩事永远缺了一小截证据</h4>
+   <p>最初的兴趣偏向一个思想实验。若两种经过给眼前的人留下完全一样的材料，偏偏又逼他们今晚辨出真伪，会怎样？有人主张先办完，有人宁可把事搁着，有人愿意补上关键的那句话，条件是不能再问他为什么在场。可以让这三种主张各赢过一回。</p>
+   <h4>一个人总想替另一个人收拾遗憾</h4>
+   <p>到 V2.0，四张卷宗逐渐转向代签。越相信自己能替某个人把事做得更妥当，越容易连对方在意什么也一并猜了。把这个问题递给最想回去的人，前四卷的聪明就有了最后一次犯错的机会。</p>
+   <h4>几个人一碰头，就会去做一个人不会做的事</h4>
+   <p>再后来，创作讨论里更在意这么多人和知识碰巧凑到一处的乐趣。一个人懂材料，一个人会算账，一个人偏知道本地人怎么谈价。一起琢磨了大半天，到底能不能赚到那笔钱？这件事完全有资格自己做一章的主角。</p>
+   <p class="note">一种排法　·　让第一条管谜底能不能复查，第二条管几次必须当场做的选择，第三条管平日里为什么还想见到这几个人。一章里只碰着其中一件也很够了。</p>
+  </details>
+  <details><summary>两个书名，当初各许了读者什么？</summary>
+   <div class="grid2"><div><h4>《非完备协议》</h4>先让人好奇是哪条规则漏了东西。四种推认相继失效，读者会期待看见规则怎样给自己找来一个大麻烦。书名有理论意味，正文暂时无须承诺一个数学定理。</div><div><h4>《旧历社》</h4>先让人好奇这群人周六聚在一起做什么。可能为了复原古图，也可能为了一份四百年前的工钱单子吵到关店。即使某天没有入口，社里还会有事发生。</div></div>
+  </details>
+  <details><summary>从《围城》、江南和网文的讨论里留下什么？</summary>
+   <p>可借《围城》里那份对人物小心思的兴趣。有人想替朋友把事办好，又舍不得眼前这点钱。让这两个愿望在一只钱袋上相遇，旁人尽管各忙各的。每一段都跟着来一句漂亮评语，先被挤走的往往是人。</p>
+   <p>读江南时反复提到的是场景和人的感受能一起走。一间修复行怎么写，可以跟着三个人认人的过程看。陆大川还没来时，陈砚每听到一次门响都要看一眼。后来门又响了，他正同沈昭争一件事，两个人居然都忘了抬头。落到文字里，门响了几次才有意思，得看这一场怎么写。</p>
+   <p>从轻松网文里留一点接茬的本事。一个人开口邀人去办件荒唐事，旁边的朋友答应得比他还快，立刻补出自己的条件。分量大时，梗可以跨几章才响。这里的例子是写法推演，没给正文配固定笑点。</p>
+  </details>
+ </section>
+ <section class="sub" id="workshop"><h3>02　如果把那些决定倒着拆开</h3>
+  <p>以下是构思推演。每次回到一个岔口，摆出当时可能想保住的趣味，看看眼下的做法换来了什么，又牺牲了什么。</p>
+  <dl class="choice">
+  <div><dt>为什么让陈砚占一个管事的空位？</dt><dd>若只是过路客，他大可看完热闹就走。若把管事的生平全塞给他，第一夜装熟的麻烦又没了。留下读写和手上的茧，拿走交情与旧账，他只好从旁人的称呼、责骂、照顾里认识自己。难题跟着来了，原管事在受伤与来客醒来之间究竟发生了什么？别让“空位”轻易抹掉一个活过的人。</dd></div>
+  <div><dt>材料出身，怎么没有一进门就验盐？</dt><dd>若先让他亮出一套现代知识，胡铁头很容易只剩下听讲。让陈砚先算一次人人都能复算的账，再叫他遇上一个比自己更会取样的人，他有机会赢，也有机会真想拜师。材料知识以后还可以出现在一条补线、一件光具、一张检验卡上。</dd></div>
+  <div><dt>为什么偏是 43 和 57？</dt><dd>把 570 与 430 同除以 10，正好得到反过来的 57 与 43。两列相乘相等，写起来只需四个数。再让商号按引数给工钱，重量上消失的十四引，立即在六个人的饭钱里原样回来。这是从现有数字倒推的构造，未见最初选数过程。</dd></div>
+  <div><dt>如果孙铭根本没算错，他图什么？</dt><dd>把人写笨，陈砚只需赢他一次。让书办早备好答案，陈砚却有两个理由必须开口，既想给脚夫解围，也不愿由别人填自己的名字。孙铭多留的一张纸，比他在桌边宣布一大番计划更让人信服。</dd></div>
+  <div><dt>钱贵为什么不干脆写成恶人？</dt><dd>真心替熟人撑腰，转身拿一个不熟的人填空，不见得需要自觉作恶。让钱贵在好心被糟蹋时真的恼火，他就有了理由亲自下场纠正陆大川。他越想替陈砚作证，脚夫的证人越可靠。</dd></div>
+  <div><dt>出场晚一点，沈昭多出了什么？</dt><dd>若她专程走来解释同重不能认货，陈砚说完上句，她只剩半句。让她早进页、晚出场，她可以先翻几封信、追错一笔款，甚至在另外两个人找到她以前过完一个很满意的早晨。代价是得给她留下独立的线索和一次真会做错的判断。</dd></div>
+  <div><dt>为什么留一个中年审计员？</dt><dd>陈砚担心算式对不对，陆大川还要问付给了谁、领钱的有没有权代收、票交回去还剩什么。把这本领放在一个极爱面子的人身上，他可以为少掉的二十七文追遍码头，却愿意花更多钱让人别再复述他求情的话。</dd></div>
+  <div><dt>何必让人回到今天？</dt><dd>若每一页都接着下一页，前一卷新交的朋友也会随着换景消失。让他们回城认人、核对旧照、画出两条方向相反的线，现代生活就能推翻一次页内判断。要防的是每卷都整齐地留下一件专供下卷使用的纪念品。</dd></div>
+  <div><dt>为什么要让四格逐渐注销？</dt><dd>同一招反复奏效，很快会把第二卷写成第一卷的换景。若封掉的是“以后谁都不准等”，故事又无法生活。把限制缩到一格、一次正式出页，能让后卷变难。代价是作者要记清楚什么叫真正用掉了一格，以及还有哪些普通途径可走。</dd></div>
+  <div><dt>周明远究竟和陈砚差在哪里？</dt><dd>一个喜欢把难算的东西算得漂亮，一个喜欢把杂乱的资料理得漂亮。两人都可能舍不得那一处刚好对上的地方。若周从开头就满腹恶意，读者只等着抓坏人。若周确实替大家做过许多好事，陈砚就得查自己最愿意相信的那份材料。</dd></div>
+  <div><dt>林渡何必花钱买一件废物？</dt><dd>消息商人若只会精准套利，每回出现都像作者按时来加难度。让他对一件东西偏心，也有判断走眼的时候，旁人就能反过来向他开价。哪一次他的信用比现银更值钱，可以由一笔真正交割的交易来回答。</dd></div>
+  <div><dt>真把路找到了，谁有资格决定走不走？</dt><dd>假如回去只补自己的遗憾，人人容易点头。一旦某人的坏日子碰巧是另一个人的好日子，讨论就会变得具体。可以先写一回小规模的分歧，连一艘船究竟该不该错过，三个人都说不拢。切勿预先断言回溯已经能够改写全世界。</dd></div>
+  </dl>
+ </section>
+ <section class="sub" id="drawer"><h3>03　曾经设计到哪一步，后来放下了什么</h3>
+  <p class="caption">以下是早期材料的版本对照。使用旧主意前，先看是否会改掉已经写出来的事实。</p>
+  <details><summary>旧版五人的偏折、代价与旧事</summary>
+   <dl class="choice">
+   <div><dt>陈砚 · 客观切片</dt><dd>旧设每天两回，复看三秒，发动时会有短暂失焦和呼吸停顿。代价是旧记忆里附着的感情逐渐脱落。他可以记得故人的事，仍无法重新感到从前的痛，却对身边两个人产生新的牵挂。<em>现行</em>　首次入页无此能力，旧案与情感代价均待定。</dd></div>
+   <div><dt>沈昭 · 前提听诊</dt><dd>旧设每天两回，听出别人最怕被追问的前提。手指的小动作会停，接下来一刻钟开口容易泄密。<em>现行</em>　保留擅长听话的本事。若启用偏折，不能把它写成辨谎或读心。</dd></div>
+   <div><dt>陆大川 · 留痕嗅觉</dt><dd>旧设能大致感到近期离开密闭空间的人数和体重分布，代价与拥挤和幽闭有关。曾构想他不愿再为保命破坏表决规矩。<em>现行</em>　先写他认票和讨钱。早年假账及其后果没有锁定。</dd></div>
+   <div><dt>周明远 · 时间锚感</dt><dd>旧设能察觉物件先后次序的偏差，自己长期失眠、混淆时间。原定他为重启过去整理过头，甚至调过图。<em>现行</em>　先给他真本事和可信的功劳，等四卷材料都在手再谈责任。</dd></div>
+   <div><dt>林渡 · 短暂干扰注意</dt><dd>旧设能令人漏掉三秒内的显眼细节，自己也随机遗失片刻记忆。<em>现行</em>　先让他凭真消息的先后和价钱做生意。若恢复偏折，得先回答陈砚能否复看当时根本没注意的东西。</dd></div>
+   </dl>
+  </details>
+  <details><summary>六人到五人，三派到一群各有需要的人</summary>
+   <p>初版审读还讨论过许知微。V2.0 把常驻人物收为五人，医理、验看一类工作可以交给当时当地的人。这样做有个附带好处，新到一个年代，就有理由去拜访一位有自己脾气的行家。</p>
+   <p>平账人想尽快结案，淘金客想把消息变成买卖，旧历社里有人想找回去的路。曾设想过信用折子、黑账、牵线人、修表铺与旧书夹签。新版先留消息怎样换、哪天到哪里碰面。三种打算也可以出现在同一个人身上。</p>
+  </details>
+  <details><summary>世界到底会被改变多少？</summary>
+   <p>早期有三种解释可想。亲自参与一段本来就有你的过去，改出一条与旧记录不同的历史，或只让一段局部时空继续发展。它们对旧照、亲友和档案的影响很不一样。现行先写能观察到的部分，每页暂系一件现实原件，局内行动能改变局面，正式落纸可能留下微小改动。</p>
+   <p>旧版想让盐碱、墨迹随人回来，也曾把失败统一映成现实中的消失或死亡。新版还没决定真实代价。若写到某人回不来，先交代现实的身体、同伴、所过时间和留存物，别等到结尾才添规则。</p>
+   <p>有过把现实年份推到 2030 年以后的建议。现用走法仍在 2026 年，从当时已存在的试制件检验卡进去。未来的录音、日志和船单均不能凭空出现在现代桌上。</p>
+  </details>
+  <details><summary>过去的我，是否能替今天的我签字？</summary>
+   <p>曾经设想过一组很适合陈砚和沈昭争执的事。陈砚记得一份承诺，却已感受不到许诺当时的心情。沈昭查到一张真的签字，签字人当时明白条款，也确实乐意，后来却变了心。一个坚持旧承诺，一个相信真凭据，到了眼前这个人这里，谁先改主意？</p>
+   <p>两人可以对彼此的推理佩服得很，却不同意怎么处置。这里保留感情发展与争执的空间，也允许关系止于一对难得的好对手。</p>
+  </details>
+  <details><summary>旧版卷一的十五章与十一组证物</summary>
+   <p>以下章名出自早期《封账》底表，留作线索索引。新稿已从《谁说我不在》重新起笔。旧章次、人物出场和时间表均不能直接续接。</p>
+   <div class="folio"><h4>第一章　封账</h4><p>陈砚醒在茶水和断壶把之间，钱贵给他安了个“摔了一跤”的说法。陆大川靠工票背面的六个圈找回一名证人，沈昭拿出旧契，陈砚算清斤重。孙铭勾去夹带指控，请他押缝。胡铁头拒试残卤，小顺子第一次分清雪与冰的说法。第一锣响，陆用“拍个照”认出陈，茶水松开的三片补角露了出来。小顺子用周家媳妇的话讨起了碗。</p></div><div class="folio"><h4>第二章　碗要还给谁</h4><p>小顺子试着把碗交给先跨进门的周家儿子，嘴里又讨了一遍。周家媳妇跟在后面。她亲手把饭拨进老周的海碗，拿走空碗，用炭头勾了账，讨碗声才停。她蹲下去给老人把鞋穿好，问谁拿了他平常记工的小簿，没人应声。</p></div><div class="folio"><h4>第三章　收了什么</h4><p>沈昭最初把陈管事的签名理解成收了盐。陆要求把折页拉到最左边，整栏写的是收交割簿抄件。沈拿出自己那一份，发现右下角还留着陈管事提醒她核货的一句小字。她叫陈替她把一张散票缝回蓝布夹里，说这是丈夫用惯的收票法子，她也是拆了旧套才晓得。她开始愿意让他看二房内账，却仍坚持“亲笔的东西总比人可靠”。</p></div><div class="folio"><h4>第四章　两样干净</h4><p>天亮，胡铁头在见证人面前自行选包。先把昨夜舀走的那一勺原样倒回，连冰化净，拌匀回凉。老胡肯拿自己的石莲子试给学徒看，却叫他把这两盏另放，莫誊到今天的取样单里。每处另留封样。同样的盘秤、同一套扣皮法，底排有几包沥下的卤明显多。看得见的差异只够要求扩大复验。新取样的份量、沥法和前后重量分开记，保留其他杂盐也会影响卤性的可能。</p></div><div class="folio"><h4>第五章　第三趟船</h4><p>船家认出自己留下的收条，拿来同一笔运脚的行船簿。第三趟货的旧票号、过秤日期和舟子姓名第一次能互查。孙铭听说找出了第三趟船单，先说船家不该把客人的纸弄脏，“那纸上好大一个油手印”。沈昭问孙铭怎会知道纸上有油指印，那一面一直朝下，刚才拆封时他又不在。孙不得不承认亥初前与老周对过单，也承认是他把纸压进盘底。他坚持当时只在替钱贵查旧账，押纸以后没再见过老周。</p></div><div class="folio"><h4>第六章　纸背的螺蛳</h4><p>阿永担心自己画的圈又会被拿去认别人的货，主动找陆讨一份副本。陆给他看自己替六个人分别留的分账数，阿永才交出老周抄的三行船名。沿三条船核脚钱、装卸方向和放行抄号。三个引号各有早年办结的一笔，又各有一趟新出货。</p></div><div class="folio"><h4>第七章　草席短了一尺</h4><p>写人命。阿永从东垛口见到孙与老周拉扯，听见动静后去喊钱贵，回来已不见孙。窄廊里一名替行栈收雨棚布的妇人，隔着漏缝听见老周叫孙书办松手，随后看见孙独自出来。她能认出孙，是因为两人在廊下让过路，孙还顺手替她托了一下掉下来的布。</p></div><div class="folio"><h4>第八章　出仓的三笔</h4><p>三方核账。吴记的三张旧底、船家三本脚账、收货端后来拆卖的数分别来自不同经手人。三趟去的是二房旧号的盐，早于补货进仓。阿永认出夹在船家账中的那列记号。钱贵买新盐时收回了一批空袋，拿回吴记翻面复用，才会有第四章的反缝旧签。第三家留有一联孙铭手书放行抄单，和批验处当值底册同日、同号，另两家的底册也出自他手。三笔均折成同一斤制，作者可用 7,980、8,550、7,980 斤，对应原契 14、15、14 引。别让证据只剩再一次数字相等。还要呈现旧布签的独特补缀和二房自留的分垛小号。</p></div><div class="folio"><h4>第九章　亡夫的笔</h4><p>沈昭把入仓前读过的四封家书摊开，亡夫写“银”字总在同一处回描，印也真。她凭的是比对所得，不能忽然有了吴家夫妻相处的记忆。她准备撤回二房索赔，认为丈夫早已私下收款，临死没有告诉家里。陆问她那张纸为什么比其余收据都窄一指。她不肯听，以为他在替陈管事找免责的理由。</p></div><div class="folio"><h4>第十章　有头有尾</h4><p>蓝布里藏着另一笔借银的上联。针脚、半字骑缝、收银日期与下联严合，再跟钱庄的出账核对。丈夫收过银，但没说过盐债已清。沈昭当众撤回自己方才的判断，把上联交给陈砚复核，也肯让二房那笔背着族里放给大柜收息的周转款入记录。</p></div><div class="folio"><h4>第十一章　摔了一跤</h4><p>钱贵承认最先翻了老周衣袋，交出他一直藏着的旧工簿。他怕工簿写了自己分到多少银，直到被怀疑害死人，才肯冒另一桩罪。老周在上面逐名记了三十七个人各被拖欠了多少工钱。夹页里正是陆交给老周的工票正联，日期在案发前两日，写明“倒垛六名”，下面另列脚钱。两半票拼拢，骑缝指印相接，六个圈有了着落。它只还陆一件清白，不能替他证明上月人在何处。</p></div><div class="folio"><h4>第十二章　他还说了什么</h4><p>孙铭改口，承认回来取底联，陈管事跌伤时他在场。他试图以老周事后还同自己说过话，证明离开时人安好。阿永承认当时自己先对老人说过一声“等会儿我带你去拿钱”，没听见回答。他以为不说出来便不会被追究先想工钱、又迟了片刻才去叫人。</p></div><div class="folio"><h4>第十三章　少的那一笔</h4><p>众人以为找出冒用旧号的人，便能一并洗掉陈的责任。孙铭走后，草簿还摊在案上。报县的是人命和旧号，县里留了抄本与三张已卸下的底联，二房原契、新交割簿及商仓草簿仍在两家手里。沈昭取走孙的笔，换一支，朱格仍认陈的木牌。让三个人逐一试完拒签、另立欠条、只押数目、不认货色、换掌柜代签。试的是前文已经演过的条件，留一处给读者先说出失败原因。</p></div><div class="folio"><h4>第十四章　两张纸中间</h4><p>第三锣前，陈请沈昭写下她亲眼见过的事。沈先写两批盐确曾调换，写到一半自己划掉，改成看过哪几本簿、哪几个人当面说过话。陈另写具押缘由，异议一式两份，二人各自署名。周家媳妇在另纸签收公公的工簿。有人想把领簿条和盐账订在一块，她把两张纸拆开。两份异议分存于县里所收材料和二房内账。陈明确知道它们救不了眼下的二房生意。</p></div><div class="folio"><h4>第十五章　还碗</h4><p>天亮前，二房来领货，用两只桶接住包底的水。沈昭算出少的那笔干盐还要争上好多年。老周之子领回父亲记工的小簿，抄下三十七个名字，先去找那几个还在码头等钱的人。周家媳妇把蓝边碗端到孩子跟前，碗沿原来有个豁口，孩子接过去自己转了半圈。</p></div>
+   <p>核对一条证据，可以先把它从案子里拿走，看哪些话还敢说。以下是旧版检验笔记，涉及旧版剧情。</p>
+   <div class="folio"><b>半个壶把、门后蓑衣</b><p>碎瓷与伤处支持跌撞，送水人把孙铭放回账房，最后由他承认当时正在抽账。没有旁人看见陈跌倒的全过程</p><small>旧稿首次出场　一　·　复查章节　二、十一、十二</small></div><div class="folio"><b>蓝边碗、周师傅的棉鞋</b><p>账上记谁来领碗，家里人知道鞋怎么穿、记工簿藏在哪儿。还碗的异象不替死者作证</p><small>旧稿首次出场　一　·　复查章节　二、七、十五</small></div><div class="folio"><b>票背六个圈</b><p>有圈只证明有人在纸上留了记号。两联合上，才知道陆领的是什么。另查船家和点工单，才能追到实际接货人</p><small>旧稿首次出场　一　·　复查章节　四、六、十一</small></div><div class="folio"><b>抵契折边、交割簿、两次递笔</b><p>两个数字相同，旧货身份仍待查。拿掉三家收货账，尚可怀疑换货，难说三趟卖的是哪一仓</p><small>旧稿首次出场　一　·　复查章节　三、八、十四</small></div><div class="folio"><b>两盏、一勺、石莲子</b><p>取样有偏便该拒验。保住整份旧样仍补不回看管空白。重抽时有湿盐，只能说明抽到的几包有问题</p><small>旧稿首次出场　一　·　复查章节　二、四</small></div><div class="folio"><b>盘边的白、顺子师父问雪</b><p>见白早于借秤。裂盏的去处另有人证。纸边有可能看见，孙铭承认何时藏纸后才有了较好的解释</p><small>旧稿首次出场　一　·　复查章节　二、三、五</small></div><div class="folio"><b>深浅麻丝、三处补角</b><p>换绳能是修补，补角能是修书。须有旧号重出、船账、放行记录、买主和分账才能指认各人所做的事</p><small>旧稿首次出场　一　·　复查章节　四、六、八、十二</small></div><div class="folio"><b>蓝布夹里、亡夫亲笔</b><p>字、印、受款都真。针脚与骑缝复原文书，钱庄另证所收款项，沈昭才有理由改口</p><small>旧稿首次出场　一　·　复查章节　三、九、十</small></div><div class="folio"><b>草席下的老人、钱贵袖里的便帖</b><p>人证各有盲处，便帖只证明叫人改口。跌伤经过仍须本人陈述、县验、两处人证相互约束</p><small>旧稿首次出场　一、七　·　复查章节　七、十一、十二</small></div><div class="folio"><b>三道红、四个朱格</b><p>退件、收件时限和有权具押者在前半卷摆清。拒押仍有后果。朱格永远不会自己写出陈的名字</p><small>旧稿首次出场　一　·　复查章节　二、四、十、十三、十四</small></div><div class="folio"><b>指甲钳、补线朝向</b><p>情感受损和画错一笔是两件事。两份图都可能错，先保存各人的初稿、作图时间、看过哪些材料，再问第三份整理图为什么无一处含混</p><small>旧稿首次出场　一　·　复查章节　十五、卷五</small></div>
+  </details>
+ </section>
+ <section class="sub" id="afternoons"><h3>04　五卷各自可以白花在哪些时间上</h3>
+  <p>这些是早先讨论里的点子。部分已经进入框架，其余留在这里，随时可以拆开。每卷都试着让人物先对一件无关紧要的事情发生兴趣。</p>
+  <div class="pastime">
+  <article><h4>仪真 · 陆大川考察生意</h4><p>陆记得很多东西能做出来，具体怎么做却只记得大半。陈砚碰巧懂的几样，原料又贵。谈成的办法叫本地商人自己学走了。过两天人家还真来雇他，看上的却是他讲价的口才。</p><p><b>另一件闲事</b>　原管事给朋友回了一半的信。陈砚本想不管，翻了几封旧信，自己也很想知道那人上回说的事情后来怎么样了。落笔才发现，不知道平时怎么称呼他。</p></article>
+  <article><h4>客轮 · 语言继承到哪儿算完</h4><p>一名船员日常英语说得顺极了，陈砚却不知道尼科耳棱镜在这里叫什么。沈昭还在客客气气地听人说“荣幸”，陆已经把自己以为谈妥的生意记进账里。等她翻译完，陆只好把那笔划掉。</p><p><b>旧设想</b>　吴家的亡夫靠信件认识。船上的陌生丈夫却活得好好的，还邀她早饭后一道散步。若用此梗，先理清身份空位和对方的私人生活。</p></article>
+  <article><h4>极北 · 谁忽然爱主持会议</h4><p>一晚是喜剧，一晚是爱情片，再一晚是纪录片。有人看完头两轮就琢磨出诀窍，往后每到饭点都特别热心替大家排议程。正式表决那天，最先站出来要求重排的人可以是陆。</p></article>
+  <article><h4>深海 · 一个人打呼噜，五个舱都有人投诉</h4><p>睡不好的人四处追声音，最先被冤枉的那位整夜没睡着。管道、机器、空气和舱壁各自传来什么，得另做声学核查。这个包袱可以只留下“全站到底谁睡着了”这件事。</p></article>
+  <article><h4>社里 · 六位独立见证人只有一个</h4><p>有人想多换几页《错页录》，用不同名字讲了同一桩经历。几轮互相引用之后，社里有了六个独立来源。另一个社员只爱画早饭，许多年后，大家偏靠那几张画认出哪天谁在场。</p><p><b>先放一放的事</b>　长年不参加活动的元老每次改章程都来。周明远有套统一的档案编号，全社只有他自己会用。下年房租还没着落，署名问题倒吵了许多年。</p></article>
+  </div>
+  <details><summary>八个曾想过的卷一章名</summary><dl class="cast">
+  <div><dt>陈管事贵姓</dt><dd>想弄懂同事们都叫什么。</dd></div><div><dt>二十七文</dt><dd>领工钱的人赔进去一顿饭钱。</dd></div>
+  <div><dt>倒车，请注意</dt><dd>三人相认，误了一条船。</dd></div><div><dt>亡夫小考</dt><dd>从信、诗稿与账单研究一段婚姻。</dd></div>
+  <div><dt>胡师傅不收徒</dt><dd>材料出身，动手表现另说。</dd></div><div><dt>吴家的人吃什么盐</dt><dd>忽然想去钱贵自家厨房翻盐罐。</dd></div>
+  <div><dt>一个很有前途的买卖</dt><dd>陆在明朝第一次认真经商。</dd></div><div><dt>请勿代笔</dt><dd>会写原主的字，却不会替他回信。</dd></div>
+  </dl></details>
+ </section>
+ <section class="sub" id="desk">
+ <h3>05　调研写进故事之前，哪些话可以说到哪儿</h3>
+ <p>史料回答当时有什么，实验说明在特定条件下可能发生什么。一张签名究竟由谁写、一次误认究竟有没有发生，还要靠小说里的当事人和前后证据。下列出处本次另作核对，链接需联网。</p>
+ <details id="first-hand"><summary>卷一　引数、石莲子与一个孩子的两次见白</summary>
+  <h4>用一张原契把两个年代的算法带到同一张桌上</h4>
+  <p>陈仁锡<a href="https://www.shidianguji.com/book/NA12906/chapter/1m597mcd87kll">《陈太史无梦园集·两淮纲法》</a>可查旧额五百七十斤、每引减一百四十斤的口径。<a href="https://www.shidianguji.com/zh/book/LS0026/chapter/1k6tp5vbxawj6">《明熹宗实录》卷五十六</a>于天启五年追述万历四十五年的减斤议行。后一条可以供今天的作者查，发生在天启四年腊月的这场戏还读不到它。</p>
+  <p><b>写法建议</b>　让陈砚翻原契折边，写明吴记与二房的私约。旧契如何折、工钱怎么给、办结底联怎么剪角均为本案设计。别把每个商号都写成同一种办法。</p>
+  <h4>看见一层薄冰，最多能往前推多远</h4>
+  <p><a href="https://www.shidianguji.com/book/NA02345/chapter/1l3wo4euw8tnp">朱廷立《盐政志·出产》</a>记录了用石莲子浮沉等状态辨卤浓淡的办法。<a href="https://handbook.ashrae.org/handbooks/F25/SI/f25_Ch31/f25_Ch31_si.aspx">ASHRAE 氯化钠溶液表 2A</a>给的是特定成分溶液的物性。现场卤样还要看杂质、温度和取样位置。</p>
+  <p>拿一个理想例子试算。100 克试液里有 6.5 克盐，假设析出 5 克纯冰，其余盐全在液相，剩下的平均质量分数约为 6.84%。不知道每一粒石莲的密度、润湿状况和取样位置，算到这里还说不出哪一粒一定会浮。也没法从窗边一层冰精确反推几点放下的。</p>
+  <p><b>留给胡铁头</b>　他可以先嫌这一勺舀得偏。把眼前两盏全融了重新试，也补不回此前无人看守的那段空白。要查当前仓里湿不湿，仍得重新开包。</p>
+  <h4>小顺子是不是改了口</h4>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/621467/">Loftus 等，1978</a>研究了事后信息怎样影响事故图片的再认。<a href="https://pubmed.ncbi.nlm.nih.gov/3156942/">McCloskey 与 Zaragoza，1985</a>换用测验方法，质疑把差异解释成原记忆已损坏。两项研究都无法替一个孩子判断当晚的情形。</p>
+  <p><b>建议留四句不同的证词</b>　最初自发说过什么、后来谁领他近看、钱贵当时怎样问、最后他向谁指认。把四句拆开，前一句的“像雪”就不会自动变成亲眼见过冰。</p>
+ </details>
+ <details id="radio"><summary>卷二　同一封电报可以收到几次？</summary>
+  <p>英国海难调查的<a href="https://www.titanicinquiry.org/BOTInq/BOTInq21Adams01.php">Adams 证词，第 22038 至 22065 问</a>留有两套时刻，纽约时间 19:50、船时 21:40。差出来的 110 分钟属于计时口径。收讫信号与等候船长回话，也是两件事。<a href="https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMessages.php">调查报告关于第五封电报的判断</a>还区分了报房收到与船长收到。至于消息为什么搁下，报告中的推测仍得当作推测。</p>
+  <div class="relay"><span>对台给了信号</span><i>→</i><span>报房登记</span><i>→</i><span>值班转交</span><i>→</i><span>本人读过</span></div>
+  <p><b>两次反转的写法</b>　先让人揪住丢掉的一百一十分钟。把钟校齐，办事的人松了口气。沈昭再查下一栏，消息出了报房以后，谁接的？虚构航线得另核当日用钟、班次、船籍与通信规程。</p>
+  <h4>把一块玻璃变成两个证人的分歧</h4>
+  <p><a href="https://collection.sciencemuseumgroup.org.uk/objects/co3305/nicol-prism-in-cylindrical-brass-mount">英国科学博物馆的一件黄铜筒尼科耳棱镜</a>制作于 1870 年。可以为一位乘客手里的旧光具找来历，不能据此断言每艘船都备着一件。<a href="https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization">OpenStax 大学物理第三卷 §1.7</a>可核对反射偏振。</p>
+  <p>空气和玻璃的折射率暂取 1 与 1.52，从法线量，布儒斯特角约为 56.7°。固定眼位、窗面与光源，再转检偏器，看哪一层反光随之暗下来。即便重现了影子，船上的人还得另外查。更值得留的是当事人为什么恰好在那一刻走到那扇窗边。</p>
+ </details>
+ <details id="agenda"><summary>卷三　每个人都投了真心的一票，还缺什么？</summary>
+  <p><a href="https://plato.stanford.edu/entries/social-choice/">斯坦福哲学百科《社会选择理论》第一节</a>中的循环偏好例子可直接验算。甲偏爱 A、B、C，乙依次爱 B、C、A，丙依次爱 C、A、B。每对各比一次，A 赢 B、B 赢 C、C 赢 A。若选手每轮都诚实投票，无弃权，头两项的赢家再对第三项，最后参选的就能赢。</p>
+  <p><b>最容易写错的一个动作</b>　要换的是哪两项先对阵。三张已经投好的票只调换唱票次序，赢家不会跟着变。正式会议还要定谁能提案，五十九秒从何时算起，没投票、没听见、拒绝授权分别怎么记。</p>
+  <p>把电影票改成秘密投票，再让一个人不肯交出排序，议程安排者就未必能算到自己爱看的片子。这是对原解的反例，也能给陆大川一件主动要办的事。</p><a href="#vol-3">去试三种对阵顺序 ↑</a>
+ </details>
+ <details id="acoustic"><summary>卷四　如何推翻一声来得太快的“同意”</summary>
+  <p><a href="https://www.teos-10.org/pubs/gsw/html/gsw_sound_speed.html">TEOS-10 海水声速计算</a>使用绝对盐度、保守温度与海压。1,600 米每秒是本案暂取的上界，写实景需另给环境记录。<a href="https://www.oceannetworks.ca/observatories/physical-infrastructure/cabled-networks/">Ocean Networks Canada 的有缆观测网络</a>能说明仪器可由光缆供电联网，不能据此假定故事里的有人舱已有某一条人声通道。</p>
+  <p>若两程声路都至少 1,800 米、没有另一路通信、发问和收答用同一台钟，传播时间最少 2.25 秒。收到的间隔为 1.00 秒，总误差即使加到 0.10 秒，最多也只有 1.10 秒。可以排除听完新条件再答，往前却可能有好几桩请求。</p>
+  <p><b>替反对者查一次</b>　看是否另有中继路径、计时起点是否选错、是不是录音或转述。旧检验卡的编号也要追到同一件实物。探伤记录可以揭示有人省略了旧记录，仅凭一处裂纹给出准确失效时刻，材料还远远不够。</p><a href="#vol-4">拖动回复间隔 ↑</a>
+ </details>
+ <details id="fifth"><summary>卷五　四幅图、一个偏点和一张来路表</summary>
+  <p>先收齐见面前的原图，各自标记当时面对的方向、比例、纸张正反和看过哪些材料。用部分记号对齐，留下至少一个没有参与对齐的点，先预测它应落在哪里，再掀开原图看。</p>
+  <p>早期模型把末层记号故意挪开 0.38 米。这个数说明该组假设造得出一处偏离。纸张变形、测绘误差、描反和共用底图都要查。只有找回中间版本、经手日期和可归到某人手上的修改，才轮到问周明远做了什么。</p>
+  <p><b>反过来再想一次</b>　即使证明他没有动手，也可以查出社里好几条看似互不相干的记录都来自同一个人。即使证明他改过图，也仍不知道他是在纠错、受愿望牵引，还是清楚后果而为之。</p>
+ </details>
+ <details id="ideas"><summary>还有三条可以往深处读的线</summary>
+  <p><a href="https://plato.stanford.edu/entries/time-travel/">时间旅行 · 改变过去与参与过去</a>　陈砚在旧簿上落一笔，后来回去发现旧照上本来就有。若改成旧照上没有、眼前原件上多了，故事承诺的因果关系就变了。保留前后两张可比的记录，胜过直接宣布时间法则。</p>
+  <p><a href="https://plato.stanford.edu/entries/identity-personal/">人格同一性 · 还是那个人与怎样认出那个人</a>　一个人写出了同样的字，这是旁人认人的凭据。这个人的旧事是否仍由来客担责，还得再讲一层。半封私人信比让人物在桌边讨论定义更好写。</p>
+  <p><a href="https://plato.stanford.edu/entries/authority/">权威 · 有能力发号施令与有正当理由要求服从</a>　把政治哲学中的这层区别借来问旧历社。周明远手里有大家愿意信赖的记录，何时又多了替社员选择的权力？这是创作类比，不能当作明代契约或现代法律依据。</p>
+ </details>
+</section>
 
+ <section class="sub" id="plates"><h3>06　图上看得见，现场一定看得清吗？</h3>
+<p>下列前六幅是早期 Blender 工程的六个假想场景。场地大小和站位由推演设定。检查的是特定射线是否被挡住，或几个标记能否对齐。图下另附北仓复测，在北窗附近改放了纸和两只盏。点图可放大。</p>
+<div class="plates"><figure><button type="button" aria-label="放大 · 00　修复行"><img loading="lazy" decoding="async" src="fig/01.png" alt="00　修复行"></button><figcaption><b>00　修复行</b>前排橙线止于一本书，侧廊青线通到后架朱签。店铺与书架都是虚构布置。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 01　仪真旧仓位"><img loading="lazy" decoding="async" src="fig/02.png" alt="01　仪真旧仓位"></button><figcaption><b>01　仪真旧仓位</b>同一只浅盏。前门方向的橙线被盐包遮断，秤旁的青线到达盏面。账面数字是作者用的现代示意标记。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 02　客轮窗面"><img loading="lazy" decoding="async" src="fig/03.png" alt="02　客轮窗面"></button><figcaption><b>02　客轮窗面</b>青线从同侧亮纸经窗面反射到观察点，橙色虚线指向窗后虚像。玻璃在模型中只标位置，不模拟偏振。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 03　极北值班室"><img loading="lazy" decoding="async" src="fig/04.png" alt="03　极北值班室"></button><figcaption><b>03　极北值班室</b>虚构民防值班室。橙线被隔板挡住，青线通向钟心。高低两处「59」让同一秒出现不同的目击条件。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 04　深海五舱"><img loading="lazy" decoding="async" src="fig/05.png" alt="04　深海五舱"></button><figcaption><b>04　深海五舱</b>参照公开的五球构想搭建虚构长剖面。实验、值守、观测、生活、集结顺序与内装由本次另设。外侧剖开方便读图。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 05　四图复核"><img loading="lazy" decoding="async" src="fig/06.png" alt="05　四图复核"></button><figcaption><b>05　四图复核</b>这是一个故意做错的例子。四张比例示意板先靠三处基准定位，最上层的红记号偏离青色预测线。板上尺寸只用于演示论证。</figcaption></figure>
+</div><details id="sight"><summary>北仓复测　·　把头向右探十厘米</summary>
+ <p>同一排盐包，同一只黑盘。先让视点靠左，再抵住棉絮，最后略往右探。表里分子是无遮挡的采样点数，分母是所取目标上的全部测点。三至五帧为局部放大。</p>
+ <table><thead><tr><th>眼位</th><th>纸边</th><th>左盏</th><th>右盏</th></tr></thead>
+ <tbody><tr><td>左让 20 cm</td><td>0/105</td><td>0/317</td><td>0/317</td></tr><tr><td>左让 10 cm</td><td>21/105</td><td>0/317</td><td>0/317</td></tr><tr><td>抵肩</td><td>105/105</td><td>0/317</td><td>0/317</td></tr><tr><td>右探 10 cm</td><td>105/105</td><td>0/317</td><td>104/317</td></tr></tbody></table>
+ <div class="plates"><figure><button type="button" aria-label="放大 · 复测 1　北仓全景"><img loading="lazy" decoding="async" src="fig/07.png" alt="复测 1　北仓全景"></button><figcaption><b>复测 1　北仓全景</b>标位以这次重新布置的工程为准。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 复测 2　黑盘近处"><img loading="lazy" decoding="async" src="fig/08.png" alt="复测 2　黑盘近处"></button><figcaption><b>复测 2　黑盘近处</b>先认清纸边、盘和两只盏的相对位置。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 复测 3　左让"><img loading="lazy" decoding="async" src="fig/09.png" alt="复测 3　左让"></button><figcaption><b>复测 3　左让</b>连纸边也被挡住了。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 复测 4　抵肩"><img loading="lazy" decoding="async" src="fig/10.png" alt="复测 4　抵肩"></button><figcaption><b>复测 4　抵肩</b>视线上只剩盘旁的一小截白。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 复测 5　向右探头"><img loading="lazy" decoding="async" src="fig/11.png" alt="复测 5　向右探头"></button><figcaption><b>复测 5　向右探头</b>第二道白露出，观察机会已经不同。</figcaption></figure>
+<figure><button type="button" aria-label="放大 · 复测 6　同框复核"><img loading="lazy" decoding="async" src="fig/12.png" alt="复测 6　同框复核"></button><figcaption><b>复测 6　同框复核</b>检查陆和纸边能否同时进视野。能同框也不等于人同时留意了两处。</figcaption></figure>
+</div><p class="note">让人站回原处，先搬走盏，盘角还是白的。再抽走纸，白色才消失。这个动作只能检验重摆后的情形。案发时纸是什么时候藏进去的，还要问当时在场的人。</p></details>
+ <dialog id="viewer" class="viewer" aria-labelledby="imageTitle"><div class="read-header"><b id="imageTitle"></b><button type="button" id="doneImage" class="action">关闭大图</button></div><img id="enlarge" alt=""></dialog></section>
+ <section class="sub" id="early"><h3>07　早期设定审读 · 89 条</h3>
+<p>每条沿用旧审读的序号和判断。可以查标题、内文和卷别，空格分开多个词。各组开头另写一段今天的回看。保留旧说，便于了解后来为何改动，尤其留意已撤回的六人配置、全局死锁和能力代价。</p>
+<p class="caption">“冲突”指原说法之间不相容或结论推不出来。“缺口”通常需要补一条条件。“风险”可有意保留。“试写”是一种可能的写法。“实测”只适用于假设模型。旧注外链沿用当时书目，未全部复核。近期重查的出处集中在第五节。</p>
+<div class="analysisbar"><input type="search" id="lookup" aria-label="检索89条审读" placeholder="查审读，如 沈昭、收报、纸条"><button type="button" class="action" id="clear-search">清除</button><button type="button" class="action" id="archive-toggle" aria-expanded="false">展开各组</button></div>
+<p class="caption" id="matchcount" role="status">审读条目　89 / 89</p><div class="shelf" id="shelves"><details id="notes-law"><summary><b>仲裁与真相</b><span class="small">12 条</span></summary><p class="loc">今读　早期想过按急案、死案、明案分型。现在优先写明谁收件、什么条件生效、期限过后谁担责。“必有解”已撤回。</p><article id="advice-01" class="archive-item"><h4><span>01 冲突</span>失去一项性质，推不出另两项仍在，更推不出有人能活。</h4><p>即使承认三件事不可兼得，也允许只剩一项、三项全无，甚至什么都不裁决。一个永远搁置的法庭可以从不误判。让角色拿「从没发生过冤案」安慰新人，再让他看到从没结过案的名册，比给作者一条假保证更有用。</p></article>
+<article id="advice-02" class="archive-item"><h4><span>02 冲突</span>三脚凳缺的是它自己的证明。</h4><p>CAP 讨论网络出现分区时，读写一致性与请求可用性的约束。多份记录完全一致，也可以一起写错。可用性没有许诺立刻结案。隐瞒、撒谎和网络分区各有不同的因果条件。把三脚凳留给行内人，撤掉大纲里「数学保证」四字。<a href="https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed%20/" rel="noopener noreferrer" target="_blank">Brewer 对 CAP 的澄清 ↗</a></p></article>
+<article id="advice-03" class="archive-item"><h4><span>03 缺口</span>原稿的三角可以得到一个更窄、更干净的证明。</h4><p>设在锣响前，裁判只能看到同一套材料 E。甲世界货已交，乙世界货未交，唯一见证人可以缄口。要求当场二选一，任何只读 E 的裁判都只能给两边相同答案，至少一边错。若允许暂挂、查到另一凭据，或裁判直接读过去，证明就失效。这些破口正好是故事能发生的地方。</p></article>
+<article id="advice-04" class="archive-item"><h4><span>04 缺口</span>冲突、谎言、错误、含混和利益不合是五件事。</h4><p>「我没收到」和「我已交给你家账房」可以同时真。先固定批号、指称、交付标准、时刻和说话者。若是两个人争一份盐，事实可以完全一致。可设只有互斥的两次正式销账才会开页，私怨只决定谁愿意押名。</p></article>
+<article id="advice-05" class="archive-item"><h4><span>05 缺口</span>一句谎言就能使无辜者濒死，所有理性玩家都会抢先指控。</h4><p>口头、纸面、梦话、转述、假设、问句、翻译、多人合签及撤回各算什么？建议只有在规定地点、本人对可核事项签押、有人收件时才入账。指控不自动转嫁风险。先用一份小额错单演完整个过程。</p></article>
+<article id="advice-06" class="archive-item"><h4><span>06 缺口</span>清除的对象与结果没有对应。</h4><p>删声明、撤身份、杀原主、杀来客、抹掉记忆，效果迥异。若死人留下互斥文书，机器是否继续杀？若随死者抹证，谋杀会成为默认解法。建议证物保留、签押责任单列、清除不可递归，注明为何一方退场后能关页。</p></article>
+<article id="advice-07" class="archive-item"><h4><span>07 缺口</span>没有人开口、所有人串供、双方都错、双方都对、互相循环作证，规则都还没写。</h4><p>给一份已在案的矛盾作起点，沉默不能令它消失。把没有独立凭据的互证归为同一来源。两份都错可一起退件，语义不同则拆项。把无法确定写成一种有明确损失的处理结果，避免谁嗓门大谁赢。</p></article>
+<article id="advice-08" class="archive-item"><h4><span>08 缺口</span>急案的「严丝合缝」和「没人当场反驳」判准不同。</h4><p>死寂大厅里，一张写着二加二等于五的供状也可能没人反驳。要说明裁判能核的是格式、算术、冻结名册中的反证，还是须由活人及时递上异议。两种玩法都成立，却会奖励完全不同的行为。</p></article>
+<article id="advice-09" class="archive-item"><h4><span>09 缺口</span>死案有两种相反的写法。</h4><p>若系统早知真相，毁证只能影响人，须说清它在等哪一个时刻。若系统也得等凭据，最后一张毁掉便可能永远等不到。建议限定它绝不接受被现存原件推翻的有罪结论，缺件到期只能挂账。若坚持全知，就明确承认它额外拥有一个真相来源。</p></article>
+<article id="advice-10" class="archive-item"><h4><span>10 冲突</span>明案同时承诺即时裁决和沉默即死锁，须撤回一项或标清例外。</h4><p>公开记录未必公开偏好，公开偏好未必公开事实。强制投票还能否弃权？一人不投即可卡死，须有全员到齐的门槛，普通多数没有这种性质。可在第 59 秒强制公布「无有效决议」并执行预定后果。规则按时结束，人的问题仍悬着。</p></article>
+<article id="advice-11" class="archive-item"><h4><span>11 缺口</span>第四卷多了一种案型，第五卷又换一套。</h4><p>「急、死、明」说裁决依据和期限，「异步」说信息传输，「重启」说权限。可把它们拆开。卷四用有截止期的急案加通信限制，卷五复查前四卷谁有权签署。让行话偶尔误导老手，别让作者换分类来解围。</p></article>
+<article id="advice-12" class="archive-item"><h4><span>12 风险</span>盲目的机器可以学习，但不能想要什么就学到什么。</h4><p>若它真能辨认发明者、团队、策略的深层等价，还能布置针对性陷阱，它已经具有很强的解释能力。给它一种窄而稳定的记忆，例如只存某一类凭据在哪个环节曾被当成终局授权。角色可误以为它有恶意。</p></article>
+<div class="early-notes"><h4>当时给出的创作建议</h4><p><b>起</b>开场展示未完事项、原定责任人、谁能收件、截止信号。用一次无关紧要的退件让读者先学会规则。</p><p><b>承</b>确定每条凭据能证明的最远一步，同一出处的抄本合并。决定权和知情权可以分属不同的人。</p><p><b>转</b>事先展示平手、失联、拒签时的默认后果。至少有一种在已知物资和剩余时间内做得到的申诉或退件，有代价且不能通吃五卷。</p><p><b>合</b>收件、结案、撤离分三个时刻。把谁回来、谁仍欠账、哪些记录可以被后来人查到，写在散场后的一件实物上。</p></div></details>
+<details id="notes-world"><summary><b>世界、入口与规则失效</b><span class="small">17 条</span></summary><p class="loc">今读　现行从泛泛的“同种办法用过就失灵”缩成四个签押位，第四卷借 2026 年检验卡入页。时间和失败代价仍有空白。</p><article id="advice-13" class="archive-item"><h4><span>13 缺口</span>复制过去、改写过去、让过去重演，必须先选。</h4><p>若错页只是历史副本，找到坐标只证明能回看。若能改史，第一次改动就可能抹去入局动机、社团手册和相爱经历。若分支独立，获救的或许是另一条时间线的人。建议作者先定「记录重演，现实只接收后果」，把周明远的改史说写成可信但可证伪的假说。</p></article>
+<article id="advice-14" class="archive-item"><h4><span>14 缺口</span>2030 是过去还是未来，取决于现实锚年。</h4><p>从 1624 到 2030 为 406 年，「四百年后」作约数无碍。若现实早于 2030，知识本身已能改变市场和技术路径，且预测改变后如何重访原页？若现实定在 2032 年，可让沈昭认识仍健在的旧站员，产生现实反证。</p></article>
+<article id="advice-15" class="archive-item"><h4><span>15 缺口</span>错页的范围在关键时刻尤其危险。</h4><p>邮轮在动，电报来自另一条船，海底站连着母船。哪些人、哪一班电文、哪条钟信属于页内？建议入页时公布边界，外界只按预留的收件次序进入，不能向外无限追问。否则临门多一位证人就能翻盘。</p></article>
+<article id="advice-16" class="archive-item"><h4><span>16 缺口</span>触发条件太宽，入口又太准。</h4><p>认知死结加旧物会让档案馆到处出事。精确借道若不限制，淘金客却能反复挑选受害者。给偶发者和老手同一个稀缺条件，如一张仍未销讫、且能对应本人责任的旧凭据。坐标找得到门，缺身份仍进不去。</p></article>
+<article id="advice-17" class="archive-item"><h4><span>17 缺口</span>多人如何同页、同时、分配身份，决定联手是否靠运气。</h4><p>先后入睡会不会错过整个案子？同一原主能否被抢占？进入后如何相认，林渡为何总能追上？可让同批签收者在下一声统一的钟响到达，原主一席一人，落单者去不了。相认用一次旧约加一次能被冒认的弱信号。</p></article>
+<article id="advice-18" class="archive-item"><h4><span>18 缺口</span>覆盖一个人，是全书最大的伦理债。</h4><p>被占的人还在感受吗，替他认罪算谁负责，离开后他会不会受罚？若他是完整的人，团队每次借道都可能伤害无辜。若只是记录，为什么能形成新选择？建议至少给一名当地人保留一项主角不能替签的决定，结局回收它。</p></article>
+<article id="advice-19" class="archive-item"><h4><span>19 缺口</span>会写字和会签自己的名字之间藏着案件答案。</h4><p>口音、惯用手、笔迹、密码、行规、职业操作、对熟人的自然反应分别属于什么记忆？把技能、事实、私情各列一栏。会拿笔，不自动知道哪份文书能盖章。受训岗位留在当地人手里，避免技能继承随情节开关。</p></article>
+<article id="advice-20" class="archive-item"><h4><span>20 缺口</span>睡了几小时只解决了少一部分失踪问题。</h4><p>身体能否被叫醒，白天误入怎么办，连续数日记忆是否疲劳，卷内受伤是否回带，同伙晚进一小时怎么办？设固定入局窗口和外部唤醒后果，给现实照看者一项会与页内目标冲突的职责。</p></article>
+<article id="advice-21" class="archive-item"><h4><span>21 冲突</span>所谓物质严格守恒和无跨页携带，被盐碱与松烟墨的例外混在一起。</h4><p>守恒允许转移，禁运不允许。原文明确开了痕迹例外，冲突出在同时坚持绝对禁运。「不值钱」也不是物理属性。极少量物质仍可能成为可检测证据。最省事的改法是没有物质跨页，痕迹来自现实已有物，如醒来时掌心把现实账本上的墨蹭花。若要真带出，就明确少量例外及其可重复性。</p></article>
+<article id="advice-22" class="archive-item"><h4><span>22 缺口</span>现实躯体还在，盲区失踪却需要处理那具躯体。</h4><p>医学上能解释单一个案，不能推出一群关联者反复异常也永远无人追查。建议统一现实结局，取消「不触发任何调查」的全称判断。让一位家属从共同到访的店铺追到旧历社，成为现实线的反证人。</p></article>
+<article id="advice-23" class="archive-item"><h4><span>23 缺口</span>普通物理死亡、被清除、错过出口不能一直混用。</h4><p>若普通死亡会醒来，主动结束可能逃课。若全都死，清除机制的独特威胁是什么？若有人先走，能否把答案送给未离开的同伴？至少写一次提前退场的代价和一次最后才发生的清算。</p></article>
+<article id="advice-24" class="archive-item"><h4><span>24 缺口</span>知识足以套利。</h4><p>失传技术、藏品来历、未公开记录、他人秘密都能变现。给淘金客一笔有成本、有买家、有交叉验证又可能赔钱的交易。若同一历史可无限拷贝，独占情报如何维持价格？令一次访问只能补全一处缺口，旁人也能带出相反证词。</p></article>
+<article id="advice-25" class="archive-item"><h4><span>25 缺口</span>书首按同人或同团计，五卷图的「永久封堵」却没有交代范围。</h4><p>若仅按人，换新人可复用。若按团体，退社、互换笔记、陌生人独立发现怎么算？若是全球封锁，旧历社应当面对几百年累积的禁例。选一套并让一次跨队尝试先验证。</p></article>
+<article id="advice-26" class="archive-item"><h4><span>26 缺口</span>案例记录与旧套路的贬值可以并存。</h4><p>卖的可以是未变的入口、身份、文书样式、经过验证的失败史。若一切知识都会失效，《错页录》就只剩误导用处。把记录分成所见、推断、已试、未回四栏，死人留下的空栏也有信息。</p></article>
+<article id="advice-27" class="archive-item"><h4><span>27 冲突</span>只给出四次通关，推不出常规办法已经耗尽。</h4><p>假账、等待、投票都不是边界明确的同一种操作，后面仍要说话、等消息、找同伴。若封得宽，故事在第二卷前就失去工具。若随时能把同一手法换名，就没有代价。建议每次只封「凭 X 直接认定 Y」的一个特定捷径，下一卷开场给出旧例被驳回的凭据。</p></article>
+<article id="advice-28" class="archive-item"><h4><span>28 缺口</span>封漏洞为什么能造出完美系统？</h4><p>不允许说错话和知道哪句话真相差很远。一个会删掉所有可受理申请的系统可取得零错案，却不再办事。用逐卷减少的受理项、越来越长的待签队伍证明它趋向停摆。那是所选规则的后果，不能冒充宇宙定律。</p></article>
+<article id="advice-29" class="archive-item"><h4><span>29 风险</span>反向折旧若能随意喂假解，林渡早该试过。</h4><p>事先规定只有执行完毕的结案才登记，给读者看一次故意试探失败。终局最好让主角拒绝再次使用某项权限，而非临时学会向系统输入任意指令。</p></article>
+</details>
+<details id="notes-people"><summary><b>人物、能力与三派</b><span class="small">13 条</span></summary><p class="loc">今读　这组仍谈初版六人。后来的核心名单是五人，许知微退出，偏折和个人旧案均未锁定。</p><article id="advice-30" class="archive-item"><h4><span>30 缺口</span>首轮幸存者才落病根。陈砚的钝化从哪一局开始？</h4><p>若盐仓是首局，他入仓前不能因这项代价而执着，也不能用切片破首案。若盐仓是第二局，第一局的记忆、经验和已经封掉的一种解法都要出现在案卷里。更有力的次序是先让读者认得他原来会为谁疼，再让他发现自己不疼了。</p></article>
+<article id="advice-31" class="archive-item"><h4><span>31 冲突</span>「不可逆」和卷四「彻底情感回流」正面相撞。</h4><p>不可逆可以只伤旧记忆，不妨碍新关系生长。陈砚依旧无法为当年的事故哭，却在明知对方未授权时拒绝结案。若要旧痛完全回来，就提前缩小代价的定义，并在其他幸存者身上演示恢复边界。</p></article>
+<article id="advice-32" class="archive-item"><h4><span>32 缺口</span>发动破绽和长期后遗症写混了。</h4><p>周、许、林没有独立可识别的当次信号，陆的干呕只和拥挤相连。沈能主动停手，陈的半秒失焦在黑暗中未必可见。所有发动产生外显变化，不等于必有证人看到，更不等于见到变化就能唯一反推发动。给一次假阳性和一次漏看。</p></article>
+<article id="advice-33" class="archive-item"><h4><span>33 缺口</span>次数、冷却、记忆归属和作用对象不统一。</h4><p>前两人每日两次，后四人未限。船钟跨日、梦中几日、现实换日、重复入局都会制造漏洞。可统一按本人经过的固定时长重置，公开能否跨局累计。能力是否在现实可用、原主身体能否承受、同一时刻谁先结算也需定稿。</p></article>
+<article id="advice-34" class="archive-item"><h4><span>34 缺口</span>两项三秒能力相撞是必须提前判过的案子。</h4><p>建议先有注意选择，再有记录，最后回看。林渡能让陈砚当时没注意到某块纸，不能把已经进入切片的纹理擦掉。若选择另一顺序也可，但不要在揭晓时才公布。让两人先对一件无关大局的小事交手。</p></article>
+<article id="advice-35" class="archive-item"><h4><span>35 风险</span>「无法直接杀伤」没有排除令他人误判的间接后果。</h4><p>原稿允许间接致害，没有自相矛盾。真正的问题是无人追究。让旧历社黑账分列谁动用、谁主张、谁签字、谁获利，林渡和周明远可以各占一栏。</p></article>
+<article id="advice-36" class="archive-item"><h4><span>36 风险</span>六个人履历里，相似的事故和悔恨太多。</h4><p>旧历社按悔意招募能解释偏差，但要写出来。陈与许可以对同一事故持相反解释，陆要现实赔偿，周要抹去整个选择，沈要留下证据。这样过去真的重启时，他们恰好互相妨碍。</p></article>
+<article id="advice-37" class="archive-item"><h4><span>37 风险</span>最容易被工具化的是许知微与陆大川。</h4><p>许的出场常被专业问题召唤，陆的高光已被安排成两名男性的决裂理由。反驳这个判断只需一幕，拿走两人的能力，仍有一项其他主角无法代行的选择改变下一卷。林渡紧随其后，须有一次主动退出最赚钱交易的可信理由，例如保住一位唯一能结算旧债的担保人。</p></article>
+<article id="advice-38" class="archive-item"><h4><span>38 缺口</span>平账人没有必须由他们完成的情节。</h4><p>让平账人在卷一救下多数人，代价是把被冤者的名字写死。卷五由同一个人递出重启所需的最后一张凭证。他最好能讲出一次犹豫导致更坏结果的经历。</p></article>
+<article id="advice-39" class="archive-item"><h4><span>39 缺口</span>扁平社团和周明远能牺牲成员之间，少了授权来源。</h4><p>调度权来自独占入口、保管账册、垄断翻译，还是大家投票交给他？用一次成员不同意但仍不得不跟随的行动写明。等陆提出异议时，让社员可以撤回其中一项具体权限。</p></article>
+<article id="advice-40" class="archive-item"><h4><span>40 缺口</span>匿名折子、实名黑账、互不信任的担保人还没接起来。</h4><p>完全匿名就难累积声誉。可让人只认长期化名，担保人凭有限信用赔付。谁为假黑账纠错，谁认定新记录，互抄如何识破，手抄本分歧怎么保留？让第一笔交易就发生同一份经历换来两份相反证言。</p></article>
+<article id="advice-41" class="archive-item"><h4><span>41 风险</span>「去等级化」不排除事实上的门槛。</h4><p>老手垄断入口、情报与赔付，已经形成权力差。若目标是没有战力等级，这点可保留。若目标是人人发言平等，就让新人拿着一件旧物推翻老手，且有机构承认他的异议。</p></article>
+<article id="advice-42" class="archive-item"><h4><span>42 风险</span>男女主的专业和作用会逐渐合并。</h4><p>陈做测量，沈争解释，陆补账，周讲制度，这样分工容易排成问答题。安排一次陈算对却站在错误一方，沈找出文件漏洞却不愿公开，陆主动公开。互毁同盟需说明毁的是什么、分手后谁还能兑现，以及为什么某天主动撤销威胁。</p></article>
+<div class="early-notes"><h4>当时给出的创作建议</h4><p><b>陈砚</b>「无损复刻三秒物理细节」若含任何尺度、角度、声波、事前回看，他一人就是全知鉴定所。限于主动开始后三秒，按当时感官分辨率重现，不能放大读出看不见的字。原稿的「客观」还要容纳反光与错觉。给他一张自己在失去痛感前写下的承诺，读者知道他守约是经过选择。</p><p><b>沈昭</b>一句话可能有许多难问的前提，读心若直接指定最关键那句，读者无法竞争。只提示说话人回避的词，真假和原因靠证据。十五分钟内写字、点头、录音、用动作选物能否传意，必须明说。沉默本身也会泄露发动时机。另给持续的现实代价，或把铁律改成「终身保留触发风险」。让她在卷四追到仇人的账，却选择保留不利于自己索赔的那一页。</p><p><b>周明远</b>一件物品有制造、损坏、盖印、搬动等许多时间。「先后误差」若任意挑事件，就能解全书年代题。限定同种可比事件、只读先后、太近无法区分。表面失序的人为何还能统筹？让一位不赞同他的副手替他校历，且保留否决权。若他没有任何改史的正证据，牺牲队友只剩偏执，宜给他一份曾经真的变过的记录以及另一种同样合理的解释。</p><p><b>陆大川</b>密室为何能有人离开？同一人往返两次、背人或携重物怎样计？将「人数与体重」降为通过门槛的次数和负荷区间，留给账房经验分清人和货。超过八人指室内总人数还是身边人数？把干呕留作环境信号。让他亲笔撤回当年一份有利于自己的证言，自己决定冒险，周与陈便无权独占他的生死戏。</p><p><b>许知微</b>生理唤起可能来自恐惧、寒冷、疼痛，普通生理测量不能唯一识别说谎。美国心理学会 · 测谎的限度 ↗ 若能直接读出激素，这是超自然设定，须另给范围和误差。她最容易沦为开化验单的人。给她一份当年自己签过的事故记录，让她先承认其中「未见异常」只是当班所见，和沈昭争论是否该公开。</p><p><b>林渡</b>三秒遗漏如果能随时补写，会摧毁所有反证。先定单一对象、触发距离、是否能影响已形成记忆、可见征兆和自己的损失。建议只打断当下注意，不改纸证，不删读者已读过的事实。让他精确算中别人的反应，却忘了自己早已答应赔付的一句话，被现实合伙人追账。</p></div></details>
+<details id="notes-zero"><summary><b>现实 · 古籍修复行</b><span class="small">3 条</span></summary><p class="loc">今读　此处的店面与动线是推演假设。新版把见面、比对初稿和互认身份也交给现实线。</p><article id="advice-43" class="archive-item"><h4><span>43 实测</span>店铺 5.6 × 4.4 米，两个眼位都高 1.57 米。</h4><p>前排眼位向高 1.38 米的朱签看去，约 1.32 米处遇到中架卷册。侧廊至目标约 3.08 米，中心射线无阻。前排通道的遮挡主要来自书架。这里测的只是签在书外的那一刻，夹回书内后不能隔书看字。</p></article>
+<article id="advice-44" class="archive-item"><h4><span>44 缺口</span>不用社交软件并不能推出没人知道他们见面。</h4><p>让店主只保证「我没见谁抽走那本书」，旁边的修复学徒却画出伸手的人戴着哪种护指。两句可以同时真。书摊、洗衣房、修表铺目前只有地点名，不必各添一整套暗号。给它们分别分配收件、兑付、校时的任务，否则合并。</p></article>
+<article id="advice-45" class="archive-item"><h4><span>45 试写</span>把现实线变成可以推翻错页推断的第二份证据。</h4><p>沈昭带回一页抄文，学徒认出其中有两种手写的错字。学徒知道那本书先被谁补过，不能据此断定谁后来拿走书签。社团第一次不得不把一个无能力的普通人请到桌边。</p></article>
+</details>
+<details id="notes-one"><summary><b>卷一 · 盐引残页</b><span class="small">7 条</span></summary><p class="loc">今读　后来补入三笔账和三声锣。下文旧仓的浅盏模型仍可参考遮挡方法，涉及小顺子视线时请看上面的北仓复测。</p><article id="advice-46" class="archive-item"><h4><span>46 风险</span>年份可用，仓的性质却决定整套戏能否成立。</h4><p>建议写两淮某盐场附近的商号附仓，说明盐从何处到、由谁收验、哪一张是运销资格、哪一张是抵契、哪一笔才是实收。不要默认明末各地都按同一斤额凭引在官仓提现货。明人记载与实录都谈到两淮减斤，仍须按地区、时期、盐类及制度环节区分。<a href="https://www.shidianguji.com/book/NA12906/chapter/1m597mcd87kll" rel="noopener noreferrer" target="_blank">《陈太史无梦园集》卷九之二 ↗</a><a href="https://www.shidianguji.com/zh/book/LS0026/chapter/1k6tp5vbxawj6" rel="noopener noreferrer" target="_blank">《明熹宗实录》卷五十六 ↗</a></p></article>
+<article id="advice-47" class="archive-item"><h4><span>47 缺口</span>旧引、新引和旧斤额、新斤额是两组概念。</h4><p>史料提供的是曾有五百七十斤与减一百四十斤至四百三十斤的制度背景。不能默认每张旧引都按旧额。另设商号旧抵契明确沿用旧约，交割簿采用新约，两份文书用同种盐和同一种净重口径，并在揭晓前给读者看。</p></article>
+<article id="advice-48" class="archive-item"><h4><span>48 试写</span>给急案两份分别可能过关的结词。</h4><p>甲用单一斤额比两份引数，把差额记在脚夫名下，只交新簿和认欠单。乙在锣响前改交原契、封样、秤码和两次独立交割的骑缝残印，要求以同一批重算。必须明确另一个符合重量的货批为何被排除。若残印只对上纸而非货，真正的掉包案就仍未破。把这种局限说破，比追加第三个凶手有力。</p></article>
+<article id="advice-49" class="archive-item"><h4><span>49 缺口</span>结冰可以提示浓度异常，用它精确断时很脆。</h4><p>纯 NaCl 水溶液按质量计 2% 和 10% 的起冰温度约为 −1.19 ℃ 和 −6.56 ℃。假设两盏样品本身充分达到 −3 ℃ 且接近平衡，稀盏可冰液共存，浓盏仍液态。<a href="https://handbook.ashrae.org/handbooks/F25/SI/f25_Ch31/f25_Ch31_si.aspx" rel="noopener noreferrer" target="_blank">ASHRAE · 盐水表 2A ↗</a> 不能把室外气温当盏内温度，也没有核实 1624 年该仓某夜温度。天然卤杂盐、过冷、容器、火源、雨滴和摆放时长均可改变观察结果。两种浓度是对照演示，不是当时成品卤的定值。</p></article>
+<article id="advice-50" class="archive-item"><h4><span>50 试写</span>先让灶户识破异常，再让陈砚排除取样错误。</h4><p>明代《盐政志》记有观察石莲子浮沉验卤的办法。<a href="https://www.shidianguji.com/book/NA02345/chapter/1l3wo4euw8tnp" rel="noopener noreferrer" target="_blank">《盐政志·出产》 ↗</a> 让两盏各自整盏回温融匀后，在相同温度下与同期封样比较。只舀冰下残液会把原样判得偏浓。石莲能否分辨演示的两档浓度仍需试验，不能给它编造定量精度。谁有权封样，比谁能报出冰点更适合做第二问。</p></article>
+<article id="advice-51" class="archive-item"><h4><span>51 实测</span>前门那句「我一直看着」可以被查。</h4><p>按 7.4 × 5.2 米附仓，眼高 1.60 米，目标高 1.18 米。前门至盏面中心约 1.86 米处先遇盐包，秤旁至同一点约 3.63 米无阻。人若探身、货若已搬走，或证人只见高举的手，结论均要重做。模型没有计算热传导。</p></article>
+<article id="advice-52" class="archive-item"><h4><span>52 风险</span>盐仓、盐引、库银在卷五忽然互换。</h4><p>重量差与税银差属于不同的账。若终局审到库银，卷一就要出现如何计价、何时折银、谁缴解、哪个衙门收款的文书链。否则终局仍审交割权，不另造库银大案。</p></article>
+</details>
+<details id="notes-two"><summary><b>卷二 · 偏振甲板</b><span class="small">8 条</span></summary><p class="loc">今读　年代和海上客轮保留。航线、交接与案件细节尚待写定。资料核对另见前面的卷二调研。</p><article id="advice-53" class="archive-item"><h4><span>53 缺口</span>先选邮轮航线、船籍、无线电公司和当天用钟。</h4><p>两地钟面相差若干分钟不会让事件顺序自己倒转。用同一天、同一个基准记发、收、补填、转交、阅读五个时刻，并分开亲笔、抄件和事后证言。故事发生在发报船，原件便可留在封闭空间内。</p></article>
+<article id="advice-54" class="archive-item"><h4><span>54 试写</span>1912 年有一宗现成的证词歧义。</h4><p>英国海难调查第 22038—42、22052、22059—70 问，Mesaba 报务员 Adams 叙述一次发报记录，纽约 19:50 对应船时 21:40。他说明收到对方报务确认后才补填栏位，又没有等到船长的答复。<a href="https://www.titanicinquiry.org/BOTInq/BOTInq21Adams01.php" rel="noopener noreferrer" target="_blank">英国海难调查 · Adams 证词 ↗</a> 另有证词区分正式信息与海图室便笺。<a href="https://www.titanicinquiry.org/BOTInq/BOTInq14Lightoller01.php" rel="noopener noreferrer" target="_blank">Lightoller 证词 ↗</a> 这是该次证词，不能代替所有船的制度。</p></article>
+<article id="advice-55" class="archive-item"><h4><span>55 缺口</span>确认收报不等于交给驾驶台，更不等于船长亲阅。</h4><p>让两份早先的普通电报先展示填单顺序，用当班钟表校对、笔迹、当天序号和已封的空白副页排除预签、补签、误抄与调钟。若规则只等收到确认，为什么还追究阅读？让对端是否尽责和本船是否谎报履行成为两项不同争议。</p></article>
+<article id="advice-56" class="archive-item"><h4><span>56 风险</span>偏振在当年做得到，器材需要来历。</h4><p>英国科学博物馆有 1870 年的黄铜筒尼科耳棱镜。<a href="https://collection.sciencemuseumgroup.org.uk/objects/co3305/nicol-prism-in-cylindrical-brass-mount" rel="noopener noreferrer" target="_blank">英国科学博物馆藏棱镜 ↗</a> 让研究晶体的旅客自备有据可想，船上标配仍无依据。兰德薄片工艺于 1929 年申请专利，勿把后来常见的廉价大面积偏光膜随手放上这条 1912 年的船。<a href="https://www.acs.org/education/whatischemistry/landmarks/land-instant-photography.html" rel="noopener noreferrer" target="_blank">美国化学会 · 偏光薄片史 ↗</a></p></article>
+<article id="advice-57" class="archive-item"><h4><span>57 实测</span>让窗上的叠影消退，别让实体从甲板消失。</h4><p>取窗为 y＝0，眼与竖直亮纸中心分别在 (−1.52, −1, 1.60) 和 (1.52, −1, 1.60) 米。反射点为 (0, 0, 1.60)，两段总长约 3.639 米，入射角相对于法线为 56.66°。在空气和折射率约 1.52 的理想玻璃界面，这接近布儒斯特角。<a href="https://pressbooks.bccampus.ca/collegephysics/chapter/polarization/" rel="noopener noreferrer" target="_blank">OpenStax · 偏振 ↗</a> 转动检偏镜能明显压低相应反光，不能让任意漫反射目标消失，更不能延迟数分钟。</p></article>
+<article id="advice-58" class="archive-item"><h4><span>58 缺口</span>压暗倒影只能证明这种错见有可能。</h4><p>纸面须朝窗、被照亮，窗后须够暗。双面反射、污渍、摆动、镜筒视场、纸上记号的角大小都要试。取一份事前画下的异向缺角，再换侧位复查。单一平面虚像和恰在镜像位置的真实目标可有相同视差，单靠挪一步仍未必分开。保留「看见一块白纸」比让人透过倒影读细字可靠。</p></article>
+<article id="advice-59" class="archive-item"><h4><span>59 试写</span>让死案的延迟来自规则。</h4><p>当班结束才能由两人对封开簿，原件早已放在观众见过的封套里。若毁簿，进入事先示范过的挂账处置。有人拖时间，是想让另一名证人失去签字资格。偏振解释那一次误认，开簿才使裁决成为可能。</p></article>
+<article id="advice-60" class="archive-item"><h4><span>60 风险</span>「经典用烂」需要比相似意象更强的证据。</h4><p>克里斯蒂《命案目睹记》有交通工具隔窗目击的经典开局。<a href="https://www.agathachristie.com/news/2018/book-of-the-month-450-from-paddington" rel="noopener noreferrer" target="_blank">克里斯蒂官网 · 隔窗目击 ↗</a> 这只能说明母题有先例。没有系统统计支持把偏振、盐额、投票或钛壳的具体组合判为陈旧或原创。去掉术语仍只剩「他看错了」才是本卷真正的俗套风险。</p></article>
+</details>
+<details id="notes-three"><summary><b>卷三 · 五十九秒多数决</b><span class="small">8 条</span></summary><p class="loc">今读　现行只定极北封闭驻地。最重要的动作是改变提案相遇的顺序。</p><article id="advice-61" class="archive-item"><h4><span>61 缺口</span>给「多数」一个完整的动词。</h4><p>一人一票选一项、两两表决取胜者、先两项淘汰再和第三项比、要求赢家击败所有对手，答案不同。三位必须表达对三种可行处置的严格排序。若题面只有处死或保留某一人两项，就没有下述三项循环。<a href="https://plato.stanford.edu/entries/social-choice/" rel="noopener noreferrer" target="_blank">斯坦福哲学百科 · 社会选择 ↗</a></p></article>
+<article id="advice-62" class="archive-item"><h4><span>62 试写</span>三席固定写下 A＞B＞C、B＞C＞A、C＞A＞B。</h4><p>两两计票，A 以 2 比 1 胜 B，B 以 2 比 1 胜 C，C 又以 2 比 1 胜 A。若章程要一个击败所有对手的赢家，本轮没有。若章程允许淘汰，先比 A 与 B，最后 C 胜。先比 B 与 C，最后 A 胜。先比 C 与 A，最后 B 胜。只看第一志愿则是三方各一票。</p></article>
+<article id="advice-63" class="archive-item"><h4><span>63 缺口</span>排序的来源比循环更重要。</h4><p>给三种结果具体价值，例如 A 保住今夜名册，B 保住失联者的席位，C 留出复核时间，且规则明说只能选一项。三人分别有一个最看重和最不能接受的后果。先封排序再揭议程，明确为何不能策略改票。否则同一人完全可以在下一轮改变行为。</p></article>
+<article id="advice-64" class="archive-item"><h4><span>64 缺口</span>沉默者、疯子、诚实的人并不分别对应三种逻辑状态。</h4><p>三名理性人足以出现循环。另有一人拒签是否致命，取决于须全员交卷还是按到场票计。公开每一票也不能证明哪套提案描述的现实更真。想保住明案的「真」，可让公开并可立即核对的是票面和计数，宣称绝对真相则收窄原铁律。</p></article>
+<article id="advice-65" class="archive-item"><h4><span>65 缺口</span>1978 和「核掩体」并不能自动赋予一台机器投票权。</h4><p>先选国家、语言、民防单位、平日演练章程与当班人员。若暂不考据真实机构，设虚构民防档案值班室，由错页把演练规程变成硬约束。不要把这套票制或倒计时冒充当时通用制度。普通表盘卡住不能自动影响供气，另设共同触发的超自然征象即可。</p></article>
+<article id="advice-66" class="archive-item"><h4><span>66 实测</span>左席口供出现了一条比「能否看见钟」更细的分岔。</h4><p>眼高 1.22 米，邻票目标高 0.87 米。初版隔板主体高 1.70 米，两条射线在隔板近侧的高度分别约 1.05 和 1.65 米，邻票与钟心都被挡。主体降至 1.42 米，含包边约 1.45 米，钟心通视，邻票仍挡。低位 1.19 米数字看不见，高位 2.89 米数字可见。若他准确说出低牌独有的污点，追问站位或别人是否告诉过他。</p></article>
+<article id="advice-67" class="archive-item"><h4><span>67 风险</span>一张动过的纸能指示气流，不能指认开门者。</h4><p>压差可能来自温差、外界风和机械通风，单张纸条偏转也可能来自人走过。<a href="https://handbook.ashrae.org/Handbooks/F25/IP/F25_Ch24/F25_Ch24_ip.aspx" rel="noopener noreferrer" target="_blank">ASHRAE · 气流与压力 ↗</a> 用同一时段的另一处纸穗、门的状态记录及重复观察，把结论限制为「隔离条件曾变化」。模型没有做流体求解。59 秒必须逐项给出读题、封票、揭牌和异议时间。可以先排练，只把 59 秒留给执行。</p></article>
+<article id="advice-68" class="archive-item"><h4><span>68 试写</span>让陆大川先叫停。</h4><p>他知道改换议程可以让自己活，却坚持按封票前登记的次序开。他与周明远争的就不只是自己值不值得活，还有谁有权事后替所有人改掉已经答应的程序。让陈砚真正付出一项既有特权来保人。</p></article>
+</details>
+<details id="notes-four"><summary><b>卷四 · 深海延迟</b><span class="small">9 条</span></summary><p class="loc">今读　现在只主张排除新问题。是否听到哪句旧话仍需另证。旧工程不代表实际设施。</p><article id="advice-69" class="archive-item"><h4><span>69 风险</span>普通海底光缆节点不必住人，2030 年六人驻留却有很近的现实参照。</h4><p>NEPTUNE 一类有缆观测网连接岸站和海底仪器。<a href="https://www.oceannetworks.ca/observatories/physical-infrastructure/cabled-networks/" rel="noopener noreferrer" target="_blank">Ocean Networks Canada · 有缆观测 ↗</a> 中科院冷泉装置的公开目标包括 2,000 米、6 人、30 天。项目访谈描述了五个直径 5.2 米的球体和长 33.8 米、宽 8.4 米的整体尺度。<a href="https://scsio.cas.cn/job/202601/t20260109_8101439.html" rel="noopener noreferrer" target="_blank">中科院南海海洋所 · 工程目标 ↗</a><a href="https://ep.ycwb.com/epaper/ycwb/html/2026-08/28/content_2978_763944.htm" rel="noopener noreferrer" target="_blank">《羊城晚报》项目访谈 ↗</a> 这是公开建设目标，不能当成已经运营的证明。建议用「海底有缆观测区的一次试驻」，把虚构单位、技术状态和具体布局写清。</p></article>
+<article id="advice-70" class="archive-item"><h4><span>70 缺口</span>有数据为什么没有人声？</h4><p>画出两个互相独立的连接。光缆传无人仪器的数据，海底实验室与母船靠声学短报文。不要让两套系统在结尾忽然互通。若取光纤群折射率 1.5 做量级估算，100 km 的纯传播约 0.5 ms。处理、排队与中断另算。海水中声音常用约 1,500 m/s 估算，随环境改变。<a href="https://oceanservice.noaa.gov/facts/sound.html" rel="noopener noreferrer" target="_blank">NOAA · 水下传声 ↗</a> 把数分钟沉默归给数公里的纯传播会出错。</p></article>
+<article id="advice-71" class="archive-item"><h4><span>71 缺口</span>没回话无法唯一指向叛变，迟延本身也不是死锁。</h4><p>FLP 说的是特定异步模型中，允许即便一个进程崩溃，确定性共识也无法保证每一种执行都终止。它不宣称每次必然卡死，不证明有人说谎，更不禁止一个人按预定期限做决定。<a href="https://decentralizedthoughts.github.io/2019-12-15-asynchrony-uncommitted-lower-bound/" rel="noopener noreferrer" target="_blank">FLP 结论与证明条件 ↗</a> 让最早可达时刻有下界，迟到却没有可信上界，这组不对称恰好能做题。</p></article>
+<article id="advice-72" class="archive-item"><h4><span>72 缺口</span>必须把有利于反驳的条件也给读者。</h4><p>以上上下界都是拟题数据。要在发出首个不可预知的关键内容时起算，到同意信息最早可识别时止。明确仅通声路、本人不能通过别的路径提前获知、计时器记实际发收而非界面刷新、距离在两程都满足下界。若短报文有一一对应的序号，谁会把旧答当新答？让读者早看见抄录表把两栏合并的习惯。若有可靠序号，改审手抄纪要的失实。</p></article>
+<article id="advice-73" class="archive-item"><h4><span>73 试写</span>不要把排除错误答复偷换成得到真正答复。</h4><p>可能是上一问的回音、另一事项、预先发出的态度或错录。它排除了这一句是对新条件的知情同意，甚至不能单独证明她反对。让沈昭在上一节主动同意公布会伤害自己的旧记录，读者能回翻找到这两个字。陈砚守住的首先是她以后亲口作答的资格。</p></article>
+<article id="advice-74" class="archive-item"><h4><span>74 实测</span>五个串联球舱不能天然让人彼此失联。</h4><p>模型舱心距暂设 6.4 米，首末相隔 25.6 米。中轴高 3.57 米的线段贯通，向侧面平移 1.73 米的平行线在约 1.77 米处遇壳。能看见中线，未必看得见一位侧坐的人。模型以半剖示意，不算行走时间、舱门通过或安全能力。不要让在站内隔一舱的人也必须经母船转述。建议陈在船、沈在站。</p></article>
+<article id="advice-75" class="archive-item"><h4><span>75 缺口</span>「最优解放弃沈昭」目前连目标都没给。</h4><p>最大化预计生还者、服从本人意愿、保护最不利者、保全证据，可能导向不同方案。给出席位、可达性、留给各方的时间、谁承担额外风险和第三条路为何来不及。不知她意愿并不自动授权陈拿另外五个人去赌。真正的代价最好先由他自己支付。</p></article>
+<article id="advice-76" class="archive-item"><h4><span>76 风险</span>一道钛壳裂纹没有自带倒计时。</h4><p>需要材料批次、成形和焊接、缺陷位置、载荷循环与检测历史。长期静压不等于反复载荷。2024 年一项缩比钛合金球壳试验完成 7,000 次加卸载，曾发现埋藏点状缺陷，未见表面裂纹萌生扩展。<a href="https://html.rhhz.net/jckxjsgw/html/74866.htm" rel="noopener noreferrer" target="_blank">谢晓忠等 · 缩比球壳疲劳试验 ↗</a> 这不能外推为任意球壳安全或必坏。改查两份同编号探伤记录，证明异常何时已被记下，仍须另证谁看过。</p></article>
+<article id="advice-77" class="archive-item"><h4><span>77 风险</span>非牛顿流体这个大类不给你唯一的行为。</h4><p>剪切增稠依赖具体体系和剪切条件，静水压力不能直接替代剪切速率。<a href="https://www.annualreviews.org/content/journals/10.1146/annurev-fluid-010816-060128" rel="noopener noreferrer" target="_blank">Morris · 剪切增稠综述 ↗</a> 如保留，把它变成实验室同温样品的一项反常记录。若它只负责神奇封堵或精确报时，建议删去。声呐缺帧也可能来自采样、缓存、丢包或剪辑，须留另一时基或独立序号。</p></article>
+</details>
+<details id="notes-five"><summary><b>卷五 · 退票终点</b><span class="small">7 条</span></summary><p class="loc">今读　早期终局与当前工作稿不同。现在重查特定旧案，周的行为、图纸来路和各人归处仍然开放。</p><article id="advice-78" class="archive-item"><h4><span>78 缺口</span>「有相同的连接关系」推不出「坐标完全重合」。</h4><p>船在移动，海底站有绝对位置，仓与掩体各自有局部方位。图纸的原点、比例、投影、左右手性、时间截面都未指定。五个球舱排一直线与一个三席投票室也不会天然同构。先说明比的是建筑、纸张、人物动线还是办事顺序。</p></article>
+<article id="advice-79" class="archive-item"><h4><span>79 实测</span>先定位，再预测一个没参与定位的点。</h4><p>只许平移、旋转与统一缩放，明说禁不禁止翻面。平面上两对不同点可定不含镜像的相似变换，第三个不共线点可复核方向和尺度。若允许一般仿射变换，三个不共线点就能被强行对齐。模型中三基准相同，第四个红记号从横坐标 0.56 变到 0.94，偏差 0.38 米。那是人为设置的反例，不能外推真实图纸误差。</p></article>
+<article id="advice-80" class="archive-item"><h4><span>80 缺口</span>锚物、四张平面图和四份读者能看到的证据是三套东西。</h4><p>镇纸缺角、残海图、59 秒表、缺帧声呐没有天然通用的换算。表的一秒为何等于图上一格？谁把声音变成位置？建议保留四件意象，但给每件各配一张本时代的收件凭单。四张图比的是签章关系。若坚持空间重合，先让读者按同一尺规预测卷四未公布的位置，再揭晓。</p></article>
+<article id="advice-81" class="archive-item"><h4><span>81 缺口</span>原物出不来，凭什么四百年后有四张精确图？</h4><p>用两名分别作图的人、预先约定的尺寸记录与现实档案交叉检查。陈砚三秒切片不能巡视全船。若误差大于缺口，比较无效。最可信的翻转是发现四张图共享同一个誊写错误，说明它们并非四个独立来源。有意留下两种解释，究竟是系统同源，还是周明远一直替大家誊图。</p></article>
+<article id="advice-82" class="archive-item"><h4><span>82 冲突</span>「本案无效是库银无误的唯一前提」按字面既未完成逻辑自指，也没有自动产生矛盾。</h4><p>「本案」可以指向本次办案程序，但整句没有断言自己不可证明。哥德尔定理要求特定的有效公理化算术系统，并未规定任何矛盾都要停机。记 V 为本案有效，K 为库银无误。把必要条件写成 K → ¬V，取 K 真、V 假就满足。即便加强成 K ↔ ¬V，仍有两组满足赋值。即使另加规则造成矛盾，也没有推出钟必须停，原设定反倒允许它清掉提出公文的人。<a href="https://plato.stanford.edu/entries/goedel-incompleteness/" rel="noopener noreferrer" target="_blank">斯坦福哲学百科 · 不完备定理 ↗</a></p></article>
+<article id="advice-83" class="archive-item"><h4><span>83 缺口</span>公文的效力来自谁有权做什么。</h4><p>《大明会典》载有不同往来文种和行文对象，包括盐运司呈布政司、申部，也有部分格式参考律后附式。<a href="https://www.shidianguji.com/book/CADAL02088024/chapter/1lddgd4xvd5is" rel="noopener noreferrer" target="_blank">《大明会典》卷七十六 ↗</a> 所以不能笼统断定律后没有格式。真正的问题是向上请求核销的申文，为何能充当已经批准的回文？要求卷一展示一套办结件与一套退件，卷五只换签署人，不增新法。</p></article>
+<article id="advice-84" class="archive-item"><h4><span>84 风险</span>共同记忆能帮助协调，不能保证两人都选瓷片。</h4><p>若两人共享特殊经历，两半瓷片反而比黄铜钥匙更显眼。谁知道对方也记得，陈的代价是否擦掉那层在意，林能否提前知道？两人各取一片还需解释隔离舱里各有什么、失败代价是什么。让某一次他们选错过，后来才形成可回看的约定。</p></article>
+<div class="early-notes"><h4>当时给出的创作建议</h4><p><b>伏笔</b>卷一登过退件例。代签须先有委托，提交人不得替本人批准。无有效委托的申请可以撤回，撤回会使该申请的唯一票根作废。卷二再让报房收讫和收件人本人确认分家。</p><p><b>复核</b>卷三表明多数只能选择议程，不能制造缺席者的授权。卷四表明一句真的答复可以被配给错误问题。这四条一路都在限制替别人决定的资格。</p><p><b>陷阱</b>周明远提出重开旧案，拿出四张真凭据。它们分别只证明重量相同、收到电文、票数够、有人曾同意。若是全体授权制，他缺了有效委托。若只是申请人个人决定，旁人缺签不构成障碍。选前者就要早写明，并说明为何周不能把申请范围缩到自己。</p><p><b>抉择</b>别让程序漏洞直接替主角赢。周的申请因缺签退回后，陈手里仍有一张只可重看自己那一刻的私人票。他可以最后听一次故人的声音，但这张票同时是当年最后一份未被并案的原始异议。使用它会销掉那份异议。这个互斥早在卷一演过。</p><p><b>结局</b>陈把票交还原申诉人的家属，沈用自己的名字作证。现实里一份旧记录得到更正，受害人不再背着那笔账。周的计划失去唯一凭据，这一次重启被挡下，不能宣称宇宙再无错页。若坚持永久熔断，另写并提前验证唯一性、不可复制性与不可再造性。</p></div></details>
+<details id="notes-craft"><summary><b>小说的篇幅和写法</b><span class="small">5 条</span></summary><p class="loc">今读　章数和字数可调。这组写于第一章重开之前。</p><article id="advice-85" class="archive-item"><h4><span>85 风险</span>三十到三十五万字算术上成立，叙述密度却还没测过。</h4><p>每卷 6—7 万字足以写一个清楚的案子。若每次都从零教时代、讲六人前史、上两道复杂物理谜题、转三次阵营、推进现实恋情，读者就很难有时间自己猜。原稿末问提出「三重反转」，架构图还没给出三次各自推翻什么。把反转次数从任务清单拿掉。</p></article>
+<article id="advice-86" class="archive-item"><h4><span>86 风险</span>时代差异若只负责换道具，五卷会读成同一件事重来四遍。</h4><p>让当地人的知识改变行动。灶户知道验卤，报务员区分收报和送达，值班员记得演练次序，站员知道哪个记录只会延迟抄送。给其中至少一人一次拒绝配合主角的正当理由。时代选择还应决定谁有资格作证、谁付出结案的代价。</p></article>
+<article id="advice-87" class="archive-item"><h4><span>87 风险</span>每一卷都有同形缺口，读者会早于主角猜到同源。</h4><p>第二卷就让人公开提出同源假说，第三卷让它预测错一次。四件道具分别安排首次出现、常规用途、错误解读、独立复核和重现。若图纸本来就由同一人整理，立刻把「样本不独立」作为竞争解释。</p></article>
+<article id="advice-88" class="archive-item"><h4><span>88 风险</span>有系统但没有主神、有能力但去等级、双强但弱言情，这些本身都能成立。</h4><p>危险在于幕后规则每次恰好理解主角的意图，能力永不升级却不断解锁更宽的解释，沈昭拥有一切判断力却只在高潮等人来救。检验办法是让规则做一次不合主角意图的机械判定，让强者主动放弃一次自己有权决定的事。</p></article>
+<article id="advice-89" class="archive-item"><h4><span>89 风险</span>禁用名词不能自动完成文学转译。</h4><p>人物若轮番说一条格言，再由男主指出定义，仍像作者在讲课。让一项制度先在小事上伤人，再让主角记住它。以「收了」为例，第一次是报务员不耐烦，第二次是船长没有读到，第三次是家属指着同两个字要求追责。</p></article>
+<div class="early-notes"><h4>当时给出的创作建议</h4><p><b>一 · 6.2 万</b>陈、陆、灶户承担主戏，沈做短促的对手。结案后一个无辜者仍背着账。读者先知道陈为什么会在乎，结尾才看到代价。</p><p><b>二 · 6.4 万</b>沈、陈、林与当班报务员。沈赢得证词争议，却必须牺牲她对林的一项独占证据才能换来陈的合作。卷末有人发现同源假说。</p><p><b>三 · 6.7 万</b>陆、周、陈。给陆一段不在两名决策者视野内的行动。许在复查时公开自己的误判，改变能进入记录的那一票。让沈另查现实担保人。</p><p><b>四 · 6.8 万</b>沈在站，陈在船，许掌握原检查记录。林需要该记录支持一笔旧交易，主动站到他们这一边一次。沈决定公开代价，陈决定是否接受周的解释，两人互不代选。</p><p><b>五 · 5.9 万</b>停止新增专门知识。先给读者自行并案的空间，再兑现周的可辩护理由、陈失去的机会、沈自己的决定和现实中被更正的名字。</p><p><b>十分钟</b>只写盐仓敲锣前的一页。先给两份契，写出原定要替谁销账。再分别从脚夫和掌柜角度各写一句真话。遮住解释，让旁人说出「哪一项可以肯定，哪一项还不能」。若只能靠陈砚宣布答案，重写凭据出现的次序。</p><p><b>第一轮</b>给每案一张纸。填入可裁事项、起始冲突、签押权限、公开先例、截止时刻、缺席处置、唯一必要线索、最强替代解释、早退代价与撤离后的现实变化。让最聪明的反派先选沉默、串供、换人、拒签和等到超时。</p><p><b>第二轮</b>去掉主角的能力重读一次，确保普通读者还能验证关键结论。再把陈和沈的决定互换一次。若对结果毫无影响，情感和专业还没真正区分。最后把每卷的代价删掉一次，若下一卷照样发生，就让损失进入下一卷的因果链。</p></div></details>
+</div></section>
+ <section class="sub" id="next"><h3>08　如果明天就要接着写</h3>
+ <p>先让钱贵真心想花八十四文把事情办完。陆大川既要这钱，又不肯交票。陈砚手边还躺着孙铭等他签的文书。三个人都没法顺顺当当地离开这张桌子，下一场已经有事可做。</p>
+ <ol class="endlist">
+  <li><b>最先定一件。</b>钱贵为什么宁肯多掏钱也得收走半张工票？分别试他怕被追工钱、怕有人拼出日期、怕顺着记号摸到工簿。能解释他这时动作，又不会让他提前知道别人秘密的那一条才可用。</li>
+  <li><b>再核一次三声锣。</b>把原包、足银、验同三条路所需的人和凭据提前摆出来。拿掉最后才发现的那张纸，看第三夜还剩几个真实可选的做法。</li>
+  <li><b>做一轮没有偏折的复盘。</b>普通读者能否从见过的东西里重新找出解答？把陈、沈两人的决定交换一次，如果后文一字不动，给他们各留一件对方不肯代办的事。</li>
+  <li><b>每卷都给反对者一次好机会。</b>让主张快结、慢查、先保密的人各办成过一次好事，也各遇一次自己的办法不管用。别把三派排成一场注定赢输的辩论。</li>
+  <li><b>把最后一场的理由挪开。</b>若没有旧案、没有回溯的许诺、没有急着要签的字，这几个人还能不能在一个周六下午坐在一起？让他们先做一件自己想做的事，再看哪一条主旨还留得下来。</li>
+ </ol>
+ <p class="caption">整理所据　·　早期设定审读及六景推演、V2.0 设定集、卷一全案底表与北仓复测、共用框架、卷一事件表、创作讨论与《谁说我不在》现稿。旧材料用于回看思路，当事人动机及新增情节以各处标注为准。</p>
+ <div class="crosslinks"><a href="#theme">回看主旨 ↑</a><a href="#archive">回到档案目录 ↑</a><a href="#book">回到开篇 ↑</a></div>
+ </section>
+</section>
+
+<footer><a href="https://iamsosmart.me/#interests">← 爱好探究</a><span>旧历社　·　创作手记</span><a href="#book">回到开篇 ↑</a></footer>
 
 </main>
 </div>
@@ -584,7 +1117,25 @@ function sync(){
  const nav=navs[now].parentElement
  if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=navs[now].offsetLeft-nav.clientWidth/2+navs[now].clientWidth/2
 }
+const themes=Array.from(document.querySelectorAll('#thread-list details'))
+const toggle=id('read-toggle')
+function refreshButton(){
+ const all=themes.every(el=>el.open)
+ toggle.setAttribute('aria-expanded',String(all))
+ toggle.textContent=all?'收起全部十组':'展开全部十组'
+}
+themes.forEach(el=>el.addEventListener('toggle',refreshButton))
+toggle.onclick=()=>{
+ const flag=!themes.every(el=>el.open)
+ themes.forEach(el=>el.open=flag)
+ refreshButton()
+}
 function handleHash(){
+ const target=id(location.hash.slice(1))
+ if(target && target.matches('#theme details')){
+  target.open=true
+  target.scrollIntoView({block:'start'})
+ }
  const v=location.hash.match(/^#vol-([1-5])$/)
  if(v){show(Number(v[1])-1);id('volumes').scrollIntoView()}
  if(location.hash==='#inside'){id('inside').open=true;id('inside').scrollIntoView()}
@@ -592,6 +1143,67 @@ function handleHash(){
 }
 addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('hashchange',handleHash)
 handleHash()
+const viewer=id('viewer'),photo=id('enlarge')
+document.querySelectorAll('#plates figure button').forEach(btn=>{
+ btn.onclick=()=>{
+  const original=btn.querySelector('img')
+  photo.src=original.src
+  photo.alt=original.alt
+  id('imageTitle').textContent=original.alt
+  viewer.showModal()
+ }
+})
+id('doneImage').onclick=()=>viewer.close()
+viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()})
+const search=id('lookup'),shelves=[...document.querySelectorAll('#shelves>details')],archiveButton=id('archive-toggle')
+function countShelves(){
+ const open=shelves.filter(d=>!d.hidden)
+ const full=open.every(el=>el.open)
+ archiveButton.textContent=full?'收起各组':'展开各组'
+ archiveButton.disabled=!open.length
+ archiveButton.setAttribute('aria-expanded',String(full&&open.length>0))
+}
+function lookup(){
+ const key=search.value.trim().toLowerCase().split(/\s+/)
+ let total=0
+ shelves.forEach(d=>{
+  const label=d.querySelector('summary b').textContent
+  let n=0
+  d.querySelectorAll('article').forEach(a=>{
+   const contains=key.every(k=>(label+a.textContent).toLowerCase().includes(k))
+   a.hidden=!contains
+   if(contains)n++
+  })
+  d.hidden=n===0
+  d.querySelector('summary span').textContent=n+' 条'
+  d.querySelectorAll('.early-notes,.loc').forEach(note=>note.hidden=Boolean(key[0]))
+  d.open=n>0&&Boolean(key[0])
+  total+=n
+ })
+ id('matchcount').textContent=total?('审读条目　'+total+' / 89'):'没有匹配的条目，可以试试“收报”“盐包”或“沈昭”。'
+ countShelves()
+}
+search.oninput=lookup
+id('clear-search').onclick=()=>{search.value='';lookup();search.focus()}
+shelves.forEach(d=>d.addEventListener('toggle',countShelves))
+archiveButton.onclick=()=>{
+ const all=shelves.filter(d=>!d.hidden)
+ const open=!all.every(d=>d.open)
+ all.forEach(d=>d.open=open)
+ countShelves()
+}
+function goToEntry(){
+ const t=id(location.hash.slice(1))
+ if(t&&t.closest('#archive')){
+  const d=t.closest('details')
+  if(d){if(d.hidden||t.hidden){search.value='';lookup()}d.open=true}
+  requestAnimationFrame(()=>t.scrollIntoView({block:'start'}))
+ }
+}
+goToEntry()
+addEventListener('hashchange',goToEntry)
+
+
 let closed=[]
 addEventListener('beforeprint',()=>{closed=Array.from(document.querySelectorAll('details:not([open])'));closed.forEach(el=>el.open=true)})
 addEventListener('afterprint',()=>{closed.forEach(el=>el.open=false);closed=[]})

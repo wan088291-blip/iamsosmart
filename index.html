@@ -1,125 +1,163 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="iamsosmart 的个人作品档案，收录文档、网页和学习项目。">
-  <title>作品档案 · iamsosmart</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5efd8;
-      --panel: #f9f4e3;
-      --tint: #eee3c5;
-      --text: #3c3424;
-      --muted: #706343;
-      --line: #d8cca8;
-      --red: #8a0000;
-      --serif: "KaiTi", "STKaiti", "Kaiti SC", "Noto Serif CJK SC", serif;
-      --latin: Georgia, "Times New Roman", serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--text); font: 1rem/1.7 var(--serif); }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 2px; }
-    h1, h2, p, figure { margin: 0; }
-    .wrap { width: min(1170px, calc(100% - clamp(36px, 9vw, 124px))); margin-inline: auto; }
-    .skip { position: absolute; z-index: 2; top: .65rem; left: .65rem; background: var(--panel); padding: .45rem .8rem; transform: translateY(-190%); }
-    .skip:focus { transform: translateY(0); }
-    .topbar { border-bottom: 1px solid var(--line); }
-    .topbar .wrap { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: .55rem 1.5rem; }
-    .brand { font: 700 1.43rem/1.18 var(--latin); letter-spacing: -.045em; }
-    .brand span { color: var(--red); }
-    .nav { display: flex; flex-wrap: wrap; gap: .1rem clamp(.85rem, 3.2vw, 2.45rem); }
-    .nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; color: var(--muted); }
-    .nav a:hover { color: var(--red); }
-    main { margin-block: clamp(1.65rem, 4.3vw, 3.8rem) 3rem; }
-    .cover { position: relative; isolation: isolate; display: grid; min-height: clamp(365px, 43vw, 495px); align-content: start; overflow: hidden; background: #f1ded1; }
-    .cover-copy { display: grid; justify-items: center; gap: .65rem; padding: clamp(2rem, 4.6vw, 3.65rem) 1.2rem 0; text-align: center; }
-    .cover .site-address { color: var(--red); font: italic 1.08rem/1.3 var(--latin); }
-    .cover h1 { font-size: clamp(3rem, 6vw, 5.15rem); font-weight: 400; letter-spacing: .11em; line-height: 1.12; color: #482f37; margin-inline-start: .11em; }
-    .cover p { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: #5f463d; }
-    .cover-image { position: absolute; inset: 30% 0 0; z-index: -1; }
-    .cover-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 76%; display: block; }
-    .cover-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #f1ded1 0%, #f1ded1f5 12%, #f1ded17a 36%, #f1ded100 56%); }
-    .catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.7rem, 2.15vw, 1.65rem); margin-top: clamp(1rem, 3vw, 2.15rem); }
-    .category { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: clamp(.9rem, 2.2vw, 1.65rem); scroll-margin-top: 1rem; }
-    .category:target { border-color: var(--red); }
-    .category h2 { font-size: clamp(1.42rem, 2.3vw, 1.95rem); line-height: 1.28; }
-    .category h2[lang="en"] { font-family: var(--latin); }
-    .category-intro { color: var(--muted); margin-top: .3rem; }
-    .project-list { margin: .9rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-    .project-link { display: flex; align-items: center; min-height: 44px; padding-block: .45rem; color: var(--red); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .18em; }
-    .project-link:hover { text-decoration-color: currentColor; }
-    @media (max-width: 720px) {
-      .cover { min-height: 355px; }
-      .cover-copy { padding: 1.95rem 1.1rem 0; gap: .58rem; }
-      .cover-image { inset-block-start: 35%; }
-      .cover-image img { object-position: 66% 75%; }
-      .cover-image::after { background: linear-gradient(180deg, #f1ded1 0%, #f1ded1ed 18%, #f1ded100 49%); }
-      .catalog { grid-template-columns: 1fr; }
-      .category { padding: 1.05rem 1.23rem; }
-    }
-    @media (max-width: 430px) {
-      .topbar .wrap { min-height: 62px; }
-      .brand { font-size: 1.2rem; }
-      .nav { gap: .55rem; }
-      .nav a { font-size: .89rem; }
-      .cover h1 { font-size: clamp(2.32rem, 12vw, 3.2rem); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f5ec">
+<meta name="description" content="iamsosmart 的个人学习手记。复习、爱好探究和其他。阅读《材料有机化学》原创图解与全课练习。">
+<title>学习手记 · iamsosmart</title>
+<style>
+:root{color-scheme:light;--warm:#796748;--red:#8a261e;--rule:#dcd1b9;--serif:"KaiTi","STKaiti","Kaiti SC","FangSong",serif;--latin:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body,h1,h2,p,ol,figure{margin:0}
+body{background:#f9f5ec;color:#362d22;font:18px/1.7 var(--serif)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+header{border-bottom:1px solid var(--rule)}
+.wrap{width:min(1150px,90%);margin:auto}
+header .wrap,nav,.brand,.actions,.heading,li a,footer,.button,.save,.label{display:flex;align-items:center}
+header .wrap,footer,.heading{justify-content:space-between}
+.brand{font:700 26px/1 var(--latin);letter-spacing:-1.15px}
+.brand i,.brand svg,.empty svg{color:var(--red)}
+.brand svg{margin-right:10px}
+nav{gap:clamp(26px,4vw,62px)}
+nav a{position:relative;padding:25px 1px 23px;color:#675743;font-size:19px}
+nav a[aria-current],nav a:hover,li a:hover,.save:hover,.brand:hover{color:var(--red)}
+nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;border-bottom:3px solid}
+main{padding-top:clamp(32px,4vw,62px)}
+.feature{display:grid;grid-template-columns:46% 54%;align-items:center}
+article{padding:26px 32px 26px 0}
+.label{gap:15px;line-height:1.4;color:var(--red);font-size:17px;letter-spacing:.12em}
+.label:before{content:"";width:32px;height:1px;background:currentColor}
+h1{font-weight:600;font-size:clamp(38px,4.8vw,65px);line-height:1.26;margin:18px 0 14px;letter-spacing:.012em}
+.intro{font-size:clamp(17px,1.45vw,20px);line-height:1.85;color:#67523b;max-width:22em;text-wrap:pretty}
+.actions{margin-top:32px;gap:clamp(20px,2.7vw,36px)}
+.button,.save{font:18px var(--serif);gap:10px;min-height:48px}
+.button{background:var(--red);color:#fffaf0;padding:0 24px;gap:21px;border-radius:5px}
+.button:hover{background:#681a14}
+.button:hover svg,li a:hover svg{transform:translateX(3px)}
+.save{color:#604e39}
+figure{overflow:hidden;border-radius:4px}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1.59;object-fit:cover}
+.index{margin-top:clamp(32px,4vw,62px)}
+.heading{gap:18px;line-height:1.3}
+.heading:after{content:"";height:1px;background:var(--rule);flex:1}
+h2{font-size:26px;letter-spacing:.06em}
+.meta{order:1;color:#705e43;font-size:16px}
+ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 3.3%;margin-top:16px}
+li a{gap:14px;min-height:59px;border-bottom:1px solid var(--rule);font-size:18px}
+li b{font:italic 16px var(--latin);color:var(--red);min-width:19px}
+li svg{margin-left:auto;color:#978367;flex-shrink:0}
+.empty{text-align:center;padding:clamp(120px,23vh,290px) 0}
+.empty h1{font-size:42px;margin:22px 0 10px}
+.empty p{color:var(--warm)}
+footer{padding:30px 0 36px;color:var(--warm);font-size:15px}
+footer span{font:italic 16px var(--latin)}
+footer a:hover{text-decoration:underline}
+@media(max-width:960px){
+ ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feature{grid-template-columns:49% 51%}
+ figure img{aspect-ratio:1.23}
+ .button{padding:0 18px;gap:12px}
+ article{padding-block:5px}
+ .actions{margin-top:23px}
+}
+@media(max-width:760px){
+ .feature{display:flex;flex-direction:column-reverse;align-items:stretch}
+ figure img{aspect-ratio:1.86;object-position:50% 48%}
+ article{padding:26px 0 0}
+ h1{font-size:clamp(36px,9.7vw,48px);margin:12px 0 10px}
+ .intro{max-width:32em}
+ .label{font-size:15px}
+ main{padding-top:22px}
+ ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%}
+ nav{gap:20px}nav a{padding-block:20px;font-size:17px}
+ li a{gap:8px;font-size:16px;min-height:54px;line-height:1.42}
+ li svg{display:none}
+ .brand{font-size:22px}
+ h2{font-size:23px}
+ .meta{font-size:14px}
+ .heading{gap:10px}
+ .actions{gap:28px}
+ .button,.save{font-size:17px;min-height:46px}
+}
+@media(max-width:490px){
+ .brand svg{display:none}
+ .brand{font-size:20px}
+ nav{gap:14px}nav a{font-size:16px}
+ li b{font-size:14px;min-width:16px}
+ li a{font-size:15px}
+ footer{font-size:14px}
+ .heading:after{display:none}.heading{align-items:flex-start;flex-direction:column;gap:9px}.heading h2{white-space:nowrap}.meta{font-size:14px}ol{margin-top:7px}
+}
+@media(max-width:359px){nav{gap:9px}nav a{font-size:15px}.brand{font-size:18px}.meta{font-size:13px}.actions{gap:17px}ol{grid-template-columns:1fr}li svg{display:block}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#content">跳到主要内容</a>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="#home" aria-label="iamsosmart 首页">iamsosmart<span>.</span></a>
-      <nav class="nav" aria-label="主导航">
-        <a href="#pdf">PDF</a>
-        <a href="#html">HTML</a>
-        <a href="#projects">其他项目</a>
-      </nav>
-    </div>
-  </header>
-  <main id="content" class="wrap" tabindex="-1">
-    <div id="home">
-      <section class="cover" aria-labelledby="home-title">
-        <div class="cover-copy">
-          <p class="site-address">iamsosmart.me</p>
-          <h1 id="home-title">作品档案</h1>
-          <p>学习项目、个人地图和顺手做的小工具。</p>
-        </div>
-        <figure class="cover-image">
-          <img src="assets/cover-art/flower-field-1440.webp" srcset="assets/cover-art/flower-field-720.webp 720w, assets/cover-art/flower-field-1440.webp 1440w" sizes="(max-width: 720px) calc(100vw - 36px), min(1170px, 91vw)" alt="" width="1440" height="960" fetchpriority="high">
-        </figure>
-      </section>
-      <div class="catalog" aria-label="作品栏目">
-        <section class="category" id="pdf" aria-labelledby="pdf-title">
-          <h2 id="pdf-title" lang="en">PDF</h2>
-          <p class="category-intro">文档与笔记</p>
-        </section>
-        <section class="category" id="html" aria-labelledby="html-title">
-          <h2 id="html-title" lang="en">HTML</h2>
-          <p class="category-intro">网页与浏览器工具</p>
-          <ul class="project-list">
-            <li><a class="project-link" href="philosophy-reading-map.html">哲学阅读图谱 1.6</a></li>
-          </ul>
-        </section>
-        <section class="category" id="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title">其他项目</h2>
-          <p class="category-intro">学习项目与程序作品</p>
-          <ul class="project-list">
-            <li><a class="project-link" href="guanyuzao/">观与造｜艺术鉴赏、设计与 AI 表达</a></li>
-            <li><a class="project-link" href="history/">历史研读｜从13世纪到二战后重建</a></li>
-            <li><a class="project-link" href="math/">数学工作台｜从基础到建模与推断</a></li>
-            <li><a class="project-link" href="probability/">概率论与数理统计｜中文互动复习讲义</a></li>
-            <li><a class="project-link" href="organic-chemistry/">材料有机化学｜中文互动讲义</a></li>
-            <li><a class="project-link" href="physical-chemistry/">物理化学｜中文互动复习讲义</a></li>
-            <li><a class="project-link" href="music-theory/">基础乐理实验室｜声学与和声互动工坊</a></li>
-          </ul>
-        </section>
-      </div>
-    </div>
-  </main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"><path d="M16 9Q11 5 2 6v19q8-1 14 3 6-4 14-3V6Q22 5 16 9v19"/><path d="M6 2q7 0 10 5 4-5 10-5"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header id="top"><div class="wrap">
+<a class="brand" href="./" aria-label="iamsosmart 首页"><svg width="31" height="31" aria-hidden="true"><use href="#book"/></svg>iamsosmart<i>.</i></a>
+<nav aria-label="栏目">
+<a href="#review" aria-current="page">复习</a>
+<a href="#interests">爱好探究</a>
+<a href="#other">其他</a>
+</nav>
+</div></header>
+<main class="wrap">
+<section data-page="review" aria-labelledby="course-title">
+<div class="feature">
+<article>
+<p class="label">复习手记 · 互动讲义</p>
+<h1 id="course-title">材料有机化学</h1>
+<p class="intro">从一根化学键到一条高分子链，跟着图解看电子如何移动，再动手推一遍反应。</p>
+<div class="actions">
+<a class="button" href="organic-chemistry/">阅读讲义<svg width="21" height="21" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="save" href="organic-chemistry/index.html" download="材料有机化学·原创图解版.html"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2V12 M6 8L10 12L14 8 M3 13V17H17V13"/></svg>下载离线版</a>
+</div>
+</article>
+<figure><img src="organic-chemistry/cover.webp" alt="秋日枫树掩映下的山间书屋，材料有机化学讲义封面" width="840" height="560" fetchpriority="high"></figure>
+</div>
+<div class="index">
+<div class="heading"><h2>章节索引</h2><p class="meta">12 章　·　561 幅分图　·　309 组题解</p></div>
+<ol>
+<li><a href="organic-chemistry/#c1"><b>01</b>绪论<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#intro"><b>02</b>烷烃与自由基反应<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c3"><b>03</b>不饱和烃<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c4"><b>04</b>芳烃与共轭结构<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c5"><b>05</b>立体化学<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c6"><b>06</b>卤代烃与亲核取代<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c7"><b>07</b>醇、酚、醚<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c8"><b>08</b>醛、酮与醌<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c9"><b>09</b>羧酸及其衍生物<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+
+<li><a href="organic-chemistry/#c11"><b>11</b>含氮、磷化合物<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c12"><b>12</b>杂环化合物<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="organic-chemistry/#c13"><b>13</b>高分子<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+</ol>
+</div>
+</section>
+<section class="empty" data-page="interests" aria-labelledby="interests-title" hidden>
+<svg width="52" height="52" aria-hidden="true"><use href="#book"/></svg><h1 id="interests-title">爱好探究</h1><p>这个栏目暂时还没有内容。</p>
+</section>
+<section class="empty" data-page="other" aria-labelledby="other-title" hidden>
+<svg width="52" height="52" aria-hidden="true"><use href="#book"/></svg><h1 id="other-title">其他</h1><p>这个栏目暂时还没有内容。</p>
+</section>
+</main>
+<footer class="wrap"><span>iamsosmart.me</span><a href="#top" onclick="event.preventDefault();window.scrollTo(0,0);document.querySelector('.brand').focus()">回到页首 ↑</a></footer>
+<script>
+function showPage(){
+ const key=['#interests','#other'].includes(location.hash)?location.hash:'#review';
+ document.querySelectorAll('[data-page]').forEach(section=>section.hidden='#'+section.dataset.page!==key);
+ for(const a of document.querySelectorAll('nav a')){
+   if(a.hash===key){a.setAttribute('aria-current','page');document.title=a.textContent+' · iamsosmart'}
+   else a.removeAttribute('aria-current');
+ }
+}
+addEventListener('hashchange',showPage);
+showPage();
+</script>
 </body>
 </html>

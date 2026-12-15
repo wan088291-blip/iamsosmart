@@ -363,6 +363,104 @@ footer a{color:var(--red)}
 @media print{#archive .analysisbar,.jumpgrid,#archive .crosslinks,.viewer,#matchcount{display:none}#archive .sub{break-before:page;padding-top:4px}#archive summary{break-after:avoid}#archive .plates{grid-template-columns:repeat(2,1fr)}#archive a{color:inherit}#archive .archive-item{padding:10px 0}}
 
 
+#plot,#plot [id]{scroll-margin-top:82px}
+#plot{margin:34px 0 6px;padding-top:30px;border-top:3px double #bead86;--tone:#89644b}
+#plot .pheading{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+#plot h3{font-size:clamp(23px,2.1vw,30px);margin:3px 0 6px}
+#plot .pintro{color:var(--soft);margin:0 0 15px}
+#plot .ptabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:16px 0 23px;border-block:1px solid var(--line)}
+#plot .ptabs a{padding:10px 3px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:16px;line-height:1.45}
+#plot .ptabs a small{font:italic 15px/1.3 var(--latin);color:var(--tone)}
+#plot .ptabs a[aria-current]{color:var(--red);background:#8a000009;box-shadow:inset 0 -2px var(--red);font-weight:bold}
+#plot .ptabs a:hover{background:#8a000012}
+#plot .prubric{color:var(--teal);font-size:15px}
+#plot .summ{max-width:51em;font-size:18px;line-height:1.83;margin:8px 0}
+#plot .porigin{margin-top:11px;color:var(--soft);font-size:15px}
+#plot .porigin b{color:var(--red);padding-right:.7em}
+#plot .pgrid{margin:20px 0 25px;background:var(--leaf);border:1px solid var(--line);border-radius:14px;padding:6px 20px}
+#plot .pgrid>div{display:grid;grid-template-columns:minmax(138px,1fr) minmax(0,2fr) 1.25em minmax(0,1.48fr);align-items:center;gap:8px 14px;padding:11px 0}
+#plot .pgrid>div+div{border-top:1px dashed #c6b88d}
+#plot .pgrid dt{color:var(--red)}
+#plot .pgrid i{color:var(--tone);font:normal 18px var(--latin)}
+#plot .pgrid dd:last-child{color:var(--teal);font-weight:bold}
+#plot .portrait{margin:10px 0 22px}
+#plot .pkeys{display:flex;gap:6px 9px;flex-wrap:wrap;margin:11px 0}
+#plot .pkeys button,#plot .pmode{border:1px solid #b7aa85;color:var(--teal);padding:5px 12px;border-radius:6px;font-size:15px}
+#plot .pkeys button[aria-pressed=true],#plot .pkeys button:hover,#plot .pmode:hover{color:var(--paper);background:var(--teal);border-color:var(--teal)}
+#plot .ptrace{border-left:2px solid var(--teal);padding:2px 0 2px 15px;max-width:52em}
+#plot .ptrace strong{margin-right:12px;color:var(--teal)}
+#plot .ptrace a{display:inline-block;min-width:34px;text-align:center;padding:2px 5px;margin:5px 4px 0 0;color:var(--red);font:16px/1.55 var(--latin);border-bottom:1px solid #cab594}
+#plot .ptrace a:hover{background:#8a00000c;border-color:currentColor}
+#plot .ptoc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:10px 0 25px}
+#plot .ptoc a{display:flex;gap:13px;align-items:baseline;padding:7px 0;border-bottom:1px dotted #c9b88f;line-height:1.5}
+#plot .ptoc a i{font:italic 16px var(--latin);color:var(--red)}
+#plot .pact{font-size:21px;color:var(--teal);margin:27px 0 5px;line-height:1.5}
+#plot .pbeat{padding:16px 0 17px 65px;position:relative;border-bottom:1px solid var(--line);break-inside:avoid}
+#plot .pbeat:before{content:"";position:absolute;left:50px;top:0;bottom:0;border-left:1px solid var(--line)}
+#plot .pnum{position:absolute;top:18px;left:0;width:39px;text-align:center;color:var(--tone);line-height:1.4}
+#plot .pnum i{display:block;font:italic 23px/1.1 var(--latin);margin-bottom:4px}
+#plot .pnum span{font-size:14px}
+#plot .pnum.known{color:var(--teal)}
+#plot .pnum.wrote{color:var(--red)}
+#plot .pbeat h5{font:600 19px/1.45 var(--kai);margin:0 0 7px}
+#plot .pbeat p,#plot .pbeat .pcause{max-width:48em}
+#plot .pcause{display:grid;grid-template-columns:5.15em minmax(0,1fr);gap:6px 0;margin:12px 0 0;color:var(--soft);font-size:16px;line-height:1.65}
+#plot .pcause dt{color:var(--red)}
+#plot .pcause dt:nth-last-of-type(1){color:var(--teal)}
+#plot .pbeat:target{background:#e9d9b355;box-shadow:inset 0 2px #9e5b48}
+#plot .pback{display:flex;justify-content:flex-end;gap:20px;align-items:baseline;color:var(--teal);font-size:15px;margin:8px 0 20px}
+#plot .pend{padding:18px 19px 16px;border:1px solid var(--line);border-radius:12px;background:#efe4c5;margin-top:27px}
+#plot .pend h4{color:var(--red);margin:0 0 5px}
+#plot .pnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 13px;padding-top:15px}
+#plot .pnav a,#plot .pheading a,#plot .pback a,.flip #read-plot{color:var(--teal);border-bottom:1px dotted currentColor}
+#plot .pnav a:hover,#plot .pback a:hover,.flip #read-plot:hover{color:var(--red)}
+.flip #read-plot{align-self:center}
+#plot .pprint{display:none}
+@media screen{
+ #plot.ready .episode:not(.selected),#plot.ready .ptrace:not(.isreading),#plot.brief .pcause{display:none}
+}
+@media(max-width:960px){
+ #plot .ptabs a{font-size:15px}
+ #plot .pgrid>div{grid-template-columns:minmax(98px,1fr) 1.8fr 1em 1.3fr;gap:5px 8px}
+}
+@media(max-width:760px){
+ #plot .ptabs{display:flex;flex-wrap:wrap;gap:3px 7px;border:0;margin:14px 0}
+ #plot .ptabs a{display:block;text-align:left;padding:6px 4px;white-space:nowrap;border-bottom:1px solid var(--line)}
+ #plot .ptabs a small{margin-right:6px}
+ #plot .ptoc{grid-template-columns:1fr;margin-top:8px;gap:0}
+ #plot .pgrid{padding:4px 14px;margin:15px 0 20px}
+ #plot .pgrid>div{display:block}
+ #plot .pgrid i{display:none}
+ #plot .pgrid dd:last-child:before{content:"↳ ";font-family:var(--latin)}
+ #plot .summ{font-size:17px}
+ #plot .pbeat{padding:14px 0 16px}
+ #plot .pbeat:before{display:none}
+ #plot .pbeat h5{font-size:18px;padding-left:44px;min-height:42px;display:flex;align-items:center}
+ #plot .pnum{top:14px;width:34px}
+ #plot .pnum i{font-size:19px;margin:0}
+ #plot .pact{font-size:19px}
+ #plot .pkeys{gap:7px}
+ #plot .pkeys button{padding:5px 9px}
+ #plot .pcause{display:block;border-left:1px solid #c8b793;padding-left:12px}
+ #plot .pcause dt{display:inline;padding-right:.7em}
+ #plot .pcause dd{display:inline}
+ #plot .pcause dd:first-of-type:after{content:"";display:block;height:7px}
+ #plot .pcause dd+dt,#plot .pcause dd+dt+dd{margin-top:7px}
+ #plot .pcause dd+dt{margin-top:0}
+ #plot .pnav{gap:13px}
+}
+@media(max-width:555px){
+ #volumes .flip{flex-wrap:wrap;gap:10px}
+ .flip #read-plot{order:3;flex-basis:100%;text-align:center;padding:5px 0}
+}
+@media print{
+ #plot .ptabs,#plot .pkeys,#plot .ptoc,#plot .pmode,#plot a,#plot .pback,#plot .pnav,#plot .pintro,#plot .portrait small,#plot .ptrace div{display:none}
+ #plot .episode{break-before:page}
+ #plot .pbeat{padding-block:8px}
+ #plot .pprint{display:inline}
+ #plot .ptrace{border:0;padding-left:0}
+ #plot .pact{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -374,7 +472,7 @@ footer a{color:var(--red)}
   <a href="#book" aria-current="location"><i>01</i>开篇</a>
   <a href="#theme"><i>02</i>主旨<span>与人物</span></a>
   <a href="#rules"><i>03</i>错页<span>规矩</span></a>
-  <a href="#volumes"><i>04</i>五卷<span>路线</span></a>
+  <a href="#volumes"><i>04</i>五卷<span>剧情</span></a>
   <a href="#cast"><i>05</i>人物<span>关系</span></a>
   <a href="#ledger"><i>06</i><span>北仓</span>三账</a>
   <a href="#case"><i>07</i>三夜<span>查案</span></a>
@@ -399,7 +497,7 @@ footer a{color:var(--red)}
  <p class="deck">一个学材料的年轻人，在明朝的盐仓醒来。他会写那个管事的字，读得懂案头的账页，偏偏认不出叫他起床的熟人。更麻烦的是，这个熟人已经替他想好了，今晚该让谁去顶罪。</p>
  <p class="deck">他往后还会碰见那位脚夫，碰见一个正追查旧交易的女人。三个人在不同年代办案、做买卖，也会为一件闲事误了正事。回到今天，他们得重新认识彼此，还得查一查，手上那几份记载究竟经过了谁的手。</p>
  <div class="meta"><span>暂用书名《旧历社》</span><span>备选《非完备协议》</span><span>五卷工作稿，早期估算 30 至 35 万字</span></div>
- <div class="crosslinks"><a href="#theme">主旨的几种读法</a><a href="#archive">创作与取舍</a><a href="#afternoons">五卷的闲事</a><a href="#early">查 89 条审读</a></div>
+ <div class="crosslinks"><a href="#plot">五卷剧情详解</a><a href="#theme">主旨的几种读法</a><a href="#archive">创作与取舍</a><a href="#afternoons">五卷的闲事</a><a href="#early">查 89 条审读</a></div>
  <div class="opening">
   <div class="overline">已写到　·　第一章《谁说我不在》前半场</div>
   <div class="grid3">
@@ -570,9 +668,9 @@ footer a{color:var(--red)}
  <div class="vfol" id="volumePanel">
   <div id="story" aria-live="polite"></div>
   <div class="demo" id="demo"></div>
-  <div class="flip"><button type="button" id="vprev">← 上一卷</button><button type="button" id="vnext">下一卷 →</button></div>
+  <div class="flip"><button type="button" id="vprev">← 上一卷</button><a id="read-plot" href="#plot-1">读卷一完整剧情 ↘</a><button type="button" id="vnext">下一卷 →</button></div>
  </div>
- <p class="caption">五卷的顺序、入口、返程线索与签押路线都是工作设想。第五卷遇到障碍的是一宗特定旧案，其他案子照常有人办。第三、四卷的数字演示只说明小说里的条件。</p>
+ <p class="caption">五卷的顺序、入口、返程线索与签押路线都是工作设想。第五卷遇到障碍的是一宗特定旧案，其他案子照常有人办。各卷的数字和手续按故事给定的条件推算。</p>
  <div id="press"></div>
  <hr class="rule">
  <h3>回到现实，五卷留下了什么？</h3>
@@ -592,6 +690,419 @@ footer a{color:var(--red)}
   <div><dt>允诺 · 问题</dt><dd>“同意”确实是本人说的。他听见的，究竟是哪一道问题？</dd></div>
  </dl>
  </details>
+<div id="plot">
+<div class="pheading"><div class="overline">五卷剧情　/　71 节 · 含结局剧透</div><small><a href="#volumes">回到签押表 ↑</a></small></div>
+<h3>从北仓的半张票，读到最后一次退票</h3>
+<p class="pintro">卷一前三节已有正文。底案和暂拟取自写作手记。后四卷先列原有轮廓，标作“推演”的段落是为串起剧情新拟的写法，尚未定稿。</p>
+<div class="ptabs" role="group" aria-label="切换完整剧情"><a href="#plot-1"><small>01</small>盐引残页</a><a href="#plot-2"><small>02</small>偏振甲板</a><a href="#plot-3"><small>03</small>五十九秒多数决</a><a href="#plot-4"><small>04</small>深海延迟</a><a href="#plot-5"><small>05</small>退票终点</a></div>
+<div class="episode" id="plot-1">
+<div class="prubric">卷一 · 盐引残页　 /　天启四年腊月 · 仪真</div>
+<h3>人放了，货还在，谁欠谁的？</h3>
+<p class="summ">一名来讨工钱的脚夫险些替人认了上月的货。陈砚把他救下来，才发现县里来的人巴不得自己当场算对。只要他顺手在下面签个名，早就卖掉的两万多斤干盐便有了着落。偏偏见过船单的老秤手死了，剩下最管用的证人，正急着去还人家一只碗。</p>
+<p class="porigin"><b>原有轮廓</b>现稿停在陆拦住钱贵讨账。后面的换盐、人命和夜查依照底案，怎么谈、怎么签仍有变数。</p>
+<p class="porigin"><b>版本界线</b>第一章已有正文。案发经过取自卷一底案，三锣交割暂按整交或足赔来推。新添的买卖、取证和谈判细节单列。</p>
+<dl class="pgrid" aria-label="盐引残页的关键推算"><div><dt>仓簿</dt><dd>43 引 × 570 斤 ＝ 57 引 × 430 斤</dd><i aria-hidden="true">→</i><dd>两本都合 24,510 斤</dd></div><div><dt>工票</dt><dd>57 引 × 6 文 − 258 文</dd><i aria-hidden="true">→</i><dd>尚欠 84 文</dd></div><div><dt>船脚</dt><dd>7,980 ＋ 8,550 ＋ 7,980</dd><i aria-hidden="true">→</i><dd>三趟把原货送完</dd></div></dl>
+<div class="portrait" id="people-1">
+<div class="pheading"><h4>这一卷，谁干了什么？</h4><small>点人名看去向，点序号回到现场</small></div>
+<div class="pkeys" role="group" aria-label="盐引残页人物"><button type="button" aria-pressed="true" aria-controls="role-1-1">陈砚</button><button type="button" aria-pressed="false" aria-controls="role-1-2">陆大川</button><button type="button" aria-pressed="false" aria-controls="role-1-3">沈昭</button><button type="button" aria-pressed="false" aria-controls="role-1-4">钱贵</button><button type="button" aria-pressed="false" aria-controls="role-1-5">孙铭</button><button type="button" aria-pressed="false" aria-controls="role-1-6">周师傅与阿永</button><button type="button" aria-pressed="false" aria-controls="role-1-7">顺子、师父与胡铁头</button><button type="button" aria-pressed="false" aria-controls="role-1-8">工友、船家与买主</button><button type="button" aria-pressed="false" aria-controls="role-1-9">二房、钱庄与大柜</button><button type="button" aria-pressed="false" aria-controls="role-1-10">廊下人和送水人</button></div>
+<div aria-live="polite"><div class="ptrace isreading" id="role-1-1"><strong>陈砚</strong>从不知道同事姓什么，到自己决定押哪一栏。算对斤数只帮他放走陆，签验同还要面对二房。 <small class="pprint">〔1、3、5、7、13、16、17〕</small><div><a href="#beat-1-1" aria-label="第1节 钱贵先替陈砚想好了口供" title="钱贵先替陈砚想好了口供">01</a><a href="#beat-1-3" aria-label="第3节 孙铭连他要翻哪一页都知道" title="孙铭连他要翻哪一页都知道">03</a><a href="#beat-1-5" aria-label="第5节 周家来讨碗，第一声锣响了" title="周家来讨碗，第一声锣响了">05</a><a href="#beat-1-7" aria-label="第7节 先端走两只盏，白边还在" title="先端走两只盏，白边还在">07</a><a href="#beat-1-13" aria-label="第13节 大柜肯垫钱，只差明早" title="大柜肯垫钱，只差明早">13</a><a href="#beat-1-16" aria-label="第16节 陈砚终于肯认这两页一样重" title="陈砚终于肯认这两页一样重">16</a><a href="#beat-1-17" aria-label="第17节 修复行等来三个取书的人" title="修复行等来三个取书的人">17</a></div></div><div class="ptrace" id="role-1-2"><strong>陆大川</strong>先垫钱给工友，留半票，误船后花钱再雇送袋人。最后把钱和票分开结。 <small class="pprint">〔2、4、9、10、14、16〕</small><div><a href="#beat-1-2" aria-label="第2节 陆大川只求两句话，钱贵嫌他求个没完" title="陆大川只求两句话，钱贵嫌他求个没完">02</a><a href="#beat-1-4" aria-label="第4节 另外五个人都拿足了钱" title="另外五个人都拿足了钱">04</a><a href="#beat-1-9" aria-label="第9节 两个人吃面，吴家有个孩子正往后爬" title="两个人吃面，吴家有个孩子正往后爬">09</a><a href="#beat-1-10" aria-label="第10节 陆舍得出第二回脚钱" title="陆舍得出第二回脚钱">10</a><a href="#beat-1-14" aria-label="第14节 钱贵想把偷工簿说成替死人保管" title="钱贵想把偷工簿说成替死人保管">14</a><a href="#beat-1-16" aria-label="第16节 陈砚终于肯认这两页一样重" title="陈砚终于肯认这两页一样重">16</a></div></div><div class="ptrace" id="role-1-3"><strong>沈昭</strong>从吴家的旧信追到蓝布夹层，否掉最像赔款的收据，见大柜，替二房留证，再追现实卖家。 <small class="pprint">〔9、12、13、16、17〕</small><div><a href="#beat-1-9" aria-label="第9节 两个人吃面，吴家有个孩子正往后爬" title="两个人吃面，吴家有个孩子正往后爬">09</a><a href="#beat-1-12" aria-label="第12节 沈昭查出一笔差点让二房少收的钱" title="沈昭查出一笔差点让二房少收的钱">12</a><a href="#beat-1-13" aria-label="第13节 大柜肯垫钱，只差明早" title="大柜肯垫钱，只差明早">13</a><a href="#beat-1-16" aria-label="第16节 陈砚终于肯认这两页一样重" title="陈砚终于肯认这两页一样重">16</a><a href="#beat-1-17" aria-label="第17节 修复行等来三个取书的人" title="修复行等来三个取书的人">17</a></div></div><div class="ptrace" id="role-1-4"><strong>钱贵</strong>卖干换湿赚差价，想让陈少说，自己却给陆作了证。藏簿、引孩子认冰，最后为撇清人命交帖。 <small class="pprint">〔1、2、4、8、11、14〕</small><div><a href="#beat-1-1" aria-label="第1节 钱贵先替陈砚想好了口供" title="钱贵先替陈砚想好了口供">01</a><a href="#beat-1-2" aria-label="第2节 陆大川只求两句话，钱贵嫌他求个没完" title="陆大川只求两句话，钱贵嫌他求个没完">02</a><a href="#beat-1-4" aria-label="第4节 另外五个人都拿足了钱" title="另外五个人都拿足了钱">04</a><a href="#beat-1-8" aria-label="第8节 小顺子一说像雪，师父就跑去问了河边的人" title="小顺子一说像雪，师父就跑去问了河边的人">08</a><a href="#beat-1-11" aria-label="第11节 阿永交的是船名，船家认的是哪一趟" title="阿永交的是船名，船家认的是哪一趟">11</a><a href="#beat-1-14" aria-label="第14节 钱贵想把偷工簿说成替死人保管" title="钱贵想把偷工簿说成替死人保管">14</a></div></div><div class="ptrace" id="role-1-5"><strong>孙铭</strong>收钱重抄旧号，藏单、追人、回账房。早知斤数相等，肯放陆来换陈签名。 <small class="pprint">〔2、3、8、11、15〕</small><div><a href="#beat-1-2" aria-label="第2节 陆大川只求两句话，钱贵嫌他求个没完" title="陆大川只求两句话，钱贵嫌他求个没完">02</a><a href="#beat-1-3" aria-label="第3节 孙铭连他要翻哪一页都知道" title="孙铭连他要翻哪一页都知道">03</a><a href="#beat-1-8" aria-label="第8节 小顺子一说像雪，师父就跑去问了河边的人" title="小顺子一说像雪，师父就跑去问了河边的人">08</a><a href="#beat-1-11" aria-label="第11节 阿永交的是船名，船家认的是哪一趟" title="阿永交的是船名，船家认的是哪一趟">11</a><a href="#beat-1-15" aria-label="第15节 孙铭先追船名，再回账房取旧底" title="孙铭先追船名，再回账房取旧底">15</a></div></div><div class="ptrace" id="role-1-6"><strong>周师傅与阿永</strong>老秤手留下第二份船名，借秤化样。阿永送信脱身，只说自己看见的那一截。 <small class="pprint">〔6、8、11、15〕</small><div><a href="#beat-1-6" aria-label="第6节 胡铁头把钱贵递来的样退了" title="胡铁头把钱贵递来的样退了">06</a><a href="#beat-1-8" aria-label="第8节 小顺子一说像雪，师父就跑去问了河边的人" title="小顺子一说像雪，师父就跑去问了河边的人">08</a><a href="#beat-1-11" aria-label="第11节 阿永交的是船名，船家认的是哪一趟" title="阿永交的是船名，船家认的是哪一趟">11</a><a href="#beat-1-15" aria-label="第15节 孙铭先追船名，再回账房取旧底" title="孙铭先追船名，再回账房取旧底">15</a></div></div><div class="ptrace" id="role-1-7"><strong>顺子、师父与胡铁头</strong>孩子说白，师父问雪，胡记得借秤的先后，后来还拒绝替一勺底卤作保。 <small class="pprint">〔5、6、7、8、10〕</small><div><a href="#beat-1-5" aria-label="第5节 周家来讨碗，第一声锣响了" title="周家来讨碗，第一声锣响了">05</a><a href="#beat-1-6" aria-label="第6节 胡铁头把钱贵递来的样退了" title="胡铁头把钱贵递来的样退了">06</a><a href="#beat-1-7" aria-label="第7节 先端走两只盏，白边还在" title="先端走两只盏，白边还在">07</a><a href="#beat-1-8" aria-label="第8节 小顺子一说像雪，师父就跑去问了河边的人" title="小顺子一说像雪，师父就跑去问了河边的人">08</a><a href="#beat-1-10" aria-label="第10节 陆舍得出第二回脚钱" title="陆舍得出第二回脚钱">10</a></div></div><div class="ptrace" id="role-1-8"><strong>工友、船家与买主</strong>工友证实分钱，送袋人领路，船家对脚账，买主指出最后一包货。 <small class="pprint">〔4、10、11、14〕</small><div><a href="#beat-1-4" aria-label="第4节 另外五个人都拿足了钱" title="另外五个人都拿足了钱">04</a><a href="#beat-1-10" aria-label="第10节 陆舍得出第二回脚钱" title="陆舍得出第二回脚钱">10</a><a href="#beat-1-11" aria-label="第11节 阿永交的是船名，船家认的是哪一趟" title="阿永交的是船名，船家认的是哪一趟">11</a><a href="#beat-1-14" aria-label="第14节 钱贵想把偷工簿说成替死人保管" title="钱贵想把偷工簿说成替死人保管">14</a></div></div><div class="ptrace" id="role-1-9"><strong>二房、钱庄与大柜</strong>二房出条、取夹，钱庄查款，大柜给了个晚半天的承诺。二房最终只能先收证物。 <small class="pprint">〔12、13、16〕</small><div><a href="#beat-1-12" aria-label="第12节 沈昭查出一笔差点让二房少收的钱" title="沈昭查出一笔差点让二房少收的钱">12</a><a href="#beat-1-13" aria-label="第13节 大柜肯垫钱，只差明早" title="大柜肯垫钱，只差明早">13</a><a href="#beat-1-16" aria-label="第16节 陈砚终于肯认这两页一样重" title="陈砚终于肯认这两页一样重">16</a></div></div><div class="ptrace" id="role-1-10"><strong>廊下人和送水人</strong>各认一次去向。东垛的追赶与账房的伤分开取证。 <small class="pprint">〔15〕</small><div><a href="#beat-1-15" aria-label="第15节 孙铭先追船名，再回账房取旧底" title="孙铭先追船名，再回账房取旧底">15</a></div></div></div>
+</div>
+<div class="pheading" id="map-1"><h4>分场细读 · 17 节</h4><button class="pmode" type="button" aria-pressed="false">只读故事经过</button></div>
+<div class="ptoc"><a href="#act-1-1"><i>01–05</i><span>第一夜 · 两回有人抢着给陆大川作证</span></a><a href="#act-1-2"><i>06–08</i><span>第一锣后 · 一扇窗户底下有两种白</span></a><a href="#act-1-3"><i>09–13</i><span>第二日 · 三个人没赶上同一件正事</span></a><a href="#act-1-4"><i>14–17</i><span>第三日 · 县里带走一个人，账上还剩一个人</span></a></div>
+<h4 class="pact" id="act-1-1">第一夜 · 两回有人抢着给陆大川作证</h4>
+<article class="pbeat" id="beat-1-1">
+<div class="pnum wrote"><i>01</i><span>现稿</span></div>
+<h5>钱贵先替陈砚想好了口供</h5><p>陈砚醒来时手里剩半个壶把，账页叫水打湿了。圆脸汉子钱贵一边冲着外头演给人听，一边教他只管说“不知道”“不认识”。陈砚连这个替自己打掩护的人叫什么也得现听。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>接手管事，字认得，手也会写。原管事私下约过谁、替谁签过字，都没有随人一起过来。</dd><dt>接下来</dt><dd>钱贵越怕陈多说，越得自己把话说全。</dd></dl></article>
+<article class="pbeat" id="beat-1-2">
+<div class="pnum wrote"><i>02</i><span>现稿</span></div>
+<h5>陆大川只求两句话，钱贵嫌他求个没完</h5><p>孙铭把写着“经手陆大川”的半票压在十一月的收货条下。钱贵急着替熟人开脱，当众说出陆头一回干活在腊月初三。陈砚把两件纸分开，把工票还给陆。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>摆在一起的两行字各有各的日期。钱贵亲口报了开工日，孙铭便得另找能把陆放回十一月的人证。</dd><dt>接下来</dt><dd>还有一项夹带嫌疑。簿上凭空多了十四引。</dd></dl></article>
+<article class="pbeat" id="beat-1-3">
+<div class="pnum wrote"><i>03</i><span>现稿</span></div>
+<h5>孙铭连他要翻哪一页都知道</h5><p>陈砚想抢先报出旧引斤数，孙铭先让他翻了折边。两本总重对上，孙就勾掉草簿上的夹带疑项，放人，拿钱贵送来的钱袋压住另一张早填好斤数的文书。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>同一批货分大份或小份，份数会变。两次乘积相同只能解开数量的结，下面那张纸却请保管人认原货。</dd><dt>接下来</dt><dd>钱贵认下五十七引。陆拦住他，“那你先把我的账结了。”现稿到此。</dd></dl></article>
+<article class="pbeat" id="beat-1-4">
+<div class="pnum known"><i>04</i><span>暂拟</span></div>
+<h5>另外五个人都拿足了钱</h5><p>六个脚夫倒垛，吴记约定按本月仓簿每引合付六文。钱贵照旧数出了二百五十八文。陆照新数给了另外五人各五十七文。钱贵肯补钱，手也伸过来等着收票。陆要他先说清票上的第六个圈是谁画的。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>付出去二百八十五，陆自己贴了二十七。他这一份五十七还没领。第六圈只记经手，另一半写日子和活计，收在死者周师傅的工簿里。</dd><dt>接下来</dt><dd>陆暂不交票。钱贵肯认八十四文，偏不肯答工簿在哪儿。</dd></dl></article>
+<article class="pbeat" id="beat-1-5">
+<div class="pnum known"><i>05</i><span>暂拟</span></div>
+<h5>周家来讨碗，第一声锣响了</h5><p>陈砚翻出办完的旧单，看清谁有资格押缝，先不签。锣过，草簿验同格泛红，木牌三痕剩两道。小顺子把讨蓝边碗的话说了一遍又一遍。送饭人取走碗，顺手勾了那行账，他终于肯说旁的了。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>第一锣记死当事人、契号、标的和两笔争账。屋里的人还记得刚才的事，纸也没还原。能正经了结的小账仍能勾掉。</dd><dt>接下来</dt><dd>陈盯上未勾的保管账。原管事上月回来签的那一栏只写收件。</dd></dl></article>
+<div class="pback"><a href="#people-1">查人物</a><a href="#map-1">分场目录 ↑</a></div>
+<h4 class="pact" id="act-1-2">第一锣后 · 一扇窗户底下有两种白</h4>
+<article class="pbeat" id="beat-1-6">
+<div class="pnum known"><i>06</i><span>底案</span></div>
+<h5>胡铁头把钱贵递来的样退了</h5><p>钱贵端来窗边化过的盐样，舀的是盏底。胡铁头拒认这半勺，追问谁看过整盏。陈想把冰全化了再比，胡又问，端来端去的时候谁一直守着？</p>
+<dl class="pcause"><dt>凭什么</dt><dd>结冰时盐分会更多留在没冻的卤里，底下一勺未必代表全盏。整份融匀、同温再比，只能改正取样的偏差。中间换没换过盏，仍无人作保。</dd><dt>接下来</dt><dd>胡次晨另开包。陈和陆先回门口找小顺子看见的白东西。</dd></dl></article>
+<article class="pbeat" id="beat-1-7">
+<div class="pnum known"><i>07</i><span>底案</span></div>
+<h5>先端走两只盏，白边还在</h5><p>小顺子说关门时看见陆蹲在那儿看绳，黑盘旁边白得像雪。照他说的位置站好，移开两盏，白边还在。把盘下反扣的第三趟船收条抽走，白边才没了。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>按这版北窗摆位，肩抵门框时看得见纸，看不见盏口。头往右探约十厘米能见右盏，往左挪约二十厘米连纸也遮住了。眼位得让孩子自己指。</dd><dt>接下来</dt><dd>近看过真冰和远看过白边可以都真。先问两次中间他找谁说过话。</dd></dl></article>
+<article class="pbeat" id="beat-1-8">
+<div class="pnum known"><i>08</i><span>底案</span></div>
+<h5>小顺子一说像雪，师父就跑去问了河边的人</h5><p>师父问胡铁头河上落没落雪。胡记得那之后，老周才端着两只空盏来借小戥子。再晚，钱贵带孩子贴近看冰，还问他早先见没见过。先分开问师父、胡和洗盏人，最后再问钱贵用了哪几个字。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>空盏也可能早用过、洗了又来。这里能还原的是先说像雪、后被人问冰。孙铭听见来人把收条塞在盘下，是作者知道的事，陈还得找人认单。</dd><dt>接下来</dt><dd>收条上有船名。照理次晨赶得上短驳船。</dd></dl></article>
+<div class="pback"><a href="#people-1">查人物</a><a href="#map-1">分场目录 ↑</a></div>
+<h4 class="pact" id="act-1-3">第二日 · 三个人没赶上同一件正事</h4>
+<article class="pbeat" id="beat-1-9">
+<div class="pnum known"><i>09</i><span>暂拟</span></div>
+<h5>两个人吃面，吴家有个孩子正往后爬</h5><p>陈和陆听见熟悉的说话声，面刚吃完又绕了几条巷子。吴家那头，沈昭陪一个只会往后退的孩子学爬。三人搭上话，本来想试探来处，聊着聊着已经替一家水果店想好了生意。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>一句顺耳的话只够让人多看一眼。把各自进页前的地点和见过的东西分开说，再拿细处相认。沈先来过，吴家的婚事却也得靠翻亡夫旧信慢慢补。</dd><dt>接下来</dt><dd>短驳船开了。陆得改去行栈找船主。胡已带人开包取新样。</dd></dl></article>
+<article class="pbeat" id="beat-1-10">
+<div class="pnum "><i>10</i><span>推演</span></div>
+<h5>陆舍得出第二回脚钱</h5><p>胡当着两家的面分取几包，封好各留一份，认这批盐潮。陆追工资追到替吴记送空袋的人，索性再雇他走一趟。送袋人把陆领到旧埠，指出哪家行栈替那几条船结脚钱。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>库里潮，可能只是保管不好。旧布签也能跟着空袋回来。送袋人只认路，运货得另查当班门簿、靠埠记录和实际领脚钱的人。</dd><dt>接下来</dt><dd>新花的钱又得陆自己出。阿永送来的船名终于有地方可查。</dd></dl></article>
+<article class="pbeat" id="beat-1-11">
+<div class="pnum known"><i>11</i><span>底案</span></div>
+<h5>阿永交的是船名，船家认的是哪一趟</h5><p>老周生前另抄过一份船名，托阿永送吴家二房。拿它逐趟对门簿、船脚账、买主收货和盘下那张单，三趟恰好运完原货。买家只剩一包还没拆。再查进货，另有人送来同重、没沥足卤的盐。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>三张用过的底联各管一批。钱贵补过角，孙铭收钱重抄旧号。买、运、收、补各有一头，才能排掉空袋复用和换埠出货两种说法。</dd><dt>接下来</dt><dd>钱贵卖干买湿，照一样的秤数补仓，差价进了自己口袋。他肯按受潮赔一点，孙铭最怕翻出重号。两人想让陈签字的理由开始分家。</dd></dl></article>
+<article class="pbeat" id="beat-1-12">
+<div class="pnum "><i>12</i><span>推演</span></div>
+<h5>沈昭查出一笔差点让二房少收的钱</h5><p>二房拿出一张数目恰好的收银条。沈本以为亡夫早收了赔银，翻信才发现他爱把上联藏进蓝布夹层。她请二房取夹，请钱庄按日期找出账。抬头和去向都指向一笔周转款。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>银子确实收过。金额相同的两笔款得靠付款人、用途和对方账页拆开。若把这张真条拿来销赔账，二房要替同一笔周转款付两回代价。</dd><dt>接下来</dt><dd>沈丢了条省事的路，只好亲自去找大柜要现银。</dd></dl></article>
+<article class="pbeat" id="beat-1-13">
+<div class="pnum "><i>13</i><span>推演</span></div>
+<h5>大柜肯垫钱，只差明早</h5><p>沈把还没拆的一包和买家欠款列给大柜看。大柜愿意明早收齐欠款再补差，也愿今晚拿一部分。陆想凑上那一包先交，陈翻回第一夜看的旧单。还没等他们谈出整笔，第二声锣响了。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>这一版旧契只收全数原包或有凭的足额赔银，暂不准拼凑。第二锣锁住可用的原件、货和款，明天能收回的债今天用不了。</dd><dt>接下来</dt><dd>只剩验同可走。命案和工钱仍能查，尤其是那本谁都说没见过的工簿。</dd></dl></article>
+<div class="pback"><a href="#people-1">查人物</a><a href="#map-1">分场目录 ↑</a></div>
+<h4 class="pact" id="act-1-4">第三日 · 县里带走一个人，账上还剩一个人</h4>
+<article class="pbeat" id="beat-1-14">
+<div class="pnum "><i>14</i><span>推演</span></div>
+<h5>钱贵想把偷工簿说成替死人保管</h5><p>陆拿着半票领五个工友来找钱贵，五个人都肯说各收了多少。沈把孙铭重抄的三个号逐一念给钱贵听。钱贵怕孙把换盐、藏票和人命全推来，先交工簿，再交孙让他改口的便帖。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>票一拼，日期、活计、骑缝相接，陆能收那八十四文。钱贵报县前翻过老周衣袋，也有了需要解释的时间。便帖仍得查笔迹、问递帖人。</dd><dt>接下来</dt><dd>账簿解释了钱贵为何碰过死者。谁把老周逼到东垛，得从阿永离开那时问起。</dd></dl></article>
+<article class="pbeat" id="beat-1-15">
+<div class="pnum known"><i>15</i><span>底案</span></div>
+<h5>孙铭先追船名，再回账房取旧底</h5><p>阿永见老周托单，廊下人只见追赶的一段。合现场和口供，才拼出孙索船名、推搡间老周跌伤不应。孙再回账房取旧底，原陈管事拦他，撞上案角，壶把断，水浸开补角。钱贵和顺子进来扶人。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>送水人能证孙折回账房。蓑衣、壶把和湿账对上那一处。老周的死还要另验，没人能凭隔墙一声响替县里断定死因。</dd><dt>接下来</dt><dd>孙被带去候问。县里勾不得吴记的保管账，孙也从来没资格代押。</dd></dl></article>
+<article class="pbeat" id="beat-1-16">
+<div class="pnum "><i>16</i><span>推演</span></div>
+<h5>陈砚终于肯认这两页一样重</h5><p>沈请二房先收存两路船脚、买方证词和复样，陆另取补钱的收据。陈把换货异议交给二房，当面核定同一货户、同一仓、折合入仓重一致，才在第三锣前用保管人的名义验同。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>一经用来出页，错页准以现货交割，后面的验同格随即注销。拒签的清算落在陈身上。保留异议能留下争执经过，未必保得住追偿权。</dd><dt>接下来</dt><dd>现实里没有人带出盐。陈、陆见面前先各画一张补线图。</dd></dl></article>
+<article class="pbeat" id="beat-1-17">
+<div class="pnum known"><i>17</i><span>暂拟</span></div>
+<h5>修复行等来三个取书的人</h5><p>约好回去后第一个周六取一本根本不存在的书。陈和陆把图摊开，补线朝向相反。修前照先封着，问清谁先翻过页、谁从背面看。沈昭却盯上介绍人，认出他卖过自己一份来路可疑的抄件。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>原件只有吴记旧簿。两张图都是回忆，正背、旋转、事先见过照片都可能造成差异。把原图先存好，往后才查得清谁改过。</dd><dt>接下来</dt><dd>沈打算拿抄件上的线索，换一次查阅船上报务日志的机会。</dd></dl></article>
+<div class="pback"><a href="#people-1">查人物</a><a href="#map-1">分场目录 ↑</a></div>
+<div class="pend"><h4>这条走法留下什么</h4><p>这次让陈砚签了验同。二房保住了查换货的材料，能追回多少钱仍悬着。若另写保干约款，保干费、谁负担、如何验收都得在第一夜露过面。</p><p><b>若接这版终卷，需预埋　</b>锣后再补一个小动作。陈学送饭人把回单搁上短柜台，手被一枚歪钉挂住。他回去画湿账，顺手在背面画了两只钉眼和一个缺口。</p></div>
+<div class="pnav"><a href="#case">回看三夜底案</a><a href="#plot-1">本卷开头 ↑</a><a href="#vol-1">看签押演示</a><a href="#plot-2">接读卷二 · 偏振甲板 →</a></div>
+</div>
+<div class="episode" id="plot-2">
+<div class="prubric">卷二 · 偏振甲板　 /　1912 · 大西洋客轮「白榆号」</div>
+<h3>船长手里那张纸，是谁举的？</h3>
+<p class="summ">船上一个小提琴手说，宁可游到岸上去也不肯再和妹妹同台。岸上的剧院刚发来急电，要留的恰恰是他妹妹。报房收了，驾驶台签了，隔窗还有人亲眼看见船长读过。等他们把船长找来，他连船上有两个会拉琴的都不知道。</p>
+<p class="porigin"><b>原有轮廓</b>沈追抄件，陆追寄存款，陈想看光具。交班、隔窗误认和一份自愿委托，最后带出两种时制。</p>
+<p class="porigin"><b>版本界线</b>原框架有交班、私人消息、玻璃误认和自愿代签。船名、兄妹、约期、时差、当晚经过及裁处为本次推演。船上约定只在本故事成立。</p>
+<dl class="pgrid" aria-label="偏振甲板的关键推算"><div><dt>船时 21:40</dt><dd>电房第 47 号，与岸时 19:50 同一刻</dd><i aria-hidden="true">→</i><dd>收报</dd></div><div><dt>21:43 → 21:47</dt><dd>信差交驾驶台，交班簿列 47 号</dd><i aria-hidden="true">→</i><dd>中转有人签</dd></div><div><dt>21:50 → 22:06</dt><dd>保留席位截止，船长随后才拆电</dd><i aria-hidden="true">→</i><dd>本人迟读</dd></div></dl>
+<div class="portrait" id="people-2">
+<div class="pheading"><h4>这一卷，谁干了什么？</h4><small>点人名看去向，点序号回到现场</small></div>
+<div class="pkeys" role="group" aria-label="偏振甲板人物"><button type="button" aria-pressed="true" aria-controls="role-2-1">陈砚</button><button type="button" aria-pressed="false" aria-controls="role-2-2">沈昭</button><button type="button" aria-pressed="false" aria-controls="role-2-3">陆大川</button><button type="button" aria-pressed="false" aria-controls="role-2-4">莉达与埃米尔</button><button type="button" aria-pressed="false" aria-controls="role-2-5">诺拉</button><button type="button" aria-pressed="false" aria-controls="role-2-6">贝尔与乔</button><button type="button" aria-pressed="false" aria-controls="role-2-7">莫尔与戴维</button><button type="button" aria-pressed="false" aria-controls="role-2-8">侍者与照相师</button><button type="button" aria-pressed="false" aria-controls="role-2-9">船长与事务长</button><button type="button" aria-pressed="false" aria-controls="role-2-10">介绍人与周明远</button></div>
+<div aria-live="polite"><div class="ptrace isreading" id="role-2-1"><strong>陈砚</strong>为摸一摸棱镜留下，先追侍者眼位，请人分站玻璃两侧，最后记下哪一舷看向哪一舷。 <small class="pprint">〔1、2、5、7、8、13〕</small><div><a href="#beat-2-1" aria-label="第1节 沈昭拿一条真线索换一刻钟" title="沈昭拿一条真线索换一刻钟">01</a><a href="#beat-2-2" aria-label="第2节 陆被请去给一对吵架的兄妹分钱" title="陆被请去给一对吵架的兄妹分钱">02</a><a href="#beat-2-5" aria-label="第5节 贝尔把两套钟都写在了纸上" title="贝尔把两套钟都写在了纸上">05</a><a href="#beat-2-7" aria-label="第7节 侍者肯把一晚小费押在自己眼睛上" title="侍者肯把一晚小费押在自己眼睛上">07</a><a href="#beat-2-8" aria-label="第8节 陈砚转了半圈，侍者先叫他转回去一点" title="陈砚转了半圈，侍者先叫他转回去一点">08</a><a href="#beat-2-13" aria-label="第13节 谁买了同一封电报两回" title="谁买了同一封电报两回">13</a></div></div><div class="ptrace" id="role-2-2"><strong>沈昭</strong>用编号换日志，替莉达写信，找出谁真在举纸，追问船长的铅笔，回去再追化名。 <small class="pprint">〔1、3、6、9、10、12、13〕</small><div><a href="#beat-2-1" aria-label="第1节 沈昭拿一条真线索换一刻钟" title="沈昭拿一条真线索换一刻钟">01</a><a href="#beat-2-3" aria-label="第3节 兄妹各出一份钱，请剧院别要自己" title="兄妹各出一份钱，请剧院别要自己">03</a><a href="#beat-2-6" aria-label="第6节 送信的人这回一点也没耽搁" title="送信的人这回一点也没耽搁">06</a><a href="#beat-2-9" aria-label="第9节 诺拉拿来了最不该由她替人找的证据" title="诺拉拿来了最不该由她替人找的证据">09</a><a href="#beat-2-10" aria-label="第10节 船长连拼错的姓也念对了" title="船长连拼错的姓也念对了">10</a><a href="#beat-2-12" aria-label="第12节 陆在回单上写了两个时刻" title="陆在回单上写了两个时刻">12</a><a href="#beat-2-13" aria-label="第13节 谁买了同一封电报两回" title="谁买了同一封电报两回">13</a></div></div><div class="ptrace" id="role-2-3"><strong>陆大川</strong>追寄存款，接下回单担保。承认哥哥的领款资格，拦住越权代辞，最后把两个时刻都写上。 <small class="pprint">〔1、2、4、11、12、13〕</small><div><a href="#beat-2-1" aria-label="第1节 沈昭拿一条真线索换一刻钟" title="沈昭拿一条真线索换一刻钟">01</a><a href="#beat-2-2" aria-label="第2节 陆被请去给一对吵架的兄妹分钱" title="陆被请去给一对吵架的兄妹分钱">02</a><a href="#beat-2-4" aria-label="第4节 谁替那把空椅子付钱" title="谁替那把空椅子付钱">04</a><a href="#beat-2-11" aria-label="第11节 埃米尔把妹妹的名字签得比她还好看" title="埃米尔把妹妹的名字签得比她还好看">11</a><a href="#beat-2-12" aria-label="第12节 陆在回单上写了两个时刻" title="陆在回单上写了两个时刻">12</a><a href="#beat-2-13" aria-label="第13节 谁买了同一封电报两回" title="谁买了同一封电报两回">13</a></div></div><div class="ptrace" id="role-2-4"><strong>莉达与埃米尔</strong>各嫌对方难合奏，又各掏钱推荐对方。哥哥领钱，妹妹亲自决定要不要试演。 <small class="pprint">〔2、3、9、11、12〕</small><div><a href="#beat-2-2" aria-label="第2节 陆被请去给一对吵架的兄妹分钱" title="陆被请去给一对吵架的兄妹分钱">02</a><a href="#beat-2-3" aria-label="第3节 兄妹各出一份钱，请剧院别要自己" title="兄妹各出一份钱，请剧院别要自己">03</a><a href="#beat-2-9" aria-label="第9节 诺拉拿来了最不该由她替人找的证据" title="诺拉拿来了最不该由她替人找的证据">09</a><a href="#beat-2-11" aria-label="第11节 埃米尔把妹妹的名字签得比她还好看" title="埃米尔把妹妹的名字签得比她还好看">11</a><a href="#beat-2-12" aria-label="第12节 陆在回单上写了两个时刻" title="陆在回单上写了两个时刻">12</a></div></div><div class="ptrace" id="role-2-5"><strong>诺拉</strong>有偿等候空位，交出举过的节目单，争辩迟读。要回了订位费，没拿到这晚的机会。 <small class="pprint">〔4、9、11、12〕</small><div><a href="#beat-2-4" aria-label="第4节 谁替那把空椅子付钱" title="谁替那把空椅子付钱">04</a><a href="#beat-2-9" aria-label="第9节 诺拉拿来了最不该由她替人找的证据" title="诺拉拿来了最不该由她替人找的证据">09</a><a href="#beat-2-11" aria-label="第11节 埃米尔把妹妹的名字签得比她还好看" title="埃米尔把妹妹的名字签得比她还好看">11</a><a href="#beat-2-12" aria-label="第12节 陆在回单上写了两个时刻" title="陆在回单上写了两个时刻">12</a></div></div><div class="ptrace" id="role-2-6"><strong>贝尔与乔</strong>贝尔收报、记时、派送，乔在红夹入柜前交到莫尔手里。 <small class="pprint">〔3、5、6〕</small><div><a href="#beat-2-3" aria-label="第3节 兄妹各出一份钱，请剧院别要自己" title="兄妹各出一份钱，请剧院别要自己">03</a><a href="#beat-2-5" aria-label="第5节 贝尔把两套钟都写在了纸上" title="贝尔把两套钟都写在了纸上">05</a><a href="#beat-2-6" aria-label="第6节 送信的人这回一点也没耽搁" title="送信的人这回一点也没耽搁">06</a></div></div><div class="ptrace" id="role-2-7"><strong>莫尔与戴维</strong>一个收件入夹，一个逐件交班、取眼镜、递件、留呈条。能精确指出交接缝隙。 <small class="pprint">〔6、8、10〕</small><div><a href="#beat-2-6" aria-label="第6节 送信的人这回一点也没耽搁" title="送信的人这回一点也没耽搁">06</a><a href="#beat-2-8" aria-label="第8节 陈砚转了半圈，侍者先叫他转回去一点" title="陈砚转了半圈，侍者先叫他转回去一点">08</a><a href="#beat-2-10" aria-label="第10节 船长连拼错的姓也念对了" title="船长连拼错的姓也念对了">10</a></div></div><div class="ptrace" id="role-2-8"><strong>侍者与照相师</strong>一人认出船长，另一人记住举纸者换手。站到两侧才明白他们各看到什么。 <small class="pprint">〔7、8、9〕</small><div><a href="#beat-2-7" aria-label="第7节 侍者肯把一晚小费押在自己眼睛上" title="侍者肯把一晚小费押在自己眼睛上">07</a><a href="#beat-2-8" aria-label="第8节 陈砚转了半圈，侍者先叫他转回去一点" title="陈砚转了半圈，侍者先叫他转回去一点">08</a><a href="#beat-2-9" aria-label="第9节 诺拉拿来了最不该由她替人找的证据" title="诺拉拿来了最不该由她替人找的证据">09</a></div></div><div class="ptrace" id="role-2-9"><strong>船长与事务长</strong>船长迟读并更名作证。事务长定回单、试图合签两件事，最终退费。 <small class="pprint">〔4、10、11、12〕</small><div><a href="#beat-2-4" aria-label="第4节 谁替那把空椅子付钱" title="谁替那把空椅子付钱">04</a><a href="#beat-2-10" aria-label="第10节 船长连拼错的姓也念对了" title="船长连拼错的姓也念对了">10</a><a href="#beat-2-11" aria-label="第11节 埃米尔把妹妹的名字签得比她还好看" title="埃米尔把妹妹的名字签得比她还好看">11</a><a href="#beat-2-12" aria-label="第12节 陆在回单上写了两个时刻" title="陆在回单上写了两个时刻">12</a></div></div><div class="ptrace" id="role-2-10"><strong>介绍人与周明远</strong>前者收线索给查阅机会，后者向陈要船图。谁拆卖电报仍待查。 <small class="pprint">〔1、13〕</small><div><a href="#beat-2-1" aria-label="第1节 沈昭拿一条真线索换一刻钟" title="沈昭拿一条真线索换一刻钟">01</a><a href="#beat-2-13" aria-label="第13节 谁买了同一封电报两回" title="谁买了同一封电报两回">13</a></div></div></div>
+</div>
+<div class="pheading" id="map-2"><h4>分场细读 · 13 节</h4><button class="pmode" type="button" aria-pressed="false">只读故事经过</button></div>
+<div class="ptoc"><a href="#act-2-1"><i>01–04</i><span>上船 · 签起别人名字来最熟练的那个人</span></a><a href="#act-2-2"><i>05–09</i><span>夜班 · 一封电报和两张看上去很像的纸</span></a><a href="#act-2-3"><i>10–13</i><span>夜班结束 · 钱给谁领，机会给谁留</span></a></div>
+<h4 class="pact" id="act-2-1">上船 · 签起别人名字来最熟练的那个人</h4>
+<article class="pbeat" id="beat-2-1">
+<div class="pnum known"><i>01</i><span>框架</span></div>
+<h5>沈昭拿一条真线索换一刻钟</h5><p>她带着抄件上的旧编号去找介绍人，答应说清编号抄自哪一页，换看报务日志原件。陆想把上回寄存在对方手里的钱取回，陈只想看看柜里那件黄铜光具。三个人在同一宗买卖前碰面。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>这一页的入口系在日志原件上。看光具、见抄本、拿寄存凭证都不另开一页。陆和陈各自为什么肯留下，也用不着沈替他们解释。</dd><dt>接下来</dt><dd>等三人碰过日志，再见面已经隔着客轮上的一道舱门。</dd></dl></article>
+<article class="pbeat" id="beat-2-2">
+<div class="pnum "><i>02</i><span>推演</span></div>
+<h5>陆被请去给一对吵架的兄妹分钱</h5><p>陆接手事务房副手，沈替乘客代写外文信，陈给船上照相师帮工。小提琴手埃米尔和妹妹莉达原订下一站一同试演。他连夜找到陆，要拆掉双人合约，领回自己的半份路费。莉达把两人的钱袋全递给他。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>莉达早写过一张委托，哥哥可以替她签领本航次酬金。陆当面分别问，两人都肯认。委托没给埃米尔代辞下一份差事的权力。</dd><dt>接下来</dt><dd>沈以为哥哥要甩开妹妹。莉达反来求沈帮忙，别叫哥哥知道她另写了信。</dd></dl></article>
+<article class="pbeat" id="beat-2-3">
+<div class="pnum "><i>03</i><span>推演</span></div>
+<h5>兄妹各出一份钱，请剧院别要自己</h5><p>沈替莉达补写的信说，哥哥的独奏比两个合拉好，请留下他。报务员贝尔却来退一枚多收的硬币，问沈，先前那位先生给同一家剧院发报的钱要不要也退到她手里。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>贝尔只管退费，不泄露电文。哥哥把留底拿出来，里面推荐的正是妹妹。他嫌每天合奏得一遍遍迁就她的弓速，她嫌他每到快板就偷跑。</dd><dt>接下来</dt><dd>剧院只肯留一个空档，回电指定莉达。她得先有机会，才能决定去不去。</dd></dl></article>
+<article class="pbeat" id="beat-2-4">
+<div class="pnum "><i>04</i><span>推演</span></div>
+<h5>谁替那把空椅子付钱</h5><p>事务长拿出巡演方和客轮事先约好的条款。船时九点五十分以前，船长知悉点名急电，船方便能保留试演席到靠港。过点自动顺延给候补的中提琴手诺拉。十点半交清回单，缺了回单要追经办人的担保金。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>这一班负责回单的恰是陆。要验的是截止前的知情。过后补读、补发电报都不能倒改那个时刻。诺拉也付了订位费，她有理由在门口等。</dd><dt>接下来</dt><dd>贝尔说电早到了。大家各自把钟掏了出来。</dd></dl></article>
+<div class="pback"><a href="#people-2">查人物</a><a href="#map-2">分场目录 ↑</a></div>
+<h4 class="pact" id="act-2-2">夜班 · 一封电报和两张看上去很像的纸</h4>
+<article class="pbeat" id="beat-2-5">
+<div class="pnum "><i>05</i><span>推演</span></div>
+<h5>贝尔把两套钟都写在了纸上</h5><p>陈找到当班对时条。该班船钟比岸站钟快一小时五十分，期间没拨钟。第 47 号岸站栏记 19:50，船钟栏记 21:40。贝尔抄出两联，在留底上写了信差的名字。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>先统一时制，再看电号、呼号和收报字组。这一对时刻可指同一刻，不能单凭差值认定两份电文相同。</dd><dt>接下来</dt><dd>还剩十分钟。陆去问跑腿的，沈去找接班的，陈去找那个看见船长的人。</dd></dl></article>
+<article class="pbeat" id="beat-2-6">
+<div class="pnum "><i>06</i><span>推演</span></div>
+<h5>送信的人这回一点也没耽搁</h5><p>信差乔在 21:43 交给驾驶台值班员莫尔。莫尔在信封背面记了电号，夹进红夹。21:47 接班的戴维在交接簿上列了两件待呈件，一件是 47，另一件是当晚改过的演出单。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>逐件列号，才知道交班时红夹还装着这封电。只签“本班收妥”，连这一步也坐不实。两个人的名字都在，船长那一栏仍空。</dd><dt>接下来</dt><dd>戴维说他去取过船长的眼镜。就在这几分钟，侍者看见船长举起一张白纸。</dd></dl></article>
+<article class="pbeat" id="beat-2-7">
+<div class="pnum "><i>07</i><span>推演</span></div>
+<h5>侍者肯把一晚小费押在自己眼睛上</h5><p>侍者站在外廊递柠檬水，认得窗内船长左肩补过的金绦，也记得纸就在他胸前。陈请他站回送水的位置，自己照他的描述举纸。他刚走近一步，侍者就说，那天的纸可没有跟着船长走。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>同一扇玻璃能同时透过室内的人影、反出廊上亮纸的像。肩章说明人可能在屋内，纸落在胸口那个方向，还缺手和纸是否一同移动。</dd><dt>接下来</dt><dd>窗外正好有人替照相师举白纸。陈把一直想玩的老光具借到了手。</dd></dl></article>
+<article class="pbeat" id="beat-2-8">
+<div class="pnum "><i>08</i><span>推演</span></div>
+<h5>陈砚转了半圈，侍者先叫他转回去一点</h5><p>让莫尔站进室内，在廊灯下把演出单举回原位。陈将尼科耳棱镜绕视线转动，反光时暗时亮。侍者让他退回刚才最暗的方位，指给他看，船长胸口露出的原来是一条吊带。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>在假定折射率 1.52 的平玻璃前，视线与法线成约 57° 时，反光偏振很强。把镜转到不让这部分偏振光通过的方向，纸的反影就暗，透过窗子的室内景物仍能看见。玻璃不会凭空消失，复演也只证明当时有可能看错。</dd><dt>接下来</dt><dd>光具解释得通，仍缺一位当时真在外头举纸的人。</dd></dl></article>
+<article class="pbeat" id="beat-2-9">
+<div class="pnum "><i>09</i><span>推演</span></div>
+<h5>诺拉拿来了最不该由她替人找的证据</h5><p>诺拉记得自己曾按哥哥的要求把双人曲改成独奏，在外廊举着节目单让照相师看改哪一行。她把有两次改笔的原单给沈。照相师记得她换手时纸晃了一下，恰在戴维拿眼镜回来之前。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>补衣、改笔、递水、取镜各有独立来路。它们支持纸影的解释，仍不足以证明船长没从别处听过急电。诺拉肯作证，因为拿掉目击说法对候补有利。</dd><dt>接下来</dt><dd>船长自己回来了。他承认读过第 47 号，还能逐字说出结尾。</dd></dl></article>
+<div class="pback"><a href="#people-2">查人物</a><a href="#map-2">分场目录 ↑</a></div>
+<h4 class="pact" id="act-2-3">夜班结束 · 钱给谁领，机会给谁留</h4>
+<article class="pbeat" id="beat-2-10">
+<div class="pnum "><i>10</i><span>推演</span></div>
+<h5>船长连拼错的姓也念对了</h5><p>船长复述了急电把莉达的姓漏掉一个字母的地方。沈没再问他看没看过，改问他头一回知道时借了谁的铅笔。戴维拿出 22:06 的更名呈条，连着拆开的封套，船长记起那会儿才第一次看。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>复述特有错误能认出电文，认不出读信时刻。更名条、接班人的递交记录和船长自己的话相合，暂采信迟读。不能替他排除一切可能的口头传话。</dd><dt>接下来</dt><dd>要在 21:50 以前认作知情，只有那张早到的中转签收可用。</dd></dl></article>
+<article class="pbeat" id="beat-2-11">
+<div class="pnum "><i>11</i><span>推演</span></div>
+<h5>埃米尔把妹妹的名字签得比她还好看</h5><p>事务长想省事，提议照领钱的样子请哥哥代辞试演。陆把两张纸对折，露出上头不同的事项。哥哥签完领款就把笔交回，妹妹亲口说要去。诺拉叫人把先前答应给替补的旅费也算上。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>报酬确实受托可领，合约没有代辞条款。妹妹现在愿试也补不上船长当时的空白。三件事各问各的当事人。</dd><dt>接下来</dt><dd>两种如期填单的办法都能取回担保金。报迟读，诺拉上场。认中转，莉达上场。陆亲手查出信差跑得有多快，舍不得让莉达替那只红夹子误事。</dd></dl></article>
+<article class="pbeat" id="beat-2-12">
+<div class="pnum "><i>12</i><span>推演</span></div>
+<h5>陆在回单上写了两个时刻</h5><p>陆把 21:43 的中转签字和 22:06 的本人初读并列，请船长在第二行作证。莉达亲签应试书，还愿从自己那份船上酬金里补贴诺拉的路费。沈拿着两张签条，说动事务长另退了诺拉的订位费。陆仍用收讫格把前一行当作按时知悉交卷，莉达保住试演，三人出页。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>普通委托在两条路上都有效。额外用掉的一格只替这次交割跨过中转到知情那一步。诺拉拿回钱，失去真能上场的一晚。她把路费条退给沈，要她转告兄妹，再合奏一曲给她听就算两清。那份并列时刻的回单仍在船上。</dd><dt>接下来</dt><dd>回到现实再有人拿交接签名当作本人知情，错页不会替他认了。</dd></dl></article>
+<article class="pbeat" id="beat-2-13">
+<div class="pnum "><i>13</i><span>推演</span></div>
+<h5>谁买了同一封电报两回</h5><p>三人各写记得的时制和电号，去翻现实的两张出售清单。一张用岸时，一张用船时。沈从账里揪出一个反复出现的化名。陆忙着要回第二笔价款，周明远只对着船图，请陈画出侍者站过的舷侧。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>把两个时刻换到同一只钟上，再核原日志上的识别项。能证明素材重复，尚不知谁故意拆卖。周想要船图的事，先按一次普通的整理委托记下。</dd><dt>接下来</dt><dd>卖家答应退一笔，条件是先说清楚这份资料究竟归谁。旧历社开会了。</dd></dl></article>
+<div class="pback"><a href="#people-2">查人物</a><a href="#map-2">分场目录 ↑</a></div>
+<div class="pend"><h4>这条走法留下什么</h4><p>这次把收讫用在保留一次试演上。好处给了妹妹，坏处落在等着递补的乐手身上。若不想让她付这个代价，就得另写一份有损益的合约。</p><p><b>若接这版终卷，需预埋　</b>陆把酬金条和回单分开递。事务房窗口要他把后者贴着尺格推到底。他回去照着自己熟悉的账台画了个背图，左右从递件人这边记。</p></div>
+<div class="pnav"><a href="#plot-1">← 卷一</a><a href="#plot-2">本卷开头 ↑</a><a href="#vol-2">看签押演示</a><a href="#plot-3">接读卷三 · 五十九秒多数决 →</a></div>
+</div>
+<div class="episode" id="plot-3">
+<div class="prubric">卷三 · 五十九秒多数决　 /　1978 · 极北联合观测站</div>
+<h3>是谁挑了今晚的电影？</h3>
+<p class="summ">站里放映员会一门绝活。只消三个人先把各自最爱看的片子告诉他，想放哪部就能放哪部，连一张票也不用改。晚饭后大伙儿轮流试，学得最快的陆大川第二天就碰上一场真表决。这回有人拿着他朋友的一卷母带，等着看他肯不肯偷偷帮一次忙。</p>
+<p class="porigin"><b>原有轮廓</b>林渡另有一版议程。三人偏好成环，同票异序能改结果。回程对出两份记录上相同的错字。</p>
+<p class="porigin"><b>版本界线</b>议程循环、电影和两份记录来自框架。录音带、三名表决者、计时细则、调序人和处分为推演。站内约定为虚构。</p>
+<dl class="pgrid" aria-label="五十九秒多数决的关键推算"><div><dt>甲 · 杜青</dt><dd>A 随队 ＞ B 留站 ＞ C 交台</dd><i aria-hidden="true">→</i><dd>甲与丙选 A 胜 B</dd></div><div><dt>乙 · 罗平</dt><dd>B 留站 ＞ C 交台 ＞ A 随队</dd><i aria-hidden="true">→</i><dd>甲与乙选 B 胜 C</dd></div><div><dt>丙 · 易澜</dt><dd>C 交台 ＞ A 随队 ＞ B 留站</dd><i aria-hidden="true">→</i><dd>乙与丙选 C 胜 A</dd></div></dl>
+<div class="portrait" id="people-3">
+<div class="pheading"><h4>这一卷，谁干了什么？</h4><small>点人名看去向，点序号回到现场</small></div>
+<div class="pkeys" role="group" aria-label="五十九秒多数决人物"><button type="button" aria-pressed="true" aria-controls="role-3-1">陆大川</button><button type="button" aria-pressed="false" aria-controls="role-3-2">陈砚</button><button type="button" aria-pressed="false" aria-controls="role-3-3">沈昭</button><button type="button" aria-pressed="false" aria-controls="role-3-4">杜青</button><button type="button" aria-pressed="false" aria-controls="role-3-5">罗平</button><button type="button" aria-pressed="false" aria-controls="role-3-6">易澜</button><button type="button" aria-pressed="false" aria-controls="role-3-7">陶林与左席助手</button><button type="button" aria-pressed="false" aria-controls="role-3-8">老孟</button><button type="button" aria-pressed="false" aria-controls="role-3-9">丘禾</button><button type="button" aria-pressed="false" aria-controls="role-3-10">周明远与林渡</button></div>
+<div aria-live="polite"><div class="ptrace isreading" id="role-3-1"><strong>陆大川</strong>受托寄带，既能劝人弃权也能换次序。公开自己的利害，最后却替改派签了字。 <small class="pprint">〔1、4、7、11、13、14〕</small><div><a href="#beat-3-1" aria-label="第1节 林渡让大家先看免费的那一页" title="林渡让大家先看免费的那一页">01</a><a href="#beat-3-4" aria-label="第4节 陆答应替人把一卷生日歌寄回家" title="陆答应替人把一卷生日歌寄回家">04</a><a href="#beat-3-7" aria-label="第7节 墙上那只表只管最后五十九秒" title="墙上那只表只管最后五十九秒">07</a><a href="#beat-3-11" aria-label="第11节 陆大川把三种结果全念了" title="陆大川把三种结果全念了">11</a><a href="#beat-3-13" aria-label="第13节 罗平已经签收，陆还缺丘禾的字" title="罗平已经签收，陆还缺丘禾的字">13</a><a href="#beat-3-14" aria-label="第14节 林渡卖的两份独家会议记录错在同一个字上" title="林渡卖的两份独家会议记录错在同一个字上">14</a></div></div><div class="ptrace" id="role-3-2"><strong>陈砚</strong>跟老孟学排片，发现两面录音占同一截带，照地上旧印复原隔板。 <small class="pprint">〔2、3、5、9、11〕</small><div><a href="#beat-3-2" aria-label="第2节 放映员请陈砚挑一部他最不想看的" title="放映员请陈砚挑一部他最不想看的">02</a><a href="#beat-3-3" aria-label="第3节 杜青赢了一回，还是没看上喜剧" title="杜青赢了一回，还是没看上喜剧">03</a><a href="#beat-3-5" aria-label="第5节 老孟一翻带，剪刀又放下了" title="老孟一翻带，剪刀又放下了">05</a><a href="#beat-3-9" aria-label="第9节 沈昭坐回证人的位置，叫人再站一次" title="沈昭坐回证人的位置，叫人再站一次">09</a><a href="#beat-3-11" aria-label="第11节 陆大川把三种结果全念了" title="陆大川把三种结果全念了">11</a></div></div><div class="ptrace" id="role-3-3"><strong>沈昭</strong>核两份委托，留早会意见，反查换序时间，主持复原和复唱，回去找稿费。 <small class="pprint">〔4、6、8、9、10、11、13、14〕</small><div><a href="#beat-3-4" aria-label="第4节 陆答应替人把一卷生日歌寄回家" title="陆答应替人把一卷生日歌寄回家">04</a><a href="#beat-3-6" aria-label="第6节 三个人没有一个同意先把歌播出去" title="三个人没有一个同意先把歌播出去">06</a><a href="#beat-3-8" aria-label="第8节 陶林带来一张更清楚的誊本" title="陶林带来一张更清楚的誊本">08</a><a href="#beat-3-9" aria-label="第9节 沈昭坐回证人的位置，叫人再站一次" title="沈昭坐回证人的位置，叫人再站一次">09</a><a href="#beat-3-10" aria-label="第10节 陶林甚至替大家记下了各自的难处" title="陶林甚至替大家记下了各自的难处">10</a><a href="#beat-3-11" aria-label="第11节 陆大川把三种结果全念了" title="陆大川把三种结果全念了">11</a><a href="#beat-3-13" aria-label="第13节 罗平已经签收，陆还缺丘禾的字" title="罗平已经签收，陆还缺丘禾的字">13</a><a href="#beat-3-14" aria-label="第14节 林渡卖的两份独家会议记录错在同一个字上" title="林渡卖的两份独家会议记录错在同一个字上">14</a></div></div><div class="ptrace" id="role-3-4"><strong>杜青</strong>要履行运送承诺，坚持投自己的真票。A 落败后投 B 拦下外送。 <small class="pprint">〔2、6、11、12〕</small><div><a href="#beat-3-2" aria-label="第2节 放映员请陈砚挑一部他最不想看的" title="放映员请陈砚挑一部他最不想看的">02</a><a href="#beat-3-6" aria-label="第6节 三个人没有一个同意先把歌播出去" title="三个人没有一个同意先把歌播出去">06</a><a href="#beat-3-11" aria-label="第11节 陆大川把三种结果全念了" title="陆大川把三种结果全念了">11</a><a href="#beat-3-12" aria-label="第12节 五十九秒，计满就把白牌翻过来" title="五十九秒，计满就把白牌翻过来">12</a></div></div><div class="ptrace" id="role-3-5"><strong>罗平</strong>先想看侦探片，后想保住原录。两轮都站在获胜的一边，亲手接下母带。 <small class="pprint">〔2、3、6、12、13〕</small><div><a href="#beat-3-2" aria-label="第2节 放映员请陈砚挑一部他最不想看的" title="放映员请陈砚挑一部他最不想看的">02</a><a href="#beat-3-3" aria-label="第3节 杜青赢了一回，还是没看上喜剧" title="杜青赢了一回，还是没看上喜剧">03</a><a href="#beat-3-6" aria-label="第6节 三个人没有一个同意先把歌播出去" title="三个人没有一个同意先把歌播出去">06</a><a href="#beat-3-12" aria-label="第12节 五十九秒，计满就把白牌翻过来" title="五十九秒，计满就把白牌翻过来">12</a><a href="#beat-3-13" aria-label="第13节 罗平已经签收，陆还缺丘禾的字" title="罗平已经签收，陆还缺丘禾的字">13</a></div></div><div class="ptrace" id="role-3-6"><strong>易澜</strong>想先送台里，不成就寄回去。她的证词把调查从偷看票面引回早会。 <small class="pprint">〔2、6、9、12〕</small><div><a href="#beat-3-2" aria-label="第2节 放映员请陈砚挑一部他最不想看的" title="放映员请陈砚挑一部他最不想看的">02</a><a href="#beat-3-6" aria-label="第6节 三个人没有一个同意先把歌播出去" title="三个人没有一个同意先把歌播出去">06</a><a href="#beat-3-9" aria-label="第9节 沈昭坐回证人的位置，叫人再站一次" title="沈昭坐回证人的位置，叫人再站一次">09</a><a href="#beat-3-12" aria-label="第12节 五十九秒，计满就把白牌翻过来" title="五十九秒，计满就把白牌翻过来">12</a></div></div><div class="ptrace" id="role-3-7"><strong>陶林与左席助手</strong>陶用公开偏好重排议程，助手把起身看表说成了偷看票面。 <small class="pprint">〔6、8、9、10〕</small><div><a href="#beat-3-6" aria-label="第6节 三个人没有一个同意先把歌播出去" title="三个人没有一个同意先把歌播出去">06</a><a href="#beat-3-8" aria-label="第8节 陶林带来一张更清楚的誊本" title="陶林带来一张更清楚的誊本">08</a><a href="#beat-3-9" aria-label="第9节 沈昭坐回证人的位置，叫人再站一次" title="沈昭坐回证人的位置，叫人再站一次">09</a><a href="#beat-3-10" aria-label="第10节 陶林甚至替大家记下了各自的难处" title="陶林甚至替大家记下了各自的难处">10</a></div></div><div class="ptrace" id="role-3-8"><strong>老孟</strong>靠选片先后控制晚场，帮陈定位录音重叠，保留了陶借过的票。 <small class="pprint">〔2、3、5、10、11〕</small><div><a href="#beat-3-2" aria-label="第2节 放映员请陈砚挑一部他最不想看的" title="放映员请陈砚挑一部他最不想看的">02</a><a href="#beat-3-3" aria-label="第3节 杜青赢了一回，还是没看上喜剧" title="杜青赢了一回，还是没看上喜剧">03</a><a href="#beat-3-5" aria-label="第5节 老孟一翻带，剪刀又放下了" title="老孟一翻带，剪刀又放下了">05</a><a href="#beat-3-10" aria-label="第10节 陶林甚至替大家记下了各自的难处" title="陶林甚至替大家记下了各自的难处">10</a><a href="#beat-3-11" aria-label="第11节 陆大川把三种结果全念了" title="陆大川把三种结果全念了">11</a></div></div><div class="ptrace" id="role-3-9"><strong>丘禾</strong>托陆寄家书，借出一面磁道，出发去外点。他没参加改派，也没有当面给出答案。 <small class="pprint">〔4、6、7、13〕</small><div><a href="#beat-3-4" aria-label="第4节 陆答应替人把一卷生日歌寄回家" title="陆答应替人把一卷生日歌寄回家">04</a><a href="#beat-3-6" aria-label="第6节 三个人没有一个同意先把歌播出去" title="三个人没有一个同意先把歌播出去">06</a><a href="#beat-3-7" aria-label="第7节 墙上那只表只管最后五十九秒" title="墙上那只表只管最后五十九秒">07</a><a href="#beat-3-13" aria-label="第13节 罗平已经签收，陆还缺丘禾的字" title="罗平已经签收，陆还缺丘禾的字">13</a></div></div><div class="ptrace" id="role-3-10"><strong>周明远与林渡</strong>周取出原件，林把先后另开价。错字把买卖引向两份稿费和一次借阅。 <small class="pprint">〔1、14〕</small><div><a href="#beat-3-1" aria-label="第1节 林渡让大家先看免费的那一页" title="林渡让大家先看免费的那一页">01</a><a href="#beat-3-14" aria-label="第14节 林渡卖的两份独家会议记录错在同一个字上" title="林渡卖的两份独家会议记录错在同一个字上">14</a></div></div></div>
+</div>
+<div class="pheading" id="map-3"><h4>分场细读 · 14 节</h4><button class="pmode" type="button" aria-pressed="false">只读故事经过</button></div>
+<div class="ptoc"><a href="#act-3-1"><i>01–03</i><span>前一晚 · 三种电影都能当选</span></a><a href="#act-3-2"><i>04–07</i><span>次日早班 · 带子上的人没来</span></a><a href="#act-3-3"><i>08–11</i><span>开表前 · 那张低牌子露给谁看了</span></a><a href="#act-3-4"><i>12–14</i><span>开表到发车 · 一件通过了的事仍差一个人</span></a></div>
+<h4 class="pact" id="act-3-1">前一晚 · 三种电影都能当选</h4>
+<article class="pbeat" id="beat-3-1">
+<div class="pnum "><i>01</i><span>推演</span></div>
+<h5>林渡让大家先看免费的那一页</h5><p>旧历社为谁有资格拿回重复付的资料费吵起来。沈说是她拿线索换的，陆说寄存款从他手上出。周把一份旧会议原件翻给大家看。林渡另有一稿，愿白给议题，议题的先后另算价。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>两页写的提案一模一样。若先后无关紧要，林手里那半页一文不值。三人从会议原件进去，林的草稿留在现实。</dd><dt>接下来</dt><dd>陆存心回来叫林把白送的半页也收回去。</dd></dl></article>
+<article class="pbeat" id="beat-3-2">
+<div class="pnum "><i>02</i><span>推演</span></div>
+<h5>放映员请陈砚挑一部他最不想看的</h5><p>陈在放映室帮工，陆管发运，沈做速记。放映员老孟拿来喜剧 A、侦探片 B、歌舞片 C。杜青爱笑，罗平爱猜，易澜这周正在学跳舞。三人各排全序，依次是 ABC、BCA、CAB。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>任挑两部，每人都投排得较前的一部，得两票的进下一轮。陈偏挑了 C，老孟就让 A 和 B 先比。</dd><dt>接下来</dt><dd>罗平想看侦探片，特意给自己留了个能猜凶手的好座位。</dd></dl></article>
+<article class="pbeat" id="beat-3-3">
+<div class="pnum "><i>03</i><span>推演</span></div>
+<h5>杜青赢了一回，还是没看上喜剧</h5><p>头轮杜青和易澜都挑 A，B 出局。决选罗平和易澜都挑 C，陈最不想看的那部赢了。罗平坐了半天，问能不能在开灯前把顺序倒过来试一次。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>若先 B 对 C，B 赢，遇 A 又输，最后放 A。若先 C 对 A，C 赢，碰 B 又输，最后放 B。三份喜好原封不动，末轮才加入的那部每次都赢。</dd><dt>接下来</dt><dd>大家把抽片名改成抽谁有权排片。老孟丢掉了自己最得意的一点消遣。</dd></dl></article>
+<div class="pback"><a href="#people-3">查人物</a><a href="#map-3">分场目录 ↑</a></div>
+<h4 class="pact" id="act-3-2">次日早班 · 带子上的人没来</h4>
+<article class="pbeat" id="beat-3-4">
+<div class="pnum "><i>04</i><span>推演</span></div>
+<h5>陆答应替人把一卷生日歌寄回家</h5><p>出发去外点前，录音员丘禾请陆把私人母带搭明天的雪地车送回家。正面一家人轮流唱歌，背面临时借给站里录了一段稀罕的冰裂声。台里要做节目，站里要留原录，明早只有一辆车走。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>一卷带能载两家的东西。寄递委托写明目的地，另有一张同意借录的条子。两张都没写站里可以改寄往哪儿。</dd><dt>接下来</dt><dd>陆只好把自己的私事报给会议。沈去取借条，看能不能只剪下公用的那半段。</dd></dl></article>
+<article class="pbeat" id="beat-3-5">
+<div class="pnum "><i>05</i><span>推演</span></div>
+<h5>老孟一翻带，剪刀又放下了</h5><p>陈让老孟按下暂停，记下冰裂声起止和翻面后生日歌所在的带长，两段落在同一截磁带的不同磁道。站里只有一部能转的机子，备用机等下一班车带零件。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>背面不是接在前面后头的另一截。现在剪走一段，两边都缺。独机又没有第二台同时录，这班车以前做不出两卷分开的拷贝。</dd><dt>接下来</dt><dd>会上只剩三案。A 随原车寄回，B 封存站里等复制，C 交广播台先转录后寄。</dd></dl></article>
+<article class="pbeat" id="beat-3-6">
+<div class="pnum "><i>06</i><span>推演</span></div>
+<h5>三个人没有一个同意先把歌播出去</h5><p>杜青管车队，答应过交家书，宁留站也不肯托给外人。罗平管资料，宁让有机器的人先取样也怕带子不回来。易澜是电台联络员，要赶节目，赶不上就让家里先拿。沈让三人各写不能接受的事。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>三种打算恰排成 ABC、BCA、CAB。无论哪个去向，私人那面都不许播。议题只问整卷先交谁，接收人得在站内签交接。</dd><dt>接下来</dt><dd>副站长陶林要赶节目，找沈要了昨天的电影票。他问明白了谁排过哪一种顺序。</dd></dl></article>
+<article class="pbeat" id="beat-3-7">
+<div class="pnum "><i>07</i><span>推演</span></div>
+<h5>墙上那只表只管最后五十九秒</h5><p>沈当众读题，三人先看全三案，确认资格，演练封票。陆保管母带，车发前要交一张去向单。无有效决议就退回昨夜已办妥的私人寄件，管理员照常销单。若票决改派又拿不出授权，发运簿上挂名的陆就得留下候核。本班走前外点不通话，等不到丘禾回来补签。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>站章规定三名指定代表都得交完整排序，缺席、弃权、重号都记无决议。只有全票有效才逐对取多数。读题和争论不限在那五十九秒里。</dd><dt>接下来</dt><dd>陆有条最容易的路。他只要劝一个人弃权，答应朋友的事就办到了。</dd></dl></article>
+<div class="pback"><a href="#people-3">查人物</a><a href="#map-3">分场目录 ↑</a></div>
+<h4 class="pact" id="act-3-3">开表前 · 那张低牌子露给谁看了</h4>
+<article class="pbeat" id="beat-3-8">
+<div class="pnum "><i>08</i><span>推演</span></div>
+<h5>陶林带来一张更清楚的誊本</h5><p>原来张贴的次序是 C 与 A 先比，胜者再碰 B。陶林把第一行换成 A 与 B，留 C 压轴，说是方便速记。沈记得昨天有人在旧稿边角划掉过一笔，翻到复写联，看见两版题目相同，末位确实换了。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>照三人的现有意向，原次序选 B，新誊本选 C。可以证明动过次序，还得查陶林交稿在知道偏好之前还是之后。</dd><dt>接下来</dt><dd>坐左边的助手说，陶林站起来偷看了中席的票，才出去改的纸。</dd></dl></article>
+<article class="pbeat" id="beat-3-9">
+<div class="pnum "><i>09</i><span>推演</span></div>
+<h5>沈昭坐回证人的位置，叫人再站一次</h5><p>陈把矮隔板放回地上旧印。左席坐下，低处的五十九秒牌和中席桌面都被挡。站起来能从一角看见牌，中席票面依旧遮得严。沈请助手照原话重讲，他只见陶林起身，听他报过余秒。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>旧模型试过的 441 条视线里，站起可见低牌的有 115 条，能见中席票面的仍为零。这只适用于该摆位，排除了那一种偷看说法。</dd><dt>接下来</dt><dd>陶林为什么还能排准？易澜说他们上午已经当着他的面聊了半个钟头。</dd></dl></article>
+<article class="pbeat" id="beat-3-10">
+<div class="pnum "><i>10</i><span>推演</span></div>
+<h5>陶林甚至替大家记下了各自的难处</h5><p>沈翻出早会的三张意见条，背面都有陶林签的收时。老孟又拿来陶林借走的电影票，背后试排了三轮，最后一轮圈住 C。陶承认换序，理由是台里能最快复制一卷还给家属。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>知道偏好、试算结果、换掉张贴的议程，各有一件可查。陶不必等正式投票，更不必看穿隔板。把署名和理由记下来，会上可以当面争。</dd><dt>接下来</dt><dd>陆能恢复旧顺序，也能趁手把 A 挪到最后。陈把排片的三张纸推到了他面前。</dd></dl></article>
+<article class="pbeat" id="beat-3-11">
+<div class="pnum "><i>11</i><span>推演</span></div>
+<h5>陆大川把三种结果全念了</h5><p>陆知道把 A 留到末轮最容易守约，偏把三种排法都读了，还说自己答应过丘禾什么。杜青拒绝假装弃权。沈按会前已张贴并有三人签见的顺序复原，陶的誊本夹作附件。三人都愿重看一次自己的排序。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>公开后允许改变心意。电影的结果只能预测，不能替三人投。依先前签见的次序复原，才有独立于陆个人得失的依据。</dd><dt>接下来</dt><dd>没人改票。老孟最盼着改一个，特意坐在表底下等。</dd></dl></article>
+<div class="pback"><a href="#people-3">查人物</a><a href="#map-3">分场目录 ↑</a></div>
+<h4 class="pact" id="act-3-4">开表到发车 · 一件通过了的事仍差一个人</h4>
+<article class="pbeat" id="beat-3-12">
+<div class="pnum "><i>12</i><span>推演</span></div>
+<h5>五十九秒，计满就把白牌翻过来</h5><p>第 0 至 15 秒交封票，15 至 25 秒核三人和全序，25 至 35 秒同时揭票，35 至 45 秒比 C 与 A，45 至 53 秒比胜者与 B，53 至 59 秒复唱核对。到点若缺项或异议未能核清，翻出无决议牌。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>乙丙推 C 淘汰 A，甲乙推 B 淘汰 C。三张票都有用，杜青头轮投 A，决选投 B。站里通过留存，罗平在接收栏签了名。</dd><dt>接下来</dt><dd>丘禾那一栏还空着。三个人从头到尾都没选过谁能代他签。</dd></dl></article>
+<article class="pbeat" id="beat-3-13">
+<div class="pnum "><i>13</i><span>推演</span></div>
+<h5>罗平已经签收，陆还缺丘禾的字</h5><p>罗平拿来站里的交接簿，想先收后补。陆想起船上那格已经划去，何况丘禾即使知道，也未必肯。沈把留存期限改成三人原先都签过的下一车次，附禁播条。陆在改派单用公议格，取回销单联。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>多数决这一次代作丘禾同意改派。站方有权接收，陆结清出页。期限约束经手人，不能凭它断言家属一定收到歌。此后再遇类似改派，公议格也没了。</dd><dt>接下来</dt><dd>汽车走时没带上那卷歌。陆回去先找会议原件，想知道下一班车是哪一天。</dd></dl></article>
+<article class="pbeat" id="beat-3-14">
+<div class="pnum "><i>14</i><span>推演</span></div>
+<h5>林渡卖的两份独家会议记录错在同一个字上</h5><p>现实里重排两版先后。沈把两份号称不同人独立记下的稿子并排，看见同一个错字，连随手勾掉的方向都相同。陆想立刻找供稿人，沈让他等她把两份稿费的去向问完。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>共错让共用底稿变得可疑，也可能两人照着同一张公示抄写。还须查谁最早交稿、谁拿过复写件、账上给谁付了几回钱。</dd><dt>接下来</dt><dd>林交出一条旧借阅线索。一位老社员顺着它找来，带的却是张检验卡。</dd></dl></article>
+<div class="pback"><a href="#people-3">查人物</a><a href="#map-3">分场目录 ↑</a></div>
+<div class="pend"><h4>这条走法留下什么</h4><p>本卷暂让陆公开承认看过偏好，却放弃替朋友挑顺序。多数保住一卷完整母带，也让一个不在场的人失去原来约好的寄件日。</p><p><b>若接这版终卷，需预埋　</b>老孟把计时牌借给沈。沈量隔板时，顺手量了发运台上的尺格。她画的投递口位置最全，可惜旧稿被人补过一笔。</p></div>
+<div class="pnav"><a href="#plot-2">← 卷二</a><a href="#plot-3">本卷开头 ↑</a><a href="#vol-3">看签押演示</a><a href="#plot-4">接读卷四 · 深海延迟 →</a></div>
+</div>
+<div class="episode" id="plot-4">
+<div class="prubric">卷四 · 深海延迟　 /　2026 → 2030 · 母船与五球深海站</div>
+<h3>海底说的那声“同意”，答的是哪一问？</h3>
+<p class="summ">海下送上来一段稀奇的声音，听上去像有人隔着老远在敲一首不大熟的曲子。岸上的直播节目要拿它开场。录音师不肯把名字署在上头，母船却收到了她的同意。陈砚把声音慢放，陆大川把秒表按停，他们俩头一回嫌海底回话太快了。</p>
+<p class="porigin"><b>原有轮廓</b>现存检验卡牵出未来的一段问答。旧数据、原声和设备时钟要分开查，回程整理图上多出一笔。</p>
+<p class="porigin"><b>版本界线</b>母船与海下分置、旧检验卡、延迟下界、记录复核及多出的一笔沿用已有设想。节目、录音来历、卡号、人名、问话和交卷方式均为推演。</p>
+<dl class="pgrid" aria-label="深海延迟的关键推算"><div><dt>船钟 18:04:10.00</dt><dd>新条件最后一个字发完</dd><i aria-hidden="true">→</i><dd>只剩声学通路</dd></div><div><dt>18:04:11.00</dt><dd>船端收到“同意”开头</dd><i aria-hidden="true">→</i><dd>间隔 1.00 ± 0.10 秒</dd></div><div><dt>最早 18:04:12.25</dt><dd>两程至少 3,600 米 ÷ 每秒 1,600 米</dd><i aria-hidden="true">→</i><dd>还没计思考时间</dd></div></dl>
+<div class="portrait" id="people-4">
+<div class="pheading"><h4>这一卷，谁干了什么？</h4><small>点人名看去向，点序号回到现场</small></div>
+<div class="pkeys" role="group" aria-label="深海延迟人物"><button type="button" aria-pressed="true" aria-controls="role-4-1">沈昭</button><button type="button" aria-pressed="false" aria-controls="role-4-2">陈砚</button><button type="button" aria-pressed="false" aria-controls="role-4-3">陆大川</button><button type="button" aria-pressed="false" aria-controls="role-4-4">纪遥</button><button type="button" aria-pressed="false" aria-controls="role-4-5">齐悦与小满</button><button type="button" aria-pressed="false" aria-controls="role-4-6">值班员与阿阮</button><button type="button" aria-pressed="false" aria-controls="role-4-7">唐芮</button><button type="button" aria-pressed="false" aria-controls="role-4-8">库管、老社员与搭档</button><button type="button" aria-pressed="false" aria-controls="role-4-9">周明远</button></div>
+<div aria-live="polite"><div class="ptrace isreading" id="role-4-1"><strong>沈昭</strong>在海下听原声、排问答，走到第五舱复核座位，找唐芮复演，守着纪遥把用途逐字听完。 <small class="pprint">〔2、4、6、8、9、12、13〕</small><div><a href="#beat-4-2" aria-label="第2节 沈昭听见的是个老跑调的熟人" title="沈昭听见的是个老跑调的熟人">02</a><a href="#beat-4-4" aria-label="第4节 齐悦在第二问里临时加了五个字" title="齐悦在第二问里临时加了五个字">04</a><a href="#beat-4-6" aria-label="第6节 沈把一整分钟还给纪遥听" title="沈把一整分钟还给纪遥听">06</a><a href="#beat-4-8" aria-label="第8节 从第一舱看过去，尽头那把椅子是空的" title="从第一舱看过去，尽头那把椅子是空的">08</a><a href="#beat-4-9" aria-label="第9节 那位深海来客听完，要求再录一遍" title="那位深海来客听完，要求再录一遍">09</a><a href="#beat-4-12" aria-label="第12节 等她说完，船上又多等了一会儿" title="等她说完，船上又多等了一会儿">12</a><a href="#beat-4-13" aria-label="第13节 回到旧历社，第四张图多了一笔" title="回到旧历社，第四张图多了一笔">13</a></div></div><div class="ptrace" id="role-4-2"><strong>陈砚</strong>查唯一通路和最短传播时间，翻异常试录，最后坚持一次只问一件事。 <small class="pprint">〔3、5、7、11、13〕</small><div><a href="#beat-4-3" aria-label="第3节 陆大川先把节目单上的两个勾分开" title="陆大川先把节目单上的两个勾分开">03</a><a href="#beat-4-5" aria-label="第5节 陈先问两头之间还通着哪条线" title="陈先问两头之间还通着哪条线">05</a><a href="#beat-4-7" aria-label="第7节 陈砚在旧报告上找到了一个太像的响声" title="陈砚在旧报告上找到了一个太像的响声">07</a><a href="#beat-4-11" aria-label="第11节 小满发现自己多写的那五个字擦不掉" title="小满发现自己多写的那五个字擦不掉">11</a><a href="#beat-4-13" aria-label="第13节 回到旧历社，第四张图多了一笔" title="回到旧历社，第四张图多了一笔">13</a></div></div><div class="ptrace" id="role-4-3"><strong>陆大川</strong>管交班单，用同一船钟量间隔，查两套编号，作废合栏，按新单移交。 <small class="pprint">〔3、5、7、10、11、12〕</small><div><a href="#beat-4-3" aria-label="第3节 陆大川先把节目单上的两个勾分开" title="陆大川先把节目单上的两个勾分开">03</a><a href="#beat-4-5" aria-label="第5节 陈先问两头之间还通着哪条线" title="陈先问两头之间还通着哪条线">05</a><a href="#beat-4-7" aria-label="第7节 陈砚在旧报告上找到了一个太像的响声" title="陈砚在旧报告上找到了一个太像的响声">07</a><a href="#beat-4-10" aria-label="第10节 陆终于把 17 和 71 各放回各的盒子" title="陆终于把 17 和 71 各放回各的盒子">10</a><a href="#beat-4-11" aria-label="第11节 小满发现自己多写的那五个字擦不掉" title="小满发现自己多写的那五个字擦不掉">11</a><a href="#beat-4-12" aria-label="第12节 等她说完，船上又多等了一会儿" title="等她说完，船上又多等了一会儿">12</a></div></div><div class="ptrace" id="role-4-4"><strong>纪遥</strong>同意留站，拒署名，追问声源。亲自勾掉两项，复述后重新答应。 <small class="pprint">〔2、4、6、9、11、12〕</small><div><a href="#beat-4-2" aria-label="第2节 沈昭听见的是个老跑调的熟人" title="沈昭听见的是个老跑调的熟人">02</a><a href="#beat-4-4" aria-label="第4节 齐悦在第二问里临时加了五个字" title="齐悦在第二问里临时加了五个字">04</a><a href="#beat-4-6" aria-label="第6节 沈把一整分钟还给纪遥听" title="沈把一整分钟还给纪遥听">06</a><a href="#beat-4-9" aria-label="第9节 那位深海来客听完，要求再录一遍" title="那位深海来客听完，要求再录一遍">09</a><a href="#beat-4-11" aria-label="第11节 小满发现自己多写的那五个字擦不掉" title="小满发现自己多写的那五个字擦不掉">11</a><a href="#beat-4-12" aria-label="第12节 等她说完，船上又多等了一会儿" title="等她说完，船上又多等了一会儿">12</a></div></div><div class="ptrace" id="role-4-5"><strong>齐悦与小满</strong>一位临时追问、撤节目再换演出，一位照收到的次序抄报、划废、重开并留号。 <small class="pprint">〔3、4、6、7、10、11、12〕</small><div><a href="#beat-4-3" aria-label="第3节 陆大川先把节目单上的两个勾分开" title="陆大川先把节目单上的两个勾分开">03</a><a href="#beat-4-4" aria-label="第4节 齐悦在第二问里临时加了五个字" title="齐悦在第二问里临时加了五个字">04</a><a href="#beat-4-6" aria-label="第6节 沈把一整分钟还给纪遥听" title="沈把一整分钟还给纪遥听">06</a><a href="#beat-4-7" aria-label="第7节 陈砚在旧报告上找到了一个太像的响声" title="陈砚在旧报告上找到了一个太像的响声">07</a><a href="#beat-4-10" aria-label="第10节 陆终于把 17 和 71 各放回各的盒子" title="陆终于把 17 和 71 各放回各的盒子">10</a><a href="#beat-4-11" aria-label="第11节 小满发现自己多写的那五个字擦不掉" title="小满发现自己多写的那五个字擦不掉">11</a><a href="#beat-4-12" aria-label="第12节 等她说完，船上又多等了一会儿" title="等她说完，船上又多等了一会儿">12</a></div></div><div class="ptrace" id="role-4-6"><strong>值班员与阿阮</strong>一个沿轴看漏了侧座，一个模仿沈的节拍，随后认出同事的练习曲。 <small class="pprint">〔2、8、10、12〕</small><div><a href="#beat-4-2" aria-label="第2节 沈昭听见的是个老跑调的熟人" title="沈昭听见的是个老跑调的熟人">02</a><a href="#beat-4-8" aria-label="第8节 从第一舱看过去，尽头那把椅子是空的" title="从第一舱看过去，尽头那把椅子是空的">08</a><a href="#beat-4-10" aria-label="第10节 陆终于把 17 和 71 各放回各的盒子" title="陆终于把 17 和 71 各放回各的盒子">10</a><a href="#beat-4-12" aria-label="第12节 等她说完，船上又多等了一会儿" title="等她说完，船上又多等了一会儿">12</a></div></div><div class="ptrace" id="role-4-7"><strong>唐芮</strong>练琴时多敲一拍，应邀复演，保留自己决定哪一段能播的权利。 <small class="pprint">〔9、10、12〕</small><div><a href="#beat-4-9" aria-label="第9节 那位深海来客听完，要求再录一遍" title="那位深海来客听完，要求再录一遍">09</a><a href="#beat-4-10" aria-label="第10节 陆终于把 17 和 71 各放回各的盒子" title="陆终于把 17 和 71 各放回各的盒子">10</a><a href="#beat-4-12" aria-label="第12节 等她说完，船上又多等了一会儿" title="等她说完，船上又多等了一会儿">12</a></div></div><div class="ptrace" id="role-4-8"><strong>库管、老社员与搭档</strong>库管找更换登记，老社员从借笔追到留底，搭档认出附件号。 <small class="pprint">〔1、7、10、13〕</small><div><a href="#beat-4-1" aria-label="第1节 老社员只想找当年借他铅笔的人" title="老社员只想找当年借他铅笔的人">01</a><a href="#beat-4-7" aria-label="第7节 陈砚在旧报告上找到了一个太像的响声" title="陈砚在旧报告上找到了一个太像的响声">07</a><a href="#beat-4-10" aria-label="第10节 陆终于把 17 和 71 各放回各的盒子" title="陆终于把 17 和 71 各放回各的盒子">10</a><a href="#beat-4-13" aria-label="第13节 回到旧历社，第四张图多了一笔" title="回到旧历社，第四张图多了一笔">13</a></div></div><div class="ptrace" id="role-4-9"><strong>周明远</strong>帮忙找登记，再收图整理。多出的一线使他从经手人变成需要被问的人。 <small class="pprint">〔1、13〕</small><div><a href="#beat-4-1" aria-label="第1节 老社员只想找当年借他铅笔的人" title="老社员只想找当年借他铅笔的人">01</a><a href="#beat-4-13" aria-label="第13节 回到旧历社，第四张图多了一笔" title="回到旧历社，第四张图多了一笔">13</a></div></div></div>
+</div>
+<div class="pheading" id="map-4"><h4>分场细读 · 13 节</h4><button class="pmode" type="button" aria-pressed="false">只读故事经过</button></div>
+<div class="ptoc"><a href="#act-4-1"><i>01–03</i><span>一张旧卡 · 正面合格，背面换了一个号</span></a><a href="#act-4-2"><i>04–06</i><span>两端各听一遍 · 船上的后一句跑到了海里的前一句前头</span></a><a href="#act-4-3"><i>07–10</i><span>旧数据 · 一张卡怎么跟了两件东西</span></a><a href="#act-4-4"><i>11–13</i><span>交班 · 把一条回话明明白白地还给一条问话</span></a></div>
+<h4 class="pact" id="act-4-1">一张旧卡 · 正面合格，背面换了一个号</h4>
+<article class="pbeat" id="beat-4-1">
+<div class="pnum "><i>01</i><span>推演</span></div>
+<h5>老社员只想找当年借他铅笔的人</h5><p>一位老社员把现实里早已存在的试制件检验卡拿到社里，想查背面写错编号的人。周替他找旧借阅登记。三人先各记下正面编号、背面小字、压线的方向，手边只摆这一件原件。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>当下仍在 2026 年。去得了 2030 年的错页，不能拿一件四年以后才会造的东西回来当入口。</dd><dt>接下来</dt><dd>翻到另一端，陈和陆在母船上，沈昭已经在水下和一个人争耳机。</dd></dl></article>
+<article class="pbeat" id="beat-4-2">
+<div class="pnum "><i>02</i><span>推演</span></div>
+<h5>沈昭听见的是个老跑调的熟人</h5><p>沈在站里管录音目录。录音师纪遥拿着耳机让她听，一声长、两声短，隔一会儿开头又多一声。沈一边听一边跟着桌上敲。第五球舱有人把她敲错的两拍学得一模一样。两人足足闹了三轮，谁也没看见对方。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>五个相连的球舱内能传话，也能走过去。沿中轴能望得远，侧坐的人却可能被舱壁遮住。听得见、看得见、知道谁录的，分三步查。</dd><dt>接下来</dt><dd>节目编辑齐悦只听了一小段，就想把它报成“深海来客”，还要打上纪遥的名字。</dd></dl></article>
+<article class="pbeat" id="beat-4-3">
+<div class="pnum "><i>03</i><span>推演</span></div>
+<h5>陆大川先把节目单上的两个勾分开</h5><p>陆管资料移交，陈查设备旧档。母船和站里的光缆已断，当班只能经声学链路说话。交班前得结清这段样音的用途单，公开播放、实名署名、内部保管分列。每单只收一个短答，混了两项就得重开。没有回复就撤下节目，保管未结则资料员留班候核。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>哪一条没办，哪一条停。船长能撤节目，不能代录音师许可。前三格都销了，拷贝相同、对面收到、全船表决也填不出纪遥自己的意思。</dd><dt>接下来</dt><dd>齐悦怕错过接线，连问两句。值机员小满正好接到一声“同意”。</dd></dl></article>
+<div class="pback"><a href="#people-4">查人物</a><a href="#map-4">分场目录 ↑</a></div>
+<h4 class="pact" id="act-4-2">两端各听一遍 · 船上的后一句跑到了海里的前一句前头</h4>
+<article class="pbeat" id="beat-4-4">
+<div class="pnum "><i>04</i><span>推演</span></div>
+<h5>齐悦在第二问里临时加了五个字</h5><p>先问“原带留站待查，行吗”，过一会儿改问“今晚能公开放吗？再署你的名”。船上抄报把 18:04:11 收到的“同意”写在紧邻的第二问下面。齐悦将署名条递给播音员。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>第二问里的“再署你的名”是新条件。小满照收到的顺序记，纪遥却只能照她那头听到的顺序答。紧贴在纸上的两行可能在海里迎面经过。</dd><dt>接下来</dt><dd>沈在站内听到纪遥明确说不肯实名。船上同样有人能证明那句同意出自她口。</dd></dl></article>
+<article class="pbeat" id="beat-4-5">
+<div class="pnum "><i>05</i><span>推演</span></div>
+<h5>陈先问两头之间还通着哪条线</h5><p>陈请通信员查当班通路表、原始收发记录和测距。光缆退出后没有可走的更快中继，两程都至少 1,800 米。陆不用站钟，专取同一台船钟记录的新问发完和回复开头，确认差值总误差不超过 0.10 秒。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>假定声速上界每秒 1,600 米，哪怕听完就答，往返也至少 2.25 秒。实测区间最迟 1.10 秒。若还有快线、计时口径不同，或她抢在新条件说完前猜答，这个排除就得重做。</dd><dt>接下来</dt><dd>能排除听全新问后才答。到底回的什么，还得让沈把水下的先后查出来。</dd></dl></article>
+<article class="pbeat" id="beat-4-6">
+<div class="pnum "><i>06</i><span>推演</span></div>
+<h5>沈把一整分钟还给纪遥听</h5><p>水下本机从头放。纪遥听到留站一问，先说“原带？”，再按话键答应。松键以后才听见“再署你的名”。沈找出那段没发到船上的自语，让纪遥逐项复述。站内接收序号同船端发问顺序相合。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>本地原声给出问、答、下一问的先后。把两端各自的发送和接收成对勾连，无需假定两只钟显示相同。旁人递话、另一问插队和重播也得查。</dd><dt>接下来</dt><dd>齐悦把人名拿下，还想匿名播放。纪遥反问，连声音从哪儿来的都没查清，打算介绍成什么？</dd></dl></article>
+<div class="pback"><a href="#people-4">查人物</a><a href="#map-4">分场目录 ↑</a></div>
+<h4 class="pact" id="act-4-3">旧数据 · 一张卡怎么跟了两件东西</h4>
+<article class="pbeat" id="beat-4-7">
+<div class="pnum "><i>07</i><span>推演</span></div>
+<h5>陈砚在旧报告上找到了一个太像的响声</h5><p>旧检验卡正面写样架 17，背面写录音附件 71。旧档中标着 17 的一次试录恰有近似的重复声，旁边写过“接触杂响待复核”。齐悦松了口气，愿意把节目改成讲一件坏了四年的器材。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>同号只能引人去找那一盒记录。四年前的异常、四年后的声音和今天在用的实物要分别认。何况验同已经没了，拿一件外形一样的来顶也走不通。</dd><dt>接下来</dt><dd>陆请库管取领用和退换两份账。沈亲自走去第五舱问刚才那位伴奏。</dd></dl></article>
+<article class="pbeat" id="beat-4-8">
+<div class="pnum "><i>08</i><span>推演</span></div>
+<h5>从第一舱看过去，尽头那把椅子是空的</h5><p>值班员坚持自己沿中线望过去没见人。沈走到底才发现，抄谱的实习生阿阮连椅子滑到了侧边。他拿出那天的值班页，说自己刚刚敲的是沈的拍子，样音录成时他还在吃饭。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>按旧图，首尾舱心相隔 25.6 米，中轴视线可通，平移 1.73 米后同方向的线会被壳体截住。只足以说明座位可能被挡。要查早先的录音，得另对时刻。</dd><dt>接下来</dt><dd>阿阮认出谱架上那段节拍。他带沈去找每到换班就练同一小节的那个人。</dd></dl></article>
+<article class="pbeat" id="beat-4-9">
+<div class="pnum "><i>09</i><span>推演</span></div>
+<h5>那位深海来客听完，要求再录一遍</h5><p>站务员唐芮值班空隙总用指节在折桌上练一小节。她把谱摊开，偏说自己这礼拜已经不会多敲一下。沈请她坐回原位，纪遥在同一房间的两路拾音上留了敲、不敲、换桌三段供比较。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>原录室内一路先起，外接一路很弱。复演时同一张桌子最像。再对当班未剪的伴声，能听见唐芮在一轮后数错拍子。足以撤掉对外海声源的断言，仍不能给每一下杂音署名。</dd><dt>接下来</dt><dd>唐芮同意另录一遍给家里。第一次的错拍她坚决不肯认领给全国听。</dd></dl></article>
+<article class="pbeat" id="beat-4-10">
+<div class="pnum "><i>10</i><span>推演</span></div>
+<h5>陆终于把 17 和 71 各放回各的盒子</h5><p>库管的移交册写着样架 17 退还，后来更换。同套录音附件另编 71。陆按旧卡日期查到当班抄录员是老社员本人。旧附页记着他借铅笔给搭档补写附件号，背面“附件”两字被装订边压住。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>两套编号可以共存。登记只认谁值班，借笔说明搭档有机会落字。要认笔迹，还得回去看装订内侧和搭档留存的原单。</dd><dt>接下来</dt><dd>齐悦撤掉预告，改让阿阮和唐芮商量愿不愿意现场演。录音带留存那张单还没完。</dd></dl></article>
+<div class="pback"><a href="#people-4">查人物</a><a href="#map-4">分场目录 ↑</a></div>
+<h4 class="pact" id="act-4-4">交班 · 把一条回话明明白白地还给一条问话</h4>
+<article class="pbeat" id="beat-4-11">
+<div class="pnum "><i>11</i><span>推演</span></div>
+<h5>小满发现自己多写的那五个字擦不掉</h5><p>留站的第一条许可已被抄进带“公开并署名”的合栏，船上当值不能涂改，能作废重开。陆请小满划废整行，给原带另开一个只准站内封存到下班复查的单号。纪遥把公开和署名两栏亲自划去。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>先前同意的留站和现在这张限定用途、期限的保管单仍有出入。旧单答过的“留站待查”没写到哪一班。新单限定了时间，纪遥得再答一次。当班表上只收单号和紧随其后的短答，补充录音进旁册。</dd><dt>接下来</dt><dd>陈让齐悦把手从话键上拿开。整条线上只留这一个问题。</dd></dl></article>
+<article class="pbeat" id="beat-4-12">
+<div class="pnum "><i>12</i><span>推演</span></div>
+<h5>等她说完，船上又多等了一会儿</h5><p>沈陪纪遥听完单号、用途、期限。纪遥完整复述，等陆逐字核回，才回最后一声“同意”。两端留好序号，小满在只收短答的回单上用允诺，陆交册。节目临时换成两个人真弹的一小段，还是在同一个地方抢了拍。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>人能从原声核实意愿，错页那张短答单却只落一个答词，需要允诺格指向本次问话。办成出页才注销。若允许整段复述直接当签押，这里就不必耗格。</dd><dt>接下来</dt><dd>没有人拿那次误配换一条命。四格至此全空，原声、谱子和器材都留在海里。</dd></dl></article>
+<article class="pbeat" id="beat-4-13">
+<div class="pnum "><i>13</i><span>推演</span></div>
+<h5>回到旧历社，第四张图多了一笔</h5><p>陈、陆、沈各自画通路和卡片折边，分别复述原声。老社员找出搭档当年留底，确认背面写的是附件号，搭档也认字。周把四页材料理好送还，沈在其中一张的空白处发现一道他们都不记得的短线。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>现实里真正能再查的是原卡、留底和当事人。海底录音只能靠复述。三人都不记得画线，可能漏记，也可能有人另加。</dd><dt>接下来</dt><dd>陆要直接问周。陈想再送一张不太对得齐的图，请周照旧帮一次忙。</dd></dl></article>
+<div class="pback"><a href="#people-4">查人物</a><a href="#map-4">分场目录 ↑</a></div>
+<div class="pend"><h4>这条走法留下什么</h4><p>争执的实名首播撤下，最后的允诺用来办一件本人确实愿意的事。陈和沈互相听见了，陆还得解决这份表格究竟收哪一条回话。</p><p><b>若接这版终卷，需预埋　</b>纪遥嘱咐沈给交接台旁那道夹纸的缝留个记号。她没看过前三张背图，回去先单独画好再交给周。</p></div>
+<div class="pnav"><a href="#plot-3">← 卷三</a><a href="#plot-4">本卷开头 ↑</a><a href="#vol-4">看签押演示</a><a href="#plot-5">接读卷五 · 退票终点 →</a></div>
+</div>
+<div class="episode" id="plot-5">
+<div class="prubric">卷五 · 退票终点　 /　旧历社 · 四次返程之后</div>
+<h3>如果车票是真的，谁愿意把它退了？</h3>
+<p class="summ">周明远约大家回去一趟。这一次可以自己挑日子，他挑的那天，陈砚的一位故人还在。三个人画过四回草图，周从每回里各挑一张，叠起来严丝合缝。林渡却把其中一张抽出来，问了个很扫兴的问题。他上回卖给周的，怎么少了半截？</p>
+<p class="porigin"><b>原有轮廓</b>四格已经用尽，只有一宗旧案卡住。回查四图，查周明远经手的改动，各人自选去留，故人案尚无定论。</p>
+<p class="porigin"><b>版本界线</b>现行框架只定复查四图、经手人和四格全失。本次另拟许栀、寄存室、回访票与撤件办法，走完一种结局。旧版递笔、关闭通道和洗清故人的版本另存。</p>
+<dl class="pgrid" aria-label="退票终点的关键推算"><div><dt>验同 × 收讫</dt><dd>摹本尺寸一致 ／ 寄存室签收</dd><i aria-hidden="true">→</i><dd>原件下落、许栀是否知情均未证</dd></div><div><dt>公议 × 允诺</dt><dd>社员投票通过 ／ 回信写了“可以”</dd><i aria-hidden="true">→</i><dd>私人授权、回答对象均未证</dd></div><div><dt>眼前可办</dt><dd>申领人本人撤回本次代办</dd><i aria-hidden="true">→</i><dd>旧案保留，回访票作废</dd></div></dl>
+<div class="portrait" id="people-5">
+<div class="pheading"><h4>这一卷，谁干了什么？</h4><small>点人名看去向，点序号回到现场</small></div>
+<div class="pkeys" role="group" aria-label="退票终点人物"><button type="button" aria-pressed="true" aria-controls="role-5-1">陈砚</button><button type="button" aria-pressed="false" aria-controls="role-5-2">沈昭</button><button type="button" aria-pressed="false" aria-controls="role-5-3">陆大川</button><button type="button" aria-pressed="false" aria-controls="role-5-4">周明远</button><button type="button" aria-pressed="false" aria-controls="role-5-5">林渡</button><button type="button" aria-pressed="false" aria-controls="role-5-6">许栀</button><button type="button" aria-pressed="false" aria-controls="role-5-7">老社员与供稿人</button><button type="button" aria-pressed="false" aria-controls="role-5-8">前客、柜员与保管处</button></div>
+<div aria-live="polite"><div class="ptrace isreading" id="role-5-1"><strong>陈砚</strong>挑日期、量四图，承认自己的图也会画反。给沈递笔再要回来，自己决定撤件。 <small class="pprint">〔1、6、7、12、13、14〕</small><div><a href="#beat-5-1" aria-label="第1节 陈砚选的那一天，本来要去学一件小手艺" title="陈砚选的那一天，本来要去学一件小手艺">01</a><a href="#beat-5-6" aria-label="第6节 先把卷四那一角折过去" title="先把卷四那一角折过去">06</a><a href="#beat-5-7" aria-label="第7节 差了三十八厘米，谁也没急着定罪" title="差了三十八厘米，谁也没急着定罪">07</a><a href="#beat-5-12" aria-label="第12节 陈砚想借沈昭的那张票多等一天" title="陈砚想借沈昭的那张票多等一天">12</a><a href="#beat-5-13" aria-label="第13节 沈退她的，陈退他的" title="沈退她的，陈退他的">13</a><a href="#beat-5-14" aria-label="第14节 周重新排了一份谁都能挑错的图" title="周重新排了一份谁都能挑错的图">14</a></div></div><div class="ptrace" id="role-5-2"><strong>沈昭</strong>跟林谈核查条件，追稿费、封存底稿，复原两封私信的问答，退自己的票。 <small class="pprint">〔3、4、5、7、11、12、13、14〕</small><div><a href="#beat-5-3" aria-label="第3节 林渡偏在这时把价钱抬了三次" title="林渡偏在这时把价钱抬了三次">03</a><a href="#beat-5-4" aria-label="第4节 六名证人，共吃过一碗馄饨" title="六名证人，共吃过一碗馄饨">04</a><a href="#beat-5-5" aria-label="第5节 陆大川这回愿意把卖家的账算小一点" title="陆大川这回愿意把卖家的账算小一点">05</a><a href="#beat-5-7" aria-label="第7节 差了三十八厘米，谁也没急着定罪" title="差了三十八厘米，谁也没急着定罪">07</a><a href="#beat-5-11" aria-label="第11节 第二份证物上，陆认出了自己的笔" title="第二份证物上，陆认出了自己的笔">11</a><a href="#beat-5-12" aria-label="第12节 陈砚想借沈昭的那张票多等一天" title="陈砚想借沈昭的那张票多等一天">12</a><a href="#beat-5-13" aria-label="第13节 沈退她的，陈退他的" title="沈退她的，陈退他的">13</a><a href="#beat-5-14" aria-label="第14节 周重新排了一份谁都能挑错的图" title="周重新排了一份谁都能挑错的图">14</a></div></div><div class="ptrace" id="role-5-3"><strong>陆大川</strong>还原六个署名的来源，区分附图费与重复款，认出自己投的票，先退件，回去追收件号。 <small class="pprint">〔3、4、5、7、10、11、12、14〕</small><div><a href="#beat-5-3" aria-label="第3节 林渡偏在这时把价钱抬了三次" title="林渡偏在这时把价钱抬了三次">03</a><a href="#beat-5-4" aria-label="第4节 六名证人，共吃过一碗馄饨" title="六名证人，共吃过一碗馄饨">04</a><a href="#beat-5-5" aria-label="第5节 陆大川这回愿意把卖家的账算小一点" title="陆大川这回愿意把卖家的账算小一点">05</a><a href="#beat-5-7" aria-label="第7节 差了三十八厘米，谁也没急着定罪" title="差了三十八厘米，谁也没急着定罪">07</a><a href="#beat-5-10" aria-label="第10节 第一份证物真的完全一样" title="第一份证物真的完全一样">10</a><a href="#beat-5-11" aria-label="第11节 第二份证物上，陆认出了自己的笔" title="第二份证物上，陆认出了自己的笔">11</a><a href="#beat-5-12" aria-label="第12节 陈砚想借沈昭的那张票多等一天" title="陈砚想借沈昭的那张票多等一天">12</a><a href="#beat-5-14" aria-label="第14节 周重新排了一份谁都能挑错的图" title="周重新排了一份谁都能挑错的图">14</a></div></div><div class="ptrace" id="role-5-4"><strong>周明远</strong>提出回去的可能，凭印样统一了图，裁去待确认的字。交出带虚线的旧稿，重新制图标出改动。 <small class="pprint">〔1、2、5、7、8、14〕</small><div><a href="#beat-5-1" aria-label="第1节 陈砚选的那一天，本来要去学一件小手艺" title="陈砚选的那一天，本来要去学一件小手艺">01</a><a href="#beat-5-2" aria-label="第2节 四回记下的竟是同一个柜台" title="四回记下的竟是同一个柜台">02</a><a href="#beat-5-5" aria-label="第5节 陆大川这回愿意把卖家的账算小一点" title="陆大川这回愿意把卖家的账算小一点">05</a><a href="#beat-5-7" aria-label="第7节 差了三十八厘米，谁也没急着定罪" title="差了三十八厘米，谁也没急着定罪">07</a><a href="#beat-5-8" aria-label="第8节 周明远删去的究竟是哪几个字" title="周明远删去的究竟是哪几个字">08</a><a href="#beat-5-14" aria-label="第14节 周重新排了一份谁都能挑错的图" title="周重新排了一份谁都能挑错的图">14</a></div></div><div class="ptrace" id="role-5-5"><strong>林渡</strong>卖过带红点的底图，保住供稿人隐私，承认两种时制拆卖同一电文，退重复部分。 <small class="pprint">〔3、4、5、8、14〕</small><div><a href="#beat-5-3" aria-label="第3节 林渡偏在这时把价钱抬了三次" title="林渡偏在这时把价钱抬了三次">03</a><a href="#beat-5-4" aria-label="第4节 六名证人，共吃过一碗馄饨" title="六名证人，共吃过一碗馄饨">04</a><a href="#beat-5-5" aria-label="第5节 陆大川这回愿意把卖家的账算小一点" title="陆大川这回愿意把卖家的账算小一点">05</a><a href="#beat-5-8" aria-label="第8节 周明远删去的究竟是哪几个字" title="周明远删去的究竟是哪几个字">08</a><a href="#beat-5-14" aria-label="第14节 周重新排了一份谁都能挑错的图" title="周重新排了一份谁都能挑错的图">14</a></div></div><div class="ptrace" id="role-5-6"><strong>许栀</strong>约陈学补书，允许拍封皮。她有无另准带走原册，本版没有替她作答。 <small class="pprint">〔1、10、11、14〕</small><div><a href="#beat-5-1" aria-label="第1节 陈砚选的那一天，本来要去学一件小手艺" title="陈砚选的那一天，本来要去学一件小手艺">01</a><a href="#beat-5-10" aria-label="第10节 第一份证物真的完全一样" title="第一份证物真的完全一样">10</a><a href="#beat-5-11" aria-label="第11节 第二份证物上，陆认出了自己的笔" title="第二份证物上，陆认出了自己的笔">11</a><a href="#beat-5-14" aria-label="第14节 周重新排了一份谁都能挑错的图" title="周重新排了一份谁都能挑错的图">14</a></div></div><div class="ptrace" id="role-5-7"><strong>老社员与供稿人</strong>早餐速写帮忙定会面，执笔、誊录、转述各还原一次，六个署名归到一位亲历者。 <small class="pprint">〔3、4、5〕</small><div><a href="#beat-5-3" aria-label="第3节 林渡偏在这时把价钱抬了三次" title="林渡偏在这时把价钱抬了三次">03</a><a href="#beat-5-4" aria-label="第4节 六名证人，共吃过一碗馄饨" title="六名证人，共吃过一碗馄饨">04</a><a href="#beat-5-5" aria-label="第5节 陆大川这回愿意把卖家的账算小一点" title="陆大川这回愿意把卖家的账算小一点">05</a></div></div><div class="ptrace" id="role-5-8"><strong>前客、柜员与保管处</strong>前客示范能退什么，柜员验四项、分别销三张新申请。现实的保管处接着查旧件。 <small class="pprint">〔9、10、11、12、13、14〕</small><div><a href="#beat-5-9" aria-label="第9节 前一位客人打了个喷嚏，就把明天的预约退了" title="前一位客人打了个喷嚏，就把明天的预约退了">09</a><a href="#beat-5-10" aria-label="第10节 第一份证物真的完全一样" title="第一份证物真的完全一样">10</a><a href="#beat-5-11" aria-label="第11节 第二份证物上，陆认出了自己的笔" title="第二份证物上，陆认出了自己的笔">11</a><a href="#beat-5-12" aria-label="第12节 陈砚想借沈昭的那张票多等一天" title="陈砚想借沈昭的那张票多等一天">12</a><a href="#beat-5-13" aria-label="第13节 沈退她的，陈退他的" title="沈退她的，陈退他的">13</a><a href="#beat-5-14" aria-label="第14节 周重新排了一份谁都能挑错的图" title="周重新排了一份谁都能挑错的图">14</a></div></div></div>
+</div>
+<div class="pheading" id="map-5"><h4>分场细读 · 14 节</h4><button class="pmode" type="button" aria-pressed="false">只读故事经过</button></div>
+<div class="ptoc"><a href="#act-5-1"><i>01–03</i><span>一张请柬 · 周第一次请大家自己挑日子</span></a><a href="#act-5-2"><i>04–08</i><span>复查 · 谁把四张纸画齐的</span></a><a href="#act-5-3"><i>09–12</i><span>退票窗 · 没有空白可借的四栏</span></a><a href="#act-5-4"><i>13–14</i><span>出门以后 · 还剩一封信没有交</span></a></div>
+<h4 class="pact" id="act-5-1">一张请柬 · 周第一次请大家自己挑日子</h4>
+<article class="pbeat" id="beat-5-1">
+<div class="pnum "><i>01</i><span>推演</span></div>
+<h5>陈砚选的那一天，本来要去学一件小手艺</h5><p>许栀在修复行教过陈砚补书。她最后一次约他去学配浆糊，陈说下回。后来许栀私存的一册《错页录》被人取走，登记簿写她亲手放行，社里多年没弄清她到底许了谁。周说那张回访票或许能回到交接当天。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>本次把故人案落在这一次取件。现实里只找到一张寄存存根，凭它去哪里找人是周的猜想。陈想要那一天，和他能否证明她清白，暂时互不相干。</dd><dt>接下来</dt><dd>周知道寄存室照例留一份摹册。他想凭四图找回柜台，用许栀留下的取件存根办一回补领。沈先要看没整理的图。</dd></dl></article>
+<article class="pbeat" id="beat-5-2">
+<div class="pnum "><i>02</i><span>推演</span></div>
+<h5>四回记下的竟是同一个柜台</h5><p>每次出页前，经手人都在交回回单的最后几步看见一段短柜台。北仓画过补页旁的折角，船上画过朝向，驻地画过投递口，海下画过交接台。把各自另外画下的回执小图翻到背面，有相同的缺口和两个钉眼。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>这是本版需要补进前四卷的共同场景。只比三人按同一柜台尺格画的背图。盐仓、客轮、驻地和海下的实景图各用各的尺，不能直接叠。</dd><dt>接下来</dt><dd>存根上的示意图被撕掉了半幅，只剩这两个钉眼。周的合图里，投递口旁还有一个小红点。四份记忆全都指向同一格，漂亮得很。</dd></dl></article>
+<article class="pbeat" id="beat-5-3">
+<div class="pnum "><i>03</i><span>推演</span></div>
+<h5>林渡偏在这时把价钱抬了三次</h5><p>林带来自己卖过的一角旧图，折角外还有半行“据印样补”。他愿出示全张，要沈先答应只查资料费，别把供稿人姓名贴出去。沈同意把名字封在可供当事人核对的联上，条件是价款和收款次数照留。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>来源能检查，真名可以有保管范围。林有保住下回生意的理由，也可能借半截真话误导查案。还得拿他的售件同买家收到的版本互相勘对。</dd><dt>接下来</dt><dd>陆发现六个不同署名的见闻都向同一个账户付过抄录费。</dd></dl></article>
+<div class="pback"><a href="#people-5">查人物</a><a href="#map-5">分场目录 ↑</a></div>
+<h4 class="pact" id="act-5-2">复查 · 谁把四张纸画齐的</h4>
+<article class="pbeat" id="beat-5-4">
+<div class="pnum "><i>04</i><span>推演</span></div>
+<h5>六名证人，共吃过一碗馄饨</h5><p>沈追到会上那两份稿费，一份付给执笔人，一份付给誊件人。再问其余来稿，三份转抄，两份听人讲，一份亲历。老社员的早餐速写里，来讲的那个人把醋碟放在图上，纸边留着个半圈。林的全图也有这半圈。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>账目相同可能只是共用代收人。把引文次序、那个涂掉的错字、底稿和当事人说明一一相连，才把六个署名还原成一条见闻。早餐画只帮忙认出哪次碰头。</dd><dt>接下来</dt><dd>这些人能帮着认稿，不能给周的四图多补五份独立证明。陆把账分成亲历、抄写、转述三栏。</dd></dl></article>
+<article class="pbeat" id="beat-5-5">
+<div class="pnum "><i>05</i><span>推演</span></div>
+<h5>陆大川这回愿意把卖家的账算小一点</h5><p>同一封船电用了岸时、船时各卖一回。沈查到那个化名是誊件用的公号，林承认第二回另卖的是附图版，却没注明两件共用一封电。陆要求只退重复的电文钱，另付画图的人一份。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>能核同源，不等于每张衍生图都没价值。两次交易分列后，附图版的寄件日才显出来。那时周还没收到沈的深海草图。</dd><dt>接下来</dt><dd>林保存的交寄副本上已印着柜台红点。现在得问周，红点究竟是事先的猜测，还是后来才看到的东西。</dd></dl></article>
+<article class="pbeat" id="beat-5-6">
+<div class="pnum "><i>06</i><span>推演</span></div>
+<h5>先把卷四那一角折过去</h5><p>陈请沈先盖住海下图右角。只许平移、旋转和等比缩放，正背先由文字朝向确定。陈用两个钉眼定位置和大小，拿不共线的缺口检查方向，再依据前三份整理图，写下第四点应落在尺格的什么地方。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>用来对齐的点本来就会对齐。留一个没参与摆图的点给结果出难题。若每张纸都可以单独拉长、扭斜、翻面，三点相合就更容易做出来。</dd><dt>接下来</dt><dd>沈翻开遮纸。按这版柜台刻度，原稿横坐标 0.56，周的图上写 0.94，差了 0.38 米。</dd></dl></article>
+<article class="pbeat" id="beat-5-7">
+<div class="pnum "><i>07</i><span>推演</span></div>
+<h5>差了三十八厘米，谁也没急着定罪</h5><p>陈把自己第一次画的北仓图翻过来，承认当时连左右都可能弄反。陆查四稿在谁手上过夜，沈找见面以前发给自己的存图。再让周整理一次，周当面把不齐的两角移到一起，顺口问这回还要不要留铅笔虚线。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>手画图的误差未标定，0.38 米只是一组特设数字。新演示能证明周有这种习惯，不能代替上一次经手的证据。</dd><dt>接下来</dt><dd>沈说要留。周翻出自用的校样袋，众人才第一次看到四张有虚线的稿。</dd></dl></article>
+<article class="pbeat" id="beat-5-8">
+<div class="pnum "><i>08</i><span>推演</span></div>
+<h5>周明远删去的究竟是哪几个字</h5><p>校样写“依寄存室印样补齐，待返人确认”。周承认先从林的图上描了点，转正卷一背图，把卷四的标记移过去，再把说明裁掉发给同伴。原来他想先让大家猜出柜台在哪儿，一旦说破，没人肯再猜。他也没料到陈当晚就把日期给选好了。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>底样、带批校稿、发出的净稿、借阅先后和周的说明能分别确认加、移、删。可认定他把推测画成了共同见闻。他想骗谁、是否相信那道门，还可留给下一场争。</dd><dt>接下来</dt><dd>周承认哪一格能开也说不准。陈把存根上的旧号对上借阅册，发现那就是柜号，不靠红点也能去试。沈同意去，先把三人的票分开。</dd></dl></article>
+<div class="pback"><a href="#people-5">查人物</a><a href="#map-5">分场目录 ↑</a></div>
+<h4 class="pact" id="act-5-3">退票窗 · 没有空白可借的四栏</h4>
+<article class="pbeat" id="beat-5-9">
+<div class="pnum "><i>09</i><span>推演</span></div>
+<h5>前一位客人打了个喷嚏，就把明天的预约退了</h5><p>三人接触同一张原存根，到了寄存室。前一位客人临时改主意，趁原件还没转交，亲自退掉预约，拿走自己的申请联。原件库空了，摹本库里还留着一份。三人照原册目录各挑了一页申请补领，凭领到的那一页约一次回访。柜员逐人开票，叫他们先看背面。到关窗前，每人得交回一张办结联或本人撤件联，空挂的申请人留下候核。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>存根背面写着四项。替代件得有原物资格，原存人得知道补领、委托经手人、准许这次带走。头一项管东西，后三项管不同的人和事。撤回本次申请早有手续，只准眼前申请人动自己的票，一经交件就不能撤。没人能替许栀撤掉多年前的登记。</dd><dt>接下来</dt><dd>陈要回交接当天见许栀，沈想凭仪真那页找吴家的信，陆选了取件那页，要看当年谁签的收据。三个人先不交票。</dd></dl></article>
+<article class="pbeat" id="beat-5-10">
+<div class="pnum "><i>10</i><span>推演</span></div>
+<h5>第一份证物真的完全一样</h5><p>窗口拿出摹册，页数、尺寸、缺角都对。陆翻到背面的收件号，沈拿它同寄存簿对，寄存簿登记的是原册，摹册标着后配。经手人的回执也在，落名“寄存室代收”。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>验同已销，做得再像也缺原件交回的一步。收讫已销，寄存室收了取件通知，不能顺推许栀见过。旧案还差她本人接触通知的依据。</dd><dt>接下来</dt><dd>柜员翻出一张全社同意调阅的决议。周过去替大家征了很多次签名，这一张连陆都签过。</dd></dl></article>
+<article class="pbeat" id="beat-5-11">
+<div class="pnum "><i>11</i><span>推演</span></div>
+<h5>第二份证物上，陆认出了自己的笔</h5><p>社员确实投票赞成借阅。陆承认他还帮忙数过票。沈把两封旧信依折痕和续页接起来。许栀写的“可以”，前一问是“能先照一张封皮吗”。问原册能否带走的那封，寄得更晚。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>公议已销，大家的票不能替私存人另发委托。允诺已销，拿到一个真答词也不能挪到后问下面。这一回甚至有证据说明她答的是另一件事。</dd><dt>接下来</dt><dd>四项里只有最后一项查到明确错配。前三项仍是缺证。谁拿过原册，材料依旧答不上来。</dd></dl></article>
+<article class="pbeat" id="beat-5-12">
+<div class="pnum "><i>12</i><span>推演</span></div>
+<h5>陈砚想借沈昭的那张票多等一天</h5><p>柜员给每个人看最后交件时刻。陈只差把自己的预约联递过去，代领就会正式受理。沈愿意把自己那份查阅笔记给他，却不愿把票留下。陆已经对到经手人号，先退了自己的。他特意把那张盖回来的撤件联给陈看了一遍。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>把别人的票留在桌上也延不了自己的时限。交件后四项缺证，受理人会滞留。现在撤回，失掉这次回访的预约，连能不能见面也无法试出来。</dd><dt>接下来</dt><dd>沈决定自己签。她叫陈把笔给她，他递过去，等她用完，又把笔要回来了。</dd></dl></article>
+<div class="pback"><a href="#people-5">查人物</a><a href="#map-5">分场目录 ↑</a></div>
+<h4 class="pact" id="act-5-4">出门以后 · 还剩一封信没有交</h4>
+<article class="pbeat" id="beat-5-13">
+<div class="pnum "><i>13</i><span>推演</span></div>
+<h5>沈退她的，陈退他的</h5><p>沈愿日后循旧信重新找吴家，先退掉代领预约。陈还想问许栀当年到底许了谁，末了也在自己的撤件联上签了名。三联各自勾销，柜员把存根放回旧案一叠。三人回到现实，谁的兜里也没有那张票。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>本次申请都已撤回，旧案的四个空位原封不动。没有偷开第五格，也没有从“这回没去”推出“以后永远去不了”。</dd><dt>接下来</dt><dd>陆急着找当年那张借阅照。沈先把给周的净稿退回去，请他补上裁掉的字。</dd></dl></article>
+<article class="pbeat" id="beat-5-14">
+<div class="pnum "><i>14</i><span>推演</span></div>
+<h5>周重新排了一份谁都能挑错的图</h5><p>周保留四份旧稿，在覆纸上画自己的推测，补记他移动过的点。林按交易明细退重复款，留下附图费。沈按页内记住的日期找到现实收信人。对方翻出信封和回信，准她留存与借阅有关的上下句。陆把取件号交给保管处查原册去向。</p>
+<dl class="pcause"><dt>凭什么</dt><dd>能在现实独立复查的有寄存号、原信、寄件次序和各版图。凭这批材料可在“本人放行”旁附异议。经手人把书交给了谁，没有新的收件证据就不下结论。</dd><dt>接下来</dt><dd>陈回修复行把那回没学的手艺学了。头一锅熬多了，电话打到社里，问谁家有书坏了，最好坏得多一点。</dd></dl></article>
+<div class="pback"><a href="#people-5">查人物</a><a href="#map-5">分场目录 ↑</a></div>
+<div class="pend"><h4>这条走法留下什么</h4><p>这条线让退件办成，故人案只得到重查的理由。它不能证明世上再无返程，也不保证另有下一班。若前四卷不埋回执图和寄存规矩，终卷不能临时拿它们解围。</p><p><b>若接这版终卷，需预埋　</b>本版另需两处实物伏笔。许栀的存根早有“存摹一份”的小字，私人取件与社内借阅用两种单据。在修复行的取书戏里就能露个头。</p></div>
+<div class="pnav"><a href="#plot-4">← 卷四</a><a href="#plot-5">本卷开头 ↑</a><a href="#vol-5">看签押演示</a><a href="#outcomes">另看六种终局 →</a></div>
+</div>
+</div>
 </section>
 <section class="sheet" id="cast">
  <div class="sechead"><div class="overline">肆　/　五个人与旧历社</div><h2>三个人到了仪真，各有一件私事</h2><p>陈砚想先弄懂自己替谁管了什么。陆大川要钱，也要留票。沈昭另有一笔账，查到吴家来了。回到今天，还有一个替他们收拾资料的人，和一个知道这些资料能卖多少钱的人。</p></div>
@@ -1083,6 +1594,7 @@ function show(i){
  id('story').innerHTML='<div class="vtitle"><h3>'+volTitle(i)+'</h3><span class="when">'+v.time+'</span></div><p class="ask">'+v.q+'</p>'+trips(v)
  id('vnext').disabled=i===4;id('vprev').disabled=i===0
  demo(i)
+ document.dispatchEvent(new CustomEvent('plotchange',{detail:i}))
 }
 function flip(dir){
  show(active+dir)
@@ -1207,6 +1719,59 @@ addEventListener('hashchange',goToEntry)
 let closed=[]
 addEventListener('beforeprint',()=>{closed=Array.from(document.querySelectorAll('details:not([open])'));closed.forEach(el=>el.open=true)})
 addEventListener('afterprint',()=>{closed.forEach(el=>el.open=false);closed=[]})
+;(()=>{
+'use strict'
+const root=document.getElementById('plot')
+const books=[...root.querySelectorAll('.episode')]
+const tabs=[...root.querySelectorAll('.ptabs a')]
+const launch=document.getElementById('read-plot')
+function update(i){
+ books.forEach((book,j)=>book.classList.toggle('selected',i===j))
+ tabs.forEach((a,j)=>i===j?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ launch.href='#plot-'+(i+1)
+ launch.textContent='读卷'+'一二三四五'[i]+'完整剧情 ↘'
+}
+function jump(){
+ const hash=location.hash
+ const match=hash.match(/^#(?:plot|beat|people|act|role|map)-([1-5])(?:-|$)/)
+ const t=document.getElementById(hash.slice(1))
+ if(!match||!t)return
+ const n=Number(match[1])-1
+ if(n!==active)show(n)
+ else update(n)
+ if(hash.startsWith('#role-'))setWho(books[n],t.id)
+ const dest=hash.startsWith('#plot-')?root:hash.startsWith('#role-')?t.closest('.portrait'):t
+ dest.scrollIntoView({block:'start'})
+ sync()
+}
+function setWho(book,target){
+ book.querySelectorAll('.pkeys button').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===target)))
+ book.querySelectorAll('.ptrace').forEach(a=>a.classList.toggle('isreading',a.id===target))
+}
+books.forEach(book=>{
+ book.querySelectorAll('.pkeys button').forEach(button=>{
+  button.addEventListener('click',()=>setWho(book,button.getAttribute('aria-controls')))
+ })
+})
+root.addEventListener('click',e=>{
+ const link=e.target.closest('a')
+ if(link&&link.hash&&link.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&link.hash.startsWith('#plot-')){
+  e.preventDefault();jump()
+ }
+})
+root.querySelectorAll('.pmode').forEach(b=>b.addEventListener('click',()=>{
+ const brief=root.classList.toggle('brief')
+ root.querySelectorAll('.pmode').forEach(x=>{
+  x.setAttribute('aria-pressed',String(brief))
+  x.textContent=brief?'显示原理与后果':'只读故事经过'
+ })
+}))
+root.classList.add('ready')
+document.addEventListener('plotchange',e=>update(e.detail))
+update(active)
+addEventListener('hashchange',jump)
+jump()
+})()
 })()
 </script>
 </body>

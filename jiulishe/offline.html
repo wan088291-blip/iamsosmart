@@ -461,6 +461,78 @@ footer a{color:var(--red)}
  #plot .ptrace{border:0;padding-left:0}
  #plot .pact{break-after:avoid}
 }
+#panorama{--wide:46em;--ruby:#8a0000}
+#panorama .wintro{max-width:48em;line-height:1.85;margin:14px 0 18px}
+#panorama .wintro p{margin:8px 0 0}
+#panorama .wintro strong{color:var(--teal)}
+#panorama .wscope{font-size:15px;color:var(--soft);margin:10px 0 12px;max-width:48em}
+#panorama .wscope b{color:var(--ruby);padding-right:.65em}
+#panorama .windex{border-block:1px solid #c5b189;margin:16px 0 18px;display:grid}
+#panorama .windex a{display:grid;grid-template-columns:2.6em 9em 1fr 1em;gap:8px;align-items:baseline;padding:11px 4px;line-height:1.6}
+#panorama .windex a+a{border-top:1px dashed #cdbf9b}
+#panorama .windex a:hover{background:#eadcba88}
+#panorama .windex i{font:italic 20px/1 var(--latin);color:var(--ruby)}
+#panorama .windex b{color:var(--teal);font-size:18px}
+#panorama .windex a:hover b{color:var(--ruby)}
+#panorama .windex s{color:var(--ruby);text-decoration:none}
+#panorama .wlinks,#volumes .wlinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:10px 0 15px}
+#panorama .wlinks a,#volumes .wlinks a,#panorama .windexjump,#plot a.windetail{color:var(--teal);border-bottom:1px dotted currentColor}
+#panorama .wlinks a:hover,#volumes .wlinks a:hover,#plot a.windetail:hover{color:var(--red)}
+#volumes .wlinks a:first-child{color:var(--red);font-weight:bold}
+#panorama .wbook{margin:38px 0 25px;border-top:3px double #bfaa80;padding-top:23px}
+#panorama .wrubric{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+#panorama .wrubric b{font-weight:400;color:var(--red);letter-spacing:.1em}
+#panorama .wbook h3{font-size:clamp(26px,2.4vw,32px);margin:7px 0 11px}
+#panorama .wtruth{color:var(--teal);font-size:19px;line-height:1.62;max-width:40em}
+#panorama .wwrap{display:grid;grid-template-columns:minmax(0,1fr) 23%;gap:clamp(23px,3.2vw,46px);margin:21px 0 23px;align-items:start}
+#panorama .wtext{grid-column:1;grid-row:1;min-width:0;max-width:var(--wide);font-size:17px;line-height:1.94}
+#panorama .wtext p{margin:.75em 0 0;orphans:2;widows:2;text-align:justify}
+#panorama .wtext h4{display:flex;gap:12px;align-items:baseline;margin:1.85em 0 .52em;font-size:21px;color:var(--ink);break-after:avoid;line-height:1.57}
+#panorama .wtext h4:first-child{margin-top:0}
+#panorama .wtext h4 i{flex-shrink:0;font:italic 19px/1.3 var(--latin);color:var(--ruby)}
+#panorama .wtext h4:target{color:var(--ruby)}
+#panorama .wtrack{grid-column:2;grid-row:1;position:sticky;top:30px;align-self:start;padding:3px 0 6px 17px;border-left:1.5px solid #c5b48c;font-size:15px;color:var(--soft);line-height:1.55}
+#panorama .wtrack b{display:block;font-size:16px;color:var(--teal);margin:0 0 6px}
+#panorama .wtrack a{display:flex;gap:8px;align-items:baseline;padding:6px 4px 6px 0}
+#panorama .wtrack a[aria-current],#panorama .wtrack a:hover{color:var(--ruby)}
+#panorama .wtrack a[aria-current]{font-weight:600}
+#panorama .wtrack a i{font:italic 14px/1.3 var(--latin);flex-shrink:0;color:#856541}
+#panorama .wtrack a.wto{border-top:1px solid var(--line);color:var(--teal);margin-top:7px;padding-top:10px}
+#panorama .wtail{margin-top:20px;border-top:1px solid var(--line);padding-top:5px}
+#panorama .wfive{font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px;margin-top:12px;color:var(--soft)}
+#panorama .wfive a{padding:4px 0;color:var(--teal)}
+#panorama .wfive a[aria-current]{color:var(--red);border-bottom:1px solid}
+#breakdown{border-top:3px double #bca87a;margin-top:34px;padding-top:23px}
+#plot a.windetail{display:inline-block;margin:0 0 9px}
+@media(max-width:1130px),(max-height:710px){
+ #panorama .wwrap{display:block}
+ #panorama .wtrack{position:static;border:0;border-block:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:15px 0 23px}
+ #panorama .wtrack b,#panorama .wtrack .wto{display:none}
+ #panorama .wtrack a[aria-current]{font-weight:400;color:var(--soft)}
+}
+@media(max-width:760px){
+ #panorama .windex a{grid-template-columns:1.7em 1fr 1em;gap:3px 6px;padding:10px 0}
+ #panorama .windex span{grid-row:2;grid-column:2/-1;font-size:15px}
+ #panorama .windex s{grid-column:3;grid-row:1}
+ #panorama .windex i{font-size:17px}
+ #panorama .windex b{font-size:17px}
+ #panorama .wrubric{font-size:14px;gap:4px 10px}
+ #panorama .wbook{padding-top:16px;margin-top:28px}
+ #panorama .wtext{font-size:16px;line-height:1.9}
+ #panorama .wtext h4{font-size:19px;gap:9px}
+ #panorama .wtext h4 i{font-size:16px}
+ #panorama .wtruth{font-size:17px}
+ #panorama .wtrack{display:none}
+ #panorama .wfive{gap:0 14px}
+ #panorama .wintro{line-height:1.76}
+}
+@media print{
+ #panorama .wtrack,#panorama .wfive,#volumes .wlinks,#panorama .wtail,#panorama .windex,#plot a.windetail{display:none}
+ #panorama .wwrap{display:block}
+ #panorama .wbook,#breakdown{break-before:page;margin-top:0}
+ #panorama .wtext{max-width:none;line-height:1.65;font-size:15px}
+ #panorama .wtext h4{margin-top:.98em;font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -479,13 +551,13 @@ footer a{color:var(--red)}
   <a href="#pending"><i>08</i>待定<span>的事</span></a>
   <a href="#archive"><i>09</i><span>创作</span>档案</a>
  </nav>
- <div class="s-end"><small>创作快照 · 2026.12.15</small><a href="#case" id="to-spoilers">查看卷一底案 ↓</a><a href="https://iamsosmart.me/#interests">← 返回爱好探究</a></div>
+ <div class="s-end"><small>创作快照 · 2026.12.15</small><a href="#plot">五卷全知叙述 ↓</a><a href="#case" id="to-spoilers">查看卷一底案 ↓</a><a href="https://iamsosmart.me/#interests">← 返回爱好探究</a></div>
 </aside>
 <main>
 <section class="sheet" id="book">
  <div class="mast"><span>小说手记　/　五卷架构与创作档案</span><small>2026.12.15　·　含后文剧透</small></div>
  <div class="hero">
-  <div><h1>旧历社</h1><p class="lede">陈砚替一个脚夫算清了十四引盐。<em>孙铭等的就是他算对。</em></p><a class="jump" href="#volumes">翻看五卷路线 <span>↓</span></a><a class="jump" href="#theme" style="margin-left:18px">主旨 <span>↓</span></a></div>
+  <div><h1>旧历社</h1><p class="lede">陈砚替一个脚夫算清了十四引盐。<em>孙铭等的就是他算对。</em></p><a class="jump" href="#plot">连读五卷剧情 <span>↓</span></a><a class="jump" href="#theme" style="margin-left:18px">主旨 <span>↓</span></a></div>
   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" role="img" aria-label="仪真河埠的帆船和盐仓，远山前驶过一艘大西洋客轮。两卷场景拼图。"><defs>
 <linearGradient id="sky" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#eae0c5"/><stop offset=".68" stop-color="#faf3d8"/><stop offset="1" stop-color="#b7c1ac"/></linearGradient>
 <linearGradient id="fog" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b6b6a0"/><stop offset=".92" stop-color="#f7edd2"/></linearGradient>
@@ -497,7 +569,7 @@ footer a{color:var(--red)}
  <p class="deck">一个学材料的年轻人，在明朝的盐仓醒来。他会写那个管事的字，读得懂案头的账页，偏偏认不出叫他起床的熟人。更麻烦的是，这个熟人已经替他想好了，今晚该让谁去顶罪。</p>
  <p class="deck">他往后还会碰见那位脚夫，碰见一个正追查旧交易的女人。三个人在不同年代办案、做买卖，也会为一件闲事误了正事。回到今天，他们得重新认识彼此，还得查一查，手上那几份记载究竟经过了谁的手。</p>
  <div class="meta"><span>暂用书名《旧历社》</span><span>备选《非完备协议》</span><span>五卷工作稿，早期估算 30 至 35 万字</span></div>
- <div class="crosslinks"><a href="#plot">五卷剧情详解</a><a href="#theme">主旨的几种读法</a><a href="#archive">创作与取舍</a><a href="#afternoons">五卷的闲事</a><a href="#early">查 89 条审读</a></div>
+ <div class="crosslinks"><a href="#plot">全知视角读五卷</a><a href="#breakdown">分场与人物索引</a><a href="#theme">主旨的几种读法</a><a href="#archive">创作与取舍</a><a href="#afternoons">五卷的闲事</a><a href="#early">查 89 条审读</a></div>
  <div class="opening">
   <div class="overline">已写到　·　第一章《谁说我不在》前半场</div>
   <div class="grid3">
@@ -661,6 +733,7 @@ footer a{color:var(--red)}
 <section class="sheet" id="volumes">
  <div class="sechead"><div class="overline">叁　/　五卷路线 · 结构剧透</div><h2>四个签押位，越用越少</h2>
  <p>错页暂时允许人从一件已知的事，多认一步。譬如两批盐一样重，由有资格的保管人签下“验同”，便能按原货交割。<strong>只有拿这一格真正办成出页，它才从后面的错页中注销。</strong>算对账、写下普通收条、在现实开会投票，都不会耗掉它。</p></div>
+ <div class="wlinks"><a href="#plot">全知视角 · 从头连读 ↓</a><a href="#breakdown">71 节分场与人物 ↓</a></div>
  <div class="matrix" id="matrix" role="group" aria-label="选择卷名，查看当卷签押状态与故事">
   <div class="mrow"><span>卷名</span><span>验同</span><span>收讫</span><span>公议</span><span>允诺</span></div>
  </div>
@@ -668,7 +741,7 @@ footer a{color:var(--red)}
  <div class="vfol" id="volumePanel">
   <div id="story" aria-live="polite"></div>
   <div class="demo" id="demo"></div>
-  <div class="flip"><button type="button" id="vprev">← 上一卷</button><a id="read-plot" href="#plot-1">读卷一完整剧情 ↘</a><button type="button" id="vnext">下一卷 →</button></div>
+  <div class="flip"><button type="button" id="vprev">← 上一卷</button><a id="read-plot" href="#whole-1">读卷一全知叙述 ↘</a><button type="button" id="vnext">下一卷 →</button></div>
  </div>
  <p class="caption">五卷的顺序、入口、返程线索与签押路线都是工作设想。第五卷遇到障碍的是一宗特定旧案，其他案子照常有人办。各卷的数字和手续按故事给定的条件推算。</p>
  <div id="press"></div>
@@ -691,11 +764,218 @@ footer a{color:var(--red)}
  </dl>
  </details>
 <div id="plot">
-<div class="pheading"><div class="overline">五卷剧情　/　71 节 · 含结局剧透</div><small><a href="#volumes">回到签押表 ↑</a></small></div>
-<h3>从北仓的半张票，读到最后一次退票</h3>
+<div id="panorama">
+<div class="pheading"><div class="overline">全知叙述　/　五卷连读 · 含结局</div><small><a class="windexjump" href="#breakdown">跳到 71 节分场 ↓</a></small></div>
+<h3>旧历社的五次往返</h3>
+<div class="wintro">
+<p>旧历社收集一群人去过别的年代的经历。他们碰到特定的旧物，就可能进入一段还能改变的时空，社里把它叫作“错页”。陈砚、沈昭和陆大川在里面各接手一份差事，得把手上的事办完才能回来。钱、账簿和录音都带不出来，每次回来，他们就分头把各自见过的东西画下来，交给旧历社的发起人周明远保管。</p>
+<p><strong>两件事一直在同时发生。</strong>三个人每用一次特殊签押脱身，下一回就少一种办法。周明远每收一份图，就离他想找的寄存室近一点。等三人真走到那张据说能回访故人的柜台前，四种签押已经全用完了。</p>
+</div>
+<div class="windex" role="group" aria-label="五卷全知叙述目录"><a href="#whole-1"><i>01</i><b>盐引残页</b><span>换盐的人、藏船单的人和保管人，三夜里各做了什么。</span><s aria-hidden="true">↓</s></a><a href="#whole-2"><i>02</i><b>偏振甲板</b><span>谁在窗外举纸，谁在窗内等眼镜，谁失去了试演。</span><s aria-hidden="true">↓</s></a><a href="#whole-3"><i>03</i><b>五十九秒多数决</b><span>一人改议程，三人投真票，母带最后到了谁手里。</span><s aria-hidden="true">↓</s></a><a href="#whole-4"><i>04</i><b>深海延迟</b><span>一段练琴声怎样传到海面，一句答话怎样跟错了问题。</span><s aria-hidden="true">↓</s></a><a href="#whole-5"><i>05</i><b>退票终点</b><span>原册去了哪里，周明远改过什么，三人为何各退各的票。</span><s aria-hidden="true">↓</s></a></div>
+<p class="wscope"><b>写到哪里</b>卷一正文写到陆大川拦住钱贵讨工钱。下文按事情实际发生的先后讲，包含当事人没见到的经过。续写、卷二至五的具体案件与终局均为构思稿，尤其是原册去向，采用本次新拟的一种答案。</p>
+<article class="wbook" id="whole-1" aria-labelledby="wname-1">
+<div class="wrubric"><b>卷一　／　底案与接续推演</b><span>天启四年腊月 · 仪真吴记北仓</span></div>
+<h3 id="wname-1">盐引残页</h3>
+<p class="wtruth">钱贵卖了原盐，孙铭在追索船名时推倒了老周。等陈砚醒来，两个人最想得到的东西只剩下他的一笔签名。</p>
+<p class="wscope"><b>版本</b>北仓案情依照卷一底案。三人如何碰头、怎样谈赔、最后如何签押按暂案串写。现实里的柜台背图是为终卷新补的伏笔。</p>
+<div class="wfive"><a href="#whole-1" aria-current="true">卷一</a><a href="#whole-2">卷二</a><a href="#whole-3">卷三</a><a href="#whole-4">卷四</a><a href="#whole-5">卷五</a><a class="windexjump" href="#plot-1">查本卷分场 ↗</a></div>
+<div class="wwrap">
+<div class="wtrack" role="group" aria-label="盐引残页叙事目录"><b>卷一 · 盐引残页</b><a href="#line-1-1"><i>01</i>十一月，陈管事出了一趟门</a><a href="#line-1-2"><i>02</i>腊月，陆大川先替五个人把钱领了</a><a href="#line-1-3"><i>03</i>出事当晚，北窗、东垛和账房</a><a href="#line-1-4"><i>04</i>钱贵以为买通了孙铭，孙铭其实在等人算对</a><a href="#line-1-5"><i>05</i>第一声锣过后，三拨人各查各的</a><a href="#line-1-6"><i>06</i>第二声锣以前，少的恰好是能立刻交出来的钱</a><a href="#line-1-7"><i>07</i>第三天，孙铭被带走，陈砚还得签</a><a class="wto" href="#plot">五卷总目 ↑</a></div>
+<div class="wtext">
+<h4 id="line-1-1"><i>01</i>十一月，陈管事出了一趟门</h4>
+<p>吴家二房在北仓寄了一批干盐。当初收货时，当时的管事也叫陈砚，是他亲自点过的货。二房手里的旧契写四十三引，每引五百七十斤。吴记后来换了记法，一引只计四百三十斤，这笔货在新簿上就得写五十七引。两边都是二万四千五百一十斤。仓里早就这样记账，懂行的人看见两个数都不会吃惊。</p>
+<p>趁陈管事外出，副管事钱贵把这批干盐分三趟卖了。头一船七千九百八十斤，第二船八千五百五十斤，末一船又是七千九百八十斤。他用卖盐的钱另买了一批没沥足卤的湿盐，照原来的重量补进东垛。湿盐便宜。两批盐一进一出，秤上分毫不差，差价留在了钱贵手上。等二房把盐提回去，卤水沥掉，他们才知道替多少水付了钱。</p>
+<p>这桩生意最难遮的是船。三批货都有人搬，有人付脚钱，还有人收。钱贵找出吴记三张早就办结的底联，补过纸角，花钱请批验所的书办孙铭把旧号重新誊上去。这样，单看仓里的一套纸，货还在原处。去河埠上问那三家船户，就会问出另一套去处。</p>
+<p>陈管事回来，签收了一份交割簿抄件。他在收件栏留了名，没开包，没认过东垛里的货。钱贵起初觉得足够了。孙铭后来才发现，真翻起旧号来，陈管事只须说他收过一份抄件，余下的事就全得由自己解释。</p>
+<h4 id="line-1-2"><i>02</i>腊月，陆大川先替五个人把钱领了</h4>
+<p>陆大川在现实里做过二十年审计，这回进了错页，落脚的差事是替人搬盐。腊月初三，他向钱贵讨到一份六个人的倒垛活。说好照本月仓簿算，每引六个人合领六文。五十七引，正好每人五十七文。临到结账，钱贵拿旧契的四十三引来算，只给了二百五十八文。</p>
+<p>陆已经跟另外五人把价钱说定，照数分掉二百八十五文，倒贴二十七文，自己那份还一文没拿。他在工票上画了六个圈，头五个记谁领了钱，第六个记自己经手。老秤手周师傅把有日期、活计和骑缝印的半张收进工簿。另一半后来到了孙铭的案头。</p>
+<p>沈昭也已到了仪真。她在现实里买过一份可疑的抄件，正追查一笔旧交易。在这边，她成了吴家守寡的少奶奶。她认得家里人的字，却记不起自己嫁过一个什么样的人。别人向她打听亡夫生前把钱放在哪儿，她倒很想坐到问话的那一边去。这几天她把他的信拆了又收，渐渐摸清了他藏单据的习惯。</p>
+<h4 id="line-1-3"><i>03</i>出事当晚，北窗、东垛和账房</h4>
+<p>老秤手周师傅对上船单，发觉有一批明明已经送走的货又出现在仓簿上。他叫孙铭来核。孙铭见第三趟船的收条还在，听见门口有动静，顺手把它反扣在北窗的黑盘下。手收得太急，右边留了一截白纸。</p>
+<p>来关门的小顺子看见陆大川蹲在地上看绳，又瞥见黑盘边一线白。他跟师父说像雪。师父走到河边就问胡铁头，外头下雪了没有。胡记得这件小事，因为问完不久，老周才带着两只空盏来借小戥子，打算化盐验样。</p>
+<p>后来钱贵把盏端回北窗，盏里真有了冰。他把小顺子领到跟前，让孩子看清楚，又问早先是不是已经见过。小顺子两回说看见白的，都说了实话。钱贵只要别人把两回当作一回，就能把盘底那张收条从孩子的话里抹掉。</p>
+<p>与此同时，老周已把船名另抄了一份，交给阿永，让他送到二房。孙铭想把纸追回来，在东垛拦住老周，两人推搡，老周跌伤，没再应声。老周死在东垛，阿永已经带着纸走了。钱贵赶到，先翻走老周衣袋里的工簿，才去报县。他想让人相信这几天只动过一回垛。谁要是顺着工簿上那几个名字找到脚夫，一个个问他们挪的是什么货，他就圆不上了。</p>
+<p>孙铭没追到船名，折回账房找旧底。原来的陈管事上前拦他，撞上案角，壶把折断，茶水把账页上补过的纸角泡开了。钱贵和小顺子赶来扶人。等这人再睁眼，身体还是陈管事的，记得的却是昨晚替室友抢课的事。</p>
+<h4 id="line-1-4"><i>04</i>钱贵以为买通了孙铭，孙铭其实在等人算对</h4>
+<p>现实里的陈砚学材料，刚在修复行接触过吴记旧簿上的补线，还没看过修复前的照片。他听得懂周围人说话，也认得账上的字。直到看见纸上并排写着管事和副管事的名字，他才知道眼前这个替自己拿蓑衣的人叫钱贵。</p>
+<p>钱贵怕熟人一开口牵出上月换盐的事，又不愿陈管事被写进夹带案。他给孙铭送了一包钱，谈妥先让无亲无故的陆大川顶上，再教陈只答“不知道”“不认识”。孙铭很乐意收钱。他熟知两种引数，拿十四引做文章，正好逼钱贵把唯一能签认原货的人请来。</p>
+<p>孙把腊月工票压在十一月收货条下，单露出“经手陆大川”。陆趁钱贵急着撇清陈管事，故意提起自己头一次来上工。钱贵当众认下腊月初三是他雇的人。这样一来，十一月接货那个经手人便安不到陆头上了。</p>
+<p>陈砚把半票抽出来还给陆，打算趁孙铭摆纸的工夫先报出旧引的斤数。孙铭连他要翻哪条折边都知道。等陈算出总重相同，孙立刻勾掉夹带疑项，放人，拿钱贵送的钱袋压住一份填好斤数的认货文书。照他的打算，陈刚替一屋子人证明两笔账相合，当众再签一下，谁也不会多想。</p>
+<p>钱贵一口认下五十七引，伸手去拿钱袋。陆大川等这句话等了两天，拦住他要钱。钱贵愿补八十四文，却非要收回那半张旧票。陆舍不得给。陈也总算有工夫看清要他签的是什么，先把笔搁下了。</p>
+<h4 id="line-1-5"><i>05</i>第一声锣过后，三拨人各查各的</h4>
+<p>吴记有张办结的旧单，列着保管人交账的三条路。第一声锣先记定人、契号、货和争账，第二声锣收齐能拿来交割的货、原件和现银，第三声锣才结账。一昼夜一声。第一声响过，陈看见草簿的验同格泛了红，木牌上少了一道痕。小顺子一直重复讨蓝边碗的那句话，直到送饭人拿回碗，勾掉小账，他才肯讲别的。</p>
+<p>钱贵这时打算把损失说成仓里受潮，舀了盏底的卤给胡铁头看。胡不肯认。水结冰后，盐更多地留在没冻的卤里，底下一勺尤其不可靠。把全盏融匀了再比，还剩一桩麻烦。谁也没一直守着这两只盏。胡约好天亮当众重开几包。</p>
+<p>陈和陆让小顺子自己指出站过的地方。肩膀抵着门框，眼睛够得着纸边，两只盏口恰好被挡住。先移盏，白还在，抽走收条，白才消失。师父问雪、胡借秤和钱贵后来的问话又能接上。至此他们找到了该去问哪条船。至于盘底的纸是谁塞的，当时屋里只有孙铭最清楚。</p>
+<p>第二天一早，两个人本来要赶船，吃面时听见一句熟悉的话，沿街找了好几处。等他们绕到吴家，沈昭正在陪一个只会倒退的孩子学爬。三人各说了一点进页前的事，互相对上来处，又聊起一家水果店该怎么开。短驳船早走了。胡铁头倒没误事，盐包已经打开，里头的货的确潮。</p>
+<h4 id="line-1-6"><i>06</i>第二声锣以前，少的恰好是能立刻交出来的钱</h4>
+<p>陆改去行栈，又掏了一份脚钱，让送过空袋的人带路。阿永交出的船名、北窗下的收条、门簿、河埠的脚钱和买方收货账逐趟对上。三船恰好把旧盐运完，另有一笔同重的湿盐运进来。买主只剩一包原货没拆。到这一步，受潮的说法才算彻底垮了。</p>
+<p>沈昭在二房找到了数目正好的收银条，差点以为亡夫已经拿过赔款。她记起信里提过的蓝布夹层，取出上联，请钱庄另查出账。那是另一笔周转银。她再去找大柜，拿买主欠款作凭，大柜愿意先垫一部分，明早补齐。陈把旧单翻给他们看，原包得全交，银子得足额付清，二者不能凑在一起抵。第二锣响时，原包只有一包，足银还差一夜。</p>
+<h4 id="line-1-7"><i>07</i>第三天，孙铭被带走，陈砚还得签</h4>
+<p>陆领五名工友来，各自说出实领的钱数。沈把重抄的旧号念给钱贵听。钱贵知道孙铭如果把老周的死也推到自己身上，翻过死人衣袋的事就再难解释。他交出工簿，连孙让他改口的便帖一块交了。两半工票拼得上，陆拿回八十四文。阿永、廊下的人、送水的人分开说出各自见过的一段，东垛的追索和账房里的争夺这才连了起来。县里带走孙铭候问，人命还须另验。</p>
+<p>县里能带走书办，带不走陈名下的保管账。陈若不签，第三锣的清算就落在自己身上。沈先请二房收妥船脚凭据、买家证言和复样，陈另留一份换货异议，才以保管人的身份核对同户、同仓、折合入仓重相同，在验同格具名。东垛的湿盐就此获准按原货交割。二房留下了追钱的证据，能追回多少还得另争。</p>
+<p>这一笔让三个人离开仪真，也把后面各页的验同格用掉了。回到现实，他们照约定去修复行取一本压根不存在的书。陈和陆各自画过的补线，朝向竟然相反。周明远收下原图，又问了一句，交还凭单的小柜台，两人还记不记得？陈记得一枚挂过他袖子的歪钉。沈昭盯上的却是给修复行牵线的人。她那份抄件，就是从他手上买的。</p>
+</div></div>
+<div class="wtail"><div class="wlinks"><a href="#whole-2">接读卷二 →</a><a href="#plot-1">查本卷人物与原理</a><a href="#whole-1">卷首 ↑</a><a href="#plot">五卷总目 ↑</a></div></div>
+</article>
+<article class="wbook" id="whole-2" aria-labelledby="wname-2">
+<div class="wrubric"><b>卷二　／　一条剧情推演</b><span>1912 年 · 大西洋客轮白榆号</span></div>
+<h3 id="wname-2">偏振甲板</h3>
+<p class="wtruth">船长确实晚读了电报。侍者看见的那张纸，恰好举在最希望船长晚读的人手里。</p>
+<p class="wscope"><b>版本</b>交班、错认和自愿委托来自原有构思。兄妹、候补乐手、轮船班次、协议及时刻是这条剧情的推演。</p>
+<div class="wfive"><a href="#whole-1">卷一</a><a href="#whole-2" aria-current="true">卷二</a><a href="#whole-3">卷三</a><a href="#whole-4">卷四</a><a href="#whole-5">卷五</a><a class="windexjump" href="#plot-2">查本卷分场 ↗</a></div>
+<div class="wwrap">
+<div class="wtrack" role="group" aria-label="偏振甲板叙事目录"><b>卷二 · 偏振甲板</b><a href="#line-2-1"><i>01</i>两份货单和一封电报</a><a href="#line-2-2"><i>02</i>两位小提琴手，各自向剧院辞了一次职</a><a href="#line-2-3"><i>03</i>九点四十到九点五十，驾驶台里外的十分钟</a><a href="#line-2-4"><i>04</i>十点零六分，船长第一次看见莉达的名字</a><a href="#line-2-5"><i>05</i>陆大川知道诺拉该赢，仍把试演留给了莉达</a><a class="wto" href="#plot">五卷总目 ↑</a></div>
+<div class="wtext">
+<h4 id="line-2-1"><i>01</i>两份货单和一封电报</h4>
+<p>现实里，林渡经手过两份资料。一份按岸站时间编目，一份附了船图，用的是船钟。林渡清楚两份里头有同一封电报。附图确实另请人画过，值一笔钱。把那封电报也按新发现的材料再收一次钱，他就多赚一笔。卖出去时他把两项合在一起报了价。</p>
+<p>沈昭从卖她抄件的介绍人那里问到了报务日志。她拿旧编号的出处换来一刻钟的查阅时间。陆大川跟去索回先前的寄存款。陈砚进门就被柜里一枚黄铜筒装的尼科耳棱镜绊住了，听说船上的照相师也用过这类光具，比沈还急着翻那一页。三人先后接触日志原件。到了白榆号上，陆在事务房办交接，沈替乘客写信，陈给照相师打下手。</p>
+<h4 id="line-2-2"><i>02</i>两位小提琴手，各自向剧院辞了一次职</h4>
+<p>埃米尔和妹妹莉达从小合奏。哥哥一到快板就抢，妹妹不肯追，每回吵完，他俩都能另外找一个人，详细解释对方如果肯一个人拉该有多好。岸上剧院原本打算让他们下船后一道试演。临到靠港，只空得出一个人的时间。</p>
+<p>埃米尔先去报房，掏钱请剧院把位置留给莉达。他回来告诉妹妹，宁可游到岸上也不肯再同她合奏。妹妹立刻请沈写信，推荐哥哥去拉独奏。报务员贝尔多收了一枚硬币，来问前面那位先生的钱能不能也退给她，两件事才险些撞破。哥哥还替妹妹领着船上这一季的酬金。莉达早写过委托，懒得为了领一笔钱再去事务房排第二次队。</p>
+<p>候补的是中提琴手诺拉。她付过订位费，余下的钱刚够这一趟路。剧院和船方为免乐手到了岸上又白等，预先说好，船时二十一点五十分前，船长知道了点名的急电，就替被点到的人把空档留到靠港。晚了，位置自动转给候补。事务房十点半以前要交回单，缺单由当班经手人赔担保金。这一班是陆大川。</p>
+<h4 id="line-2-3"><i>03</i>九点四十到九点五十，驾驶台里外的十分钟</h4>
+<p>剧院挑了莉达。贝尔收到第 47 号电报，岸站记十九点五十分，船上当班的钟快一小时五十分，记二十一点四十。贝尔抄了两联。信差乔只用了三分钟，就把信封交给驾驶台的莫尔。莫尔记下电号，夹进红夹。再过四分钟交班，接班的戴维把夹里两件待呈的东西逐一抄进交接簿，一封急电，一张改过的演出单。</p>
+<p>这封电报送得很快，却在离船长最近的地方停了下来。莫尔以为下一班一转身就会递，戴维打算连同船长落下的眼镜一起拿来。交接簿上只记电号，保留期限却写在封套里的电文上。戴维不知道三分钟以后就要换人，先去找了眼镜。船长站在玻璃窗里，手上什么也没有。</p>
+<p>窗外，诺拉正帮埃米尔改今晚的曲目。兄妹闹着要分开，照相师还按旧节目给两人排位置。驾驶台收到的是交班前更过一次的节目单，诺拉在外头拿的是又改了一遍的那份。诺拉举起自己手里那张改了两次的节目单，隔着走廊给照相师指，要把双人合影改成一人一张。她盼着候补转正，倒也没为了这件事耽误人家的演出。</p>
+<p>侍者端着柠檬水从斜面走来。窗里有一位左肩补过金绦的船长，玻璃上正映着廊灯下的一张亮纸。侍者站的地方，两样东西恰好叠到了一处。他看见船长低着头，胸前有张白纸，纸还动了一下。那一下是诺拉换了只手。他认得船长，也确实看见了纸，以后向谁回忆都说船长当时正在读信。</p>
+<h4 id="line-2-4"><i>04</i>十点零六分，船长第一次看见莉达的名字</h4>
+<p>二十一点五十分过去，急电还在夹里。二十二点零六分，戴维递到船长手上。船长拆开就发现莉达的姓少了一个字母，借铅笔写了张更名条。船上这时出现了两拨都能说出细节的人。侍者敢拿一晚小费担保船长早就看了，船长连哪一个字母拼错都记得。事务长拿这两段话一接，便让陆把名额填给莉达。</p>
+<p>陆查到戴维，知道交接时信封尚未呈上。沈问船长第一次看到错字时用了谁的笔，戴维找出了标着十点零六分的呈条。两个人各得了一头，差的恰是侍者看见的那几分钟。诺拉听说有人凭窗下的一眼要把位置给莉达，马上交出自己那张演出单。她比谁都希望陈弄明白当时她站在哪里。</p>
+<p>陈让莫尔站在玻璃里面，诺拉在外廊照旧举纸。侍者一回到送水的位置就认出了原先那一幕。陈借来照相师的棱镜，对着玻璃转。按这扇窗的设定，斜看过去与玻璃法线约成五十七度，反光集中在一个偏振方向。棱镜转到一定方位，把纸的反影压暗，船长胸前那条原先被盖住的吊带就清楚了。侍者还叫陈转回去两次。他这才注意到，屋里的人已经走了一步，纸还在原处。</p>
+<h4 id="line-2-5"><i>05</i>陆大川知道诺拉该赢，仍把试演留给了莉达</h4>
+<p>事务长见回单难填，提议请埃米尔代妹妹辞掉试演。领钱那张委托大家都认，哥哥又一直嚷着要拆伙，似乎一支笔就能了事。埃米尔把酬金领了，把推荐妹妹的电报底稿摊到桌上。莉达也拿出推荐哥哥的那封。两个人刚明白对方花钱做了什么，又为谁该去试演争起来。陆只问了莉达本人一遍。她想去。</p>
+<p>现在陆有两条路，两条都能按时交单，取回自己的担保金。按船长确实知道的时刻填，诺拉已经得了位置。按驾驶台代收的时刻填，就得动用错页的收讫格，把中转收件当作船长已经知情。陆一路追到信差，知道快到期的那几分钟全耗在船方手里。他不愿由莉达来担这场耽搁，终于选了后一条。</p>
+<p>陆把二十一点四十三分收件和二十二点零六分初读并排写下，船长签认了后一行。莉达自己签应试书，沈谈回诺拉的订位费。诺拉拿了退款，把莉达另给她的路费条退了回去。她要兄妹再合奏一曲，曲子由她挑。两人都已经把刚才的话说得太满，最后各自搬了一把椅子去找诺拉，谁也没去叫对方。那一晚两人合奏，诺拉坐在第一排。靠港后的试演席仍归莉达。</p>
+<p>收讫格随交卷注销。陆记下了事务房交单口的尺格。三人回到现实，对过两套钟、电号、呼号和那个漏掉的字母，认出两件商品里那封相同的电报。沈顺着账上反复出现的化名查誊件人，周明远却请陈把窗户朝哪一舷和柜台朝哪一边分开画。卖家肯谈退款了。沈用线索换来的查阅权，陆垫的寄存款，钱该退给哪一个？旧历社为这件事开了会。</p>
+</div></div>
+<div class="wtail"><div class="wlinks"><a href="#whole-3">接读卷三 →</a><a href="#plot-2">查本卷人物与原理</a><a href="#whole-2">卷首 ↑</a><a href="#plot">五卷总目 ↑</a></div></div>
+</article>
+<article class="wbook" id="whole-3" aria-labelledby="wname-3">
+<div class="wrubric"><b>卷三　／　一条剧情推演</b><span>1978 年 · 极北联合观测站</span></div>
+<h3 id="wname-3">五十九秒多数决</h3>
+<p class="wtruth">陶林没动任何一张选票。他只把广播台的方案挪到最后，就能让三名代表亲手把带子交给他想要的人。</p>
+<p class="wscope"><b>版本</b>三人偏好与表决循环取自原有构思。母带归属、调序经过、倒计时和车开以后的事按这次推演讲完。</p>
+<div class="wfive"><a href="#whole-1">卷一</a><a href="#whole-2">卷二</a><a href="#whole-3" aria-current="true">卷三</a><a href="#whole-4">卷四</a><a href="#whole-5">卷五</a><a class="windexjump" href="#plot-3">查本卷分场 ↗</a></div>
+<div class="wwrap">
+<div class="wtrack" role="group" aria-label="五十九秒多数决叙事目录"><b>卷三 · 五十九秒多数决</b><a href="#line-3-1"><i>01</i>旧历社要投票，林渡想卖给他们半张议程表</a><a href="#line-3-2"><i>02</i>老孟每晚都让大伙儿自己选片</a><a href="#line-3-3"><i>03</i>次日清早，丘禾已经离站</a><a href="#line-3-4"><i>04</i>陶林知道每个人的底线，也知道老孟昨晚放了什么</a><a href="#line-3-5"><i>05</i>左席助手看见陶林站起身，替他多猜了一步</a><a href="#line-3-6"><i>06</i>正式表决用了五十九秒，陆大川犹豫得比这久</a><a class="wto" href="#plot">五卷总目 ↑</a></div>
+<div class="wtext">
+<h4 id="line-3-1"><i>01</i>旧历社要投票，林渡想卖给他们半张议程表</h4>
+<p>为了那笔退款，有人提议先问归谁，有人主张先扣画图的钱，还有人想把钱留在社里买资料。周明远从档案里找出一份旧会议记录，想看看以前几方都不同意时怎样办。林渡正好有同一场会的另一版议程。他愿把议题白送给陆，先比哪两项要另外收钱。陆把两张纸往灯下一叠，一个字都不差，认定林这门生意要做到头了。</p>
+<p>三人接触的原件是周拿来的旧会议记录。进页以后，陆管发运，沈负责速记，陈给驻地的放映员老孟帮忙。林手里那张先后顺序不同的草稿还留在现实。那上头多出来的价钱，陆当天晚上就知道贵在哪里了。</p>
+<h4 id="line-3-2"><i>02</i>老孟每晚都让大伙儿自己选片</h4>
+<p>驻地有三部片子。杜青最喜欢喜剧，其次侦探片，最后才肯看歌舞片。罗平宁愿猜凶手，猜不成就看人跳舞，最怕大家一块笑。易澜刚学会几步舞，没舞看愿意看喜剧，最讨厌的就是罗平看到一半告诉她谁是凶手。三人各排一遍，谁也没有把谁的头名排在同一个位置。</p>
+<p>老孟让陈砚随便点一部自己最不想看的。陈点了歌舞片。老孟先让喜剧和侦探片比，杜青和易澜选喜剧，侦探片当场出局。喜剧碰上歌舞片，罗平和易澜又一齐选了歌舞片。陈很快发现，无论自己讨厌哪一部，老孟只要先拿另外两部去比，留到最后那部就能赢。</p>
+<p>道理就在这三个人身上。喜剧能赢侦探片，侦探片能赢歌舞片，歌舞片又能赢喜剧。第一轮刚好替最后出场的片子淘汰掉了它唯一的克星。罗平试着把侦探片放到最后，果然轮到它赢。众人再也不肯让老孟一个人定次序。那晚散场时，最可惜的就是老孟。眼看就要学会歌舞片里的第二支舞，他又得陪罗平从头猜凶手了。</p>
+<h4 id="line-3-3"><i>03</i>次日清早，丘禾已经离站</h4>
+<p>站里的录音员丘禾出发去外点以前，把一卷母带交给陆，请他搭早班雪地车寄给家人。带子的一面录着一家人轮流唱生日歌，另一面曾借给站里，正巧录下一段难得的冰裂声。丘禾只答应借一面用，想的是等人誊一份走，家里的歌照旧寄。他走后备用机一直没修好，站里只剩一台能转的机器。</p>
+<p>沈想过直接剪开。陈和老孟拿计数器标了冰裂声的起止，又翻面倒回去听那一截。那一截上，家里的歌正唱到一半。两段声音记在同一段带基的不同磁道，剪刀一下去，两边都断。车开以前又找不到第二台机器来翻录。整盘先往哪儿去，站里得有个决定。</p>
+<p>三个去处很快摆在桌上。A 由杜青的车按原约寄回家。B 交罗平封存，等备件到了复制，下一班车再寄。C 让易澜交广播台，台里有机器，先录节目再转寄。三方都承认家人唱歌的那面不能播。丘禾本人已经联系不上，唯一一张写着他亲笔委托的纸交代的是寄回家。</p>
+<h4 id="line-3-4"><i>04</i>陶林知道每个人的底线，也知道老孟昨晚放了什么</h4>
+<p>沈请三位代表把各自能接受的次序写在意见条上。杜青答应交家书，交不成宁愿留站，不愿经陌生人转手，排 A、B、C。罗平最想自己保存原录，退一步肯让广播台抢录，直接寄走最怕失去资料，排 B、C、A。易澜急着赶节目，赶不上就别让一家人白等，排 C、A、B。</p>
+<p>副站长陶林给三张意见条逐一签了收时。他也想让广播台拿到带子。广播台当天就能复制，家里说不定比等修机还早收到歌，他还能交出一段赶得上节目的录音。前一晚老孟摆弄过的电影票就在手边。陶林把片名换成去处，背面推了三轮，在 C 上画了个圈。</p>
+<p>会上原先张贴的是 C 和 A 先比，胜者再对 B。照此顺序，先由罗平和易澜淘汰 A，再由杜青和罗平淘汰 C，带子归站里。陶林借口誊一份清楚的给速记员，把次序改成 A 先对 B，C 最后上。杜青和易澜会先淘汰 B，罗平和易澜接着就会把带子送去广播台。他料准了三个人都肯老老实实投票。</p>
+<h4 id="line-3-5"><i>05</i>左席助手看见陶林站起身，替他多猜了一步</h4>
+<p>开会前有过一遍计时演练。陶林站起来看低处的秒数牌，报了剩余时间，又出去誊稿。左席助手看见这两个动作，以为他趁机看了中席的票。沈收到两版议程，核出末位确实换过，一时连自己的速记桌也让人搬去复原现场。</p>
+<p>陈按地面旧印支回矮隔板。左席坐着，低牌和中席桌面都挡着。站起来以后，从一角看得到低牌，视线仍越不过中席票面前那层遮挡。助手重说一遍，自己看见的只有陶林起身，听见的只有他报秒。易澜不明白大家为什么非在隔板旁边挤来挤去，上午三个人早就当着陶林的面把话说尽了。</p>
+<p>沈翻出三张有收时的意见条，老孟拿回背面画过圈的电影票，陶林这才把自己的推算和理由一齐说了。他的建议有人赞成。可要把次序恢复成原样，沈手上有三名代表先前签见过的张贴稿。陆比在场任何人都明白，这张纸只消再换一回，他就能让丘禾的带子随车走。</p>
+<h4 id="line-3-6"><i>06</i>正式表决用了五十九秒，陆大川犹豫得比这久</h4>
+<p>陆有两种办法守约。把 A 排在最后，家里赢。或者请杜青索性弃权，按站里定下的规则，三张完整排序缺一张就没有有效决议，旧寄件单照办。杜青不肯装弃权。陆看了看老孟的三张电影票，把三种排法的结果全读给大家听，连自己答应过丘禾什么也一起说了。沈恢复最早公示的顺序，允许三个人重新排。没人改。</p>
+<p>五十九秒从交封票才开始算。前十五秒收票，接着十秒核人名和排序，再用十秒揭票。第三十五秒到第四十五秒，C 以两票胜 A。到第五十三秒，B 又以两票胜 C。最后六秒复唱，没有待核异议，留站通过。倘若计满还差一项，白牌翻过来，结果就会是无决议。罗平在接收栏签了名，跑去拿封套。</p>
+<p>陆手里却还攥着一张寄往家里的委托。站里已经决定要带子，丘禾没答应把带子留下。发车前改派单上得有权利人的授权，否则陆要留下候核。罗平能签自己收过，没法替丘禾答应。最后沈把原案里约好的封存期限和禁播条款一并抄进附件，陆动用公议，让这一次多数决替丘禾作了改派授权。</p>
+<p>车开走时，家人没收到那卷歌。三人已经离页，所以都没见到接下来的事。丘禾回来先去找陆，才去找罗平。等备用机能转了，他一直坐在旁边听完复制，亲手把母带封好，搭下一班车寄走。家里后来听到那首歌，生日已经过了。陆回到现实第一件事就是找那班车的日期。会议记录到罗平签字就结束，谁也没给他记这一行。</p>
+<p>沈却发现两份号称独立写成的会议记录，把一个字写错在同一处，连划掉的斜笔也一样。林渡卖的先后顺序确实有用，两份稿费却得另查。周收走了沈画的发运台背图。顺着誊件人的借阅记录，一位老社员找上门来，带着一张签在二〇二六年的试制件检验卡。</p>
+</div></div>
+<div class="wtail"><div class="wlinks"><a href="#whole-4">接读卷四 →</a><a href="#plot-3">查本卷人物与原理</a><a href="#whole-3">卷首 ↑</a><a href="#plot">五卷总目 ↑</a></div></div>
+</article>
+<article class="wbook" id="whole-4" aria-labelledby="wname-4">
+<div class="wrubric"><b>卷四　／　一条剧情推演</b><span>2026 年的检验卡 · 2030 年的母船与深海站</span></div>
+<h3 id="wname-4">深海延迟</h3>
+<p class="wtruth">唐芮在舱里练节拍，岸上险些把它播成了海里的怪声。纪遥答应的是保留原带，她作答时，带署名的新问题还在海水里往下传。</p>
+<p class="wscope"><b>版本</b>声程下界和五舱布局取自原有算例。节目、声源、人物、编号和交班结果均为推演。时间按虚构当班记录叙述。</p>
+<div class="wfive"><a href="#whole-1">卷一</a><a href="#whole-2">卷二</a><a href="#whole-3">卷三</a><a href="#whole-4" aria-current="true">卷四</a><a href="#whole-5">卷五</a><a class="windexjump" href="#plot-4">查本卷分场 ↗</a></div>
+<div class="wwrap">
+<div class="wtrack" role="group" aria-label="深海延迟叙事目录"><b>卷四 · 深海延迟</b><a href="#line-4-1"><i>01</i>二〇二六年，两个人把两个编号写在了一张卡上</a><a href="#line-4-2"><i>02</i>当天早些时候，唐芮又敲错了一个音</a><a href="#line-4-3"><i>03</i>十八点零四分，两句话在海里迎面经过</a><a href="#line-4-4"><i>04</i>陈砚只能算出她来不及，沈昭才知道她答了谁</a><a href="#line-4-5"><i>05</i>一边在找坏了四年的设备，另一边在找一张会走的椅子</a><a href="#line-4-6"><i>06</i>真正播出去的，是两个人重新弹的一小节</a><a class="wto" href="#plot">五卷总目 ↑</a></div>
+<div class="wtext">
+<h4 id="line-4-1"><i>01</i>二〇二六年，两个人把两个编号写在了一张卡上</h4>
+<p>老社员在试制件检验时管样架。他在卡片正面写了样架编号 17，临走把铅笔借给搭档。搭档在背面补的是配套录音附件 71。卡订进册子，“附件”两个字压在装订边里，留在外面的是刚好倒过来的一对数字。过了些日子，老社员自己再看，也认定有人把 17 写反了。</p>
+<p>他来旧历社，原想把这件小事问明白。他记得借过笔，忘了借给谁。周明远替他找当年的借阅登记。陈、陆、沈先分开抄下卡片正背面还看得见的字，接触原卡后，到了四年以后的同一批设备档案旁。这回陈管母船上的旧档，陆管换班前的资料移交，沈昭在水下站里编录音目录。三个人隔着至少一千八百米海水。</p>
+<h4 id="line-4-2"><i>02</i>当天早些时候，唐芮又敲错了一个音</h4>
+<p>深海站的五个球舱串在一起。站务员唐芮趁换班前有空，把一小节难弹的曲子放到折桌上，用指节练左右手。她每回到同一个地方都早进一下，自己数到错处，又从头来。隔壁正有两路拾音在工作。桌子跟着响，室内那一路把它录得尤其清楚。后来被剪给母船试听的十几秒，恰好去掉了她低声数拍和抱怨自己的部分。</p>
+<p>当班录音师纪遥拿着耳机找沈。她怀疑声源就在站里。沈一边听一边随手敲，远处有人回过来，连她故意多敲的一下也学。两边足足来回了三轮。回她的是实习生阿阮。他刚吃完饭，坐在第五舱侧边抄谱，先前唐芮练习时他根本没在场。后来查案，这两场敲桌子一度被算在了同一个人头上。</p>
+<p>水面上，节目编辑齐悦刚好欠一段开场。样音一遍遍重复，像有什么东西试着敲出一支曲子。她给节目起好了名字，叫“深海来客”，连发现者纪遥的署名也排进了播音稿。她只听过短样，没听过那段有人数错拍子的原声。</p>
+<h4 id="line-4-3"><i>03</i>十八点零四分，两句话在海里迎面经过</h4>
+<p>这班的光缆已经断了，船和站之间只能靠声学链路通话。资料单要分别结清内部保管、公开播出和署名。节目可以撤，原录的保管去向不能悬着，交不清资料的陆就得留下候核。小满在船上抄报，手边的表格每个单号只收一条短答。</p>
+<p>齐悦先问原带能否留站待查。她等了片刻没听见回应，见接线的时间快到，紧接着追问今晚能否公开播出，末了又加了一句“再署你的名”。第二问最后一个字发完，母船的记录是十八点零四分十秒整。</p>
+<p>同一段时间，海底的纪遥才处理完第一问。她朝沈确认了一声“原带？”，按下话键答了“同意”。这句短答往上传的时候，齐悦的新条件还在往下走。纪遥松开话键才听见署名那一句，马上跟沈说，她连这声音是从哪儿来的都不能确定，绝不会答应把自己的名字打上去。</p>
+<p>十八点零四分十一秒，母船收到“同意”。小满刚抄完第二问，顺手把答词填在它下面。齐悦把署名条交给播音员。海下的人还在讨论怎样拒绝，船上已经在问纪遥的名字里是哪一个“遥”。</p>
+<h4 id="line-4-4"><i>04</i>陈砚只能算出她来不及，沈昭才知道她答了谁</h4>
+<p>陆先找到船上同一台设备留下的收发时间。陈再核通路记录，排除了另有快线的可能。按这次行程的条件，声波单程至少走一千八百米，每秒至多走一千六百米。光是把最后这个新条件送到，再把一个答音送回来，最快也要两点二五秒。船钟只隔了一秒，算上全部计时误差最多一秒一。纪遥即便听完立刻开口，最早也得在十二点二五秒才传得回来。</p>
+<p>齐悦还有一条说得过去的解释。纪遥也许听到公开播放几个字就猜出了后面，提前答了。沈让纪遥把站内那一分钟从头放起。屋里的录音收到了她先向沈反问的“原带”，按键记录标出答音，接收记录又标出第二问到达的先后。两头用同一条消息的序号相认，各自只排本机上的先后。第一问、答应保管、第二问，前后没有插进别的请求。齐悦这才把署名撤了下来。</p>
+<p>她还舍不得那段开场，想不提发现者，单放声音。纪遥回了一句，节目准备把它介绍成什么？这才轮到母船和站里各自去找那个敲桌子的人。</p>
+<h4 id="line-4-5"><i>05</i>一边在找坏了四年的设备，另一边在找一张会走的椅子</h4>
+<p>陈翻出样架 17 当年的试录，里头有一段很像的重复杂响，检验记录写着接触异常待复核。齐悦连第二个节目名都想好了。陆请库管把历年退换清单摊开。旧架验后就已退还，后来换过。跟到今天的录音附件另有编号，正好是 71。旧记录可以说明当年出过杂响，拿它认定此刻这段声音也由那件旧架造成，却连东西都没对上。</p>
+<p>水下值班员坚持他沿五舱中线看过，尽头的椅子空着。沈走到第五舱，发现阿阮把另一把带轮子的椅子滑到了侧面。按这版站图，首末舱心相距二十五点六米，沿中线能看过去，往旁边平移一米七三，平行的视线就会被舱壁拦住。值班员能望见那么远的一把空椅子，旁边坐了半天的人却一直没入眼。</p>
+<p>阿阮承认刚才同沈玩了三轮，翻到早先那一段录音，他倒听出了唐芮这星期一直练不过去的地方。纪遥调出没剪的原录，最响的室内一路上，唐芮数错后重新起拍的声音还在。沈请唐芮在原桌、另一张桌子上各敲一遍，中间再停一段。唐芮听完只肯认原桌那一段像她，又坚持她今天已经练会了，非要重录。</p>
+<h4 id="line-4-6"><i>06</i>真正播出去的，是两个人重新弹的一小节</h4>
+<p>齐悦撤了原来的预告，征得唐芮和阿阮同意，请他们专为节目重新演奏。原来那段仍由纪遥保管。小满这才发现，自己刚才把公开和署名写进同一行，连本来答应了的保管也没法在那张单上单独结清。况且这回要封存到下班复核，先前那句留站待查没约定时限。</p>
+<p>陆让小满保留错单，整行划废，另开一个单号。纪遥亲自划去公开与署名两项。陈请齐悦先别插话。沈和纪遥听完全句，纪遥复述单号、用途和截止时间，陆核回，纪遥才答最后那声“同意”。这回全线只有这么一个问题，两端也都留了原声。柜上那张只容短答的交接单仍须用允诺格指明它答的是当前这一问。小满落下答词，陆交册，第四格注销。</p>
+<p>节目播出时，唐芮和阿阮果然还在同一个地方抢了一拍。沈离开前记下交接台旁夹纸缝的位置。回到二〇二六年，老社员按日期找到了借笔的搭档，搭档拿来留底，背面完整写着“附件 71”。那张旧卡从头到尾没写错。真正多了一笔的，是周明远送回来的整理图。沈见面前存下的原图上，夹纸缝旁边分明没有那个红点。</p>
+</div></div>
+<div class="wtail"><div class="wlinks"><a href="#whole-5">接读卷五 →</a><a href="#plot-4">查本卷人物与原理</a><a href="#whole-4">卷首 ↑</a><a href="#plot">五卷总目 ↑</a></div></div>
+</article>
+<article class="wbook" id="whole-5" aria-labelledby="wname-5">
+<div class="wrubric"><b>卷五　／　一种终局推演</b><span>现实 · 旧历社与寄存室</span></div>
+<h3 id="wname-5">退票终点</h3>
+<p class="wtruth">原册当年被人送出去翻拍，许栀根本没准它出门。后来周明远为了找到回访的入口，偷偷把四幅图上本来不齐的地方描齐了。两件事隔了好几年。</p>
+<p class="wscope"><b>版本</b>全卷为终局推演。许栀与退票办法沿用上一版设想。范成、何岚、原册的真实去向及周明远的动机是本次新拟的幕后经过，小说底稿尚未确定这些答案。</p>
+<div class="wfive"><a href="#whole-1">卷一</a><a href="#whole-2">卷二</a><a href="#whole-3">卷三</a><a href="#whole-4">卷四</a><a href="#whole-5" aria-current="true">卷五</a><a class="windexjump" href="#plot-5">查本卷分场 ↗</a></div>
+<div class="wwrap">
+<div class="wtrack" role="group" aria-label="退票终点叙事目录"><b>卷五 · 退票终点</b><a href="#line-5-1"><i>01</i>最早发生的事，许栀只答应拍一张封皮</a><a href="#line-5-2"><i>02</i>周明远先有一张图，后来才有四次见闻</a><a href="#line-5-3"><i>03</i>林渡要保住自己的生意，反倒拆了周的台</a><a href="#line-5-4"><i>04</i>沈盖住图的一角，陈把自己的预测先写下来</a><a href="#line-5-5"><i>05</i>三个人明知图靠不住，还是去了寄存室</a><a href="#line-5-6"><i>06</i>三张退票，和一锅用不完的浆糊</a><a class="wto" href="#plot">五卷总目 ↑</a></div>
+<div class="wtext">
+<h4 id="line-5-1"><i>01</i>最早发生的事，许栀只答应拍一张封皮</h4>
+<p>陈砚头一回去仪真以前，旧历社有一本私存的《错页录》。里面收的是社员各自回来以后讲述的经历，夹着借阅记录和往来信。许栀替人修书，这一册归她。她把书暂放在寄存室，拿走一张带柜号的存根。社里想给几份旧材料配图，问她能不能先拍一张封皮。她在回信上写了“可以”。</p>
+<p>那个周末，许栀还约过陈砚去修复行学调浆糊。陈砚觉得改天也行。后来许栀去世了，陈砚一直没学会。修复行的后门恰好对着寄存室，这件事他往后越想越觉得可惜。假如他去了，许栀在那里，他也在那里，谁把书抱出去的，大概一眼就能看见。</p>
+<p>当时社员已经投票同意调阅，陆大川还帮忙数了票。寄存员范成急着在展出前把图备齐，托晒图店的何岚带机器来。何岚看过书，说折进书脊里的几行字得回店里摊平才能照。范成这才另写一封信，问许栀可否把整册带走。给许栀的取件通知随信送到她留的地址，寄存室先签了代收，信还没转到许栀手上，何岚就来催了。</p>
+<p>范成手上已有一张全社同意的决议、一张寄存室签收的回执、一句亲笔的“可以”。柜上还留着按原册做的摹本，连封皮的缺角都描过。他想着店就在隔街，下午照好，晚上放回，索性把先前那封回信夹到新申请后面，在经手簿上写成存主本人放行，把原册交给了何岚。</p>
+<p>那天下午，何岚照完发现书脊松了，给范成捎了信。范成怕拿一本散了线的书去见许栀，托她先送去重新装订。装订铺按送件人“何岚”收书，把卸下的封皮和内页分作两包。装订铺把待缝的内页留到下周，何岚先把封皮和照片送回去。内页夹在同批未取的散帖里，铺子搬迁后，一直收在何岚名下那箱旧活里。等范成自己拿寄存人的名字去找，铺里查不到许栀的单，他才发觉找不到书了。何岚只记得自己替寄存室送件，也没想到那包内页竟登记在自己名下。他怕一追问就得解释那句“可以”是哪天写的，从此只肯指着登记簿说许栀许过他。</p>
+<p>这就是本版中原册的去向。旧历社的人只知道书找不到了，许栀名下多了一笔擅自放行私存资料的旧账。何岚把书送去过哪家装订铺，直到故事结束他们也没查到。</p>
+<h4 id="line-5-2"><i>02</i>周明远先有一张图，后来才有四次见闻</h4>
+<p>社里一直有人传说，凭寄存室的回访票，能按簿上的一页去见那一天的人。周明远手里只有许栀留下的存根，示意图残了一半。他从林渡手里买过一份带柜台图的旧印样。图上有两枚钉眼、一道缺口，投递口旁边还有一个小红点。纸角写着“据印样补”。周很想知道，那地方是不是别人也能找到。</p>
+<p>北仓那次，陈砚记得袖子挂过歪钉，陆画的补线却跟他相反。周把两张图收好。客轮那次，陆画了事务房递件人的位置，周又向陈要了舷侧朝向。极北那次，沈昭量过隔板，顺手记了发运台的尺格。最后从深海回来，沈独自画出了夹纸缝。四个地方大小、年代全不相同，偏在交还凭单的最后几步，都有一段带两枚钉眼的短柜台。</p>
+<p>周只取四次回忆里柜台那一小段来比。他把从背面记下的第一张转正，照旧印样补上缺失的红点，遇到第四张图对不齐，便把那条标记往右移了。他在自用校样上留着虚线，旁边批了一句“依寄存室印样补齐，待返人确认”。</p>
+<p>他想把一张整齐的图给众人看，最好有谁能脱口说出，那个地方他去过。若先把自己的猜想交代清楚，他怕大家只肯挑错，不肯跟他一道试。发出净稿时，他把虚线和说明都裁掉了。陈看到四张图重在一起，当晚就挑了许栀约他学手艺的日子。周没想到陈选得这样快。他原来只想借大家的记忆验证自己，到这会儿也舍不得把校样拿出来了。</p>
+<h4 id="line-5-3"><i>03</i>林渡要保住自己的生意，反倒拆了周的台</h4>
+<p>林渡一眼认出了自己卖出去的旧图。他追问那半行小字去哪儿了。沈和他谈妥，供稿人的姓名封存给当事人核查，收过几次钱、交过什么版本，必须逐笔留下。林要护住给他供稿的人，也不愿别人把周画的红点算在他的账上，这才拿出全张和交寄副本。</p>
+<p>陆和沈沿着第二卷的两套钟、第三卷那一个划掉的错字往回追，终于弄清六位声称见过柜台的人是怎么来的。一位亲历者讲过，另两位听他讲，三位照着誊稿再抄。常用的化名是几个人共用的誊件公号。一个老社员当年只顾画早饭，连醋碟在图纸上压出的半圈也画进去了。原稿上的半圈还在，正好让他们找到最早讲这件事的那次聚会。</p>
+<p>林卖过两回的船电确实只有一封，第二次所附的图却另有人画。陆只追重复的电文钱，画图的钱照付。把两笔分开一看，才发现林交给周的那张旧印样早有红点。那时他们还没进深海站。即使第四张图也有个一模一样的红点，周也早就知道应该往哪儿画。</p>
+<h4 id="line-5-4"><i>04</i>沈盖住图的一角，陈把自己的预测先写下来</h4>
+<p>陈只许整张纸平移、旋转和等比缩放。看字朝哪边，先定正背。两枚钉眼定位置和大小，第三处缺口检查有没有转反。沈把第四张图投递口旁那一角盖住。陈依据前三张整理图，算出最后那个点横着应该落在尺格的零点九四米处。揭开，沈原来画的是零点五六米。两者差了三十八厘米。</p>
+<p>一张凭记忆画的图，差三十八厘米也有可能。陆去查谁借过原稿，沈找出见周以前就发给自己的存图，陈又拿一张两角不齐的纸，请周像往常一样帮忙整理。周顺手把两角对了起来，问这回要不要留铅笔虚线。沈说要，连上回的也要。</p>
+<p>周取出校样袋。原稿、写过批注的校样、发出去的净稿一张张排开，哪一点新添，哪一笔移过，最后裁掉哪半行，周都认了。他没有经手当年那次取书，也没有安排北仓、客轮、驻地和深海发生的事。他动过的是他们回来以后交给他的图。四次经历里相似的柜台仍值得查，那一个精确的落点却是他画出来的。</p>
+<h4 id="line-5-5"><i>05</i>三个人明知图靠不住，还是去了寄存室</h4>
+<p>陈拿存根上的号码和旧借阅册对上，确定那是柜号。没有红点，也还有这张真实存在的存根。三人接触同一件原件，进了寄存室。周和林留在现实，守着没裁过的校样。这一次陈想去见许栀，沈想回仪真找吴家那几封信，陆想看旧案当天到底谁接了书。三个人各自挑了一页。</p>
+<p>窗口的规矩印在背面。领到册页才能换当天的回访。申请人交件以前可以本人撤回，退掉本次预约。正式交件后，凭证不齐就得留下等核。关窗以前，开过票的人各交一张办结联或者撤件联。排在他们前面的客人临时改了主意，亲手退了明天的预约，拿了撤件联就走。陆特意等着看他走出了哪扇门。</p>
+<p>柜里只有一份摹册。想凭许栀那张存根补领，先得让摹册取得原物资格，再证明她知道有人来领、授权眼前的经手人、同意这一次把书带走。四件事少一件，柜员都不能把摹页当作能换回访的原页发出来。别的客人有原件或本人到场，照常办。他们这宗恰好四处全缺。</p>
+<p>第一处，页数、尺寸、缺角全合，摹册还是后配的。能拿相同抵原物的验同，陈在北仓用过了。第二处，取件通知有寄存室的章，缺许栀本人接过的证据。能拿代收抵知情的收讫，陆在客轮上给了莉达。</p>
+<p>第三处，社内调阅决议上有陆本人的签字，他记得那天赞成的票还不少。能让大家的票抵私人委托的公议，已经用在丘禾的母带上。第四处，沈把两封信按折痕和日期分开，许栀亲笔写的“可以”答的是拍封皮。问整册能否带走的信寄得更晚。最后一次让答词归到眼前问题上的允诺，已经留在深海站。</p>
+<p>这时他们只查到了范成当年留下的经手号和一句被挪错位置的答复。范成拿书干了什么，何岚是谁，还远远轮不到他们知道。偏偏看清那一天发生过什么的机会，就印在陈手里那张票上。只要递交，柜员便会收下。可票递过去，先到的会是四项核验。四处都过不去，陈连窗口都离不开。</p>
+<h4 id="line-5-6"><i>06</i>三张退票，和一锅用不完的浆糊</h4>
+<p>陆先退自己的。他已经记住经手号，回现实还能查。沈宁可以后再循吴家的线索走一遍，也不肯把自己的票留在窗口替陈拖时间。她问陈要笔，签完名字，把笔递回去。陈等了一阵，确认另外两个人的时限不能借给自己，才在自己的撤件联上写了名。三个人退掉的是今天的新申请。柜员把许栀那张旧存根放回原处。</p>
+<p>三人回来，沈依照记下的日期找到了现实里的收信人，获准留下问封皮和答应拍照的上下句。陆把经手号交给保管处。林退了重复的钱，周把四张原图还给各人，另用一张覆纸画自己的猜想。旧登记簿“本人放行”那一行边上添了一份能重查的异议。许栀没有被正式洗清，回访票究竟能不能通到她还在的那天，也没人试成。</p>
+<p>同一时候，何岚名下那箱散帖还在。哪天真有人找到它，得先知道那册书曾经换过一次送件人的名字。陈砚那时在修复行，终于请人教他调了浆糊。第一锅做多了，他给旧历社打电话，问谁家有书坏了，最好坏得多一点。</p>
+</div></div>
+<div class="wtail"><div class="wlinks"><a href="#outcomes">其他结局设想 →</a><a href="#plot-5">查本卷人物与原理</a><a href="#whole-5">卷首 ↑</a><a href="#plot">五卷总目 ↑</a></div></div>
+</article>
+</div>
+<div id="breakdown">
+<div class="pheading"><div class="overline">分场索引　/　71 节 · 人物与原理</div><small><a href="#volumes">回到签押表 ↑</a></small></div>
+<h3>按人物、证据和经过查分场</h3>
 <p class="pintro">卷一前三节已有正文。底案和暂拟取自写作手记。后四卷先列原有轮廓，标作“推演”的段落是为串起剧情新拟的写法，尚未定稿。</p>
+</div>
 <div class="ptabs" role="group" aria-label="切换完整剧情"><a href="#plot-1"><small>01</small>盐引残页</a><a href="#plot-2"><small>02</small>偏振甲板</a><a href="#plot-3"><small>03</small>五十九秒多数决</a><a href="#plot-4"><small>04</small>深海延迟</a><a href="#plot-5"><small>05</small>退票终点</a></div>
 <div class="episode" id="plot-1">
+<a class="windetail" href="#whole-1">↑ 卷一《盐引残页》全知叙述</a>
 <div class="prubric">卷一 · 盐引残页　 /　天启四年腊月 · 仪真</div>
 <h3>人放了，货还在，谁欠谁的？</h3>
 <p class="summ">一名来讨工钱的脚夫险些替人认了上月的货。陈砚把他救下来，才发现县里来的人巴不得自己当场算对。只要他顺手在下面签个名，早就卖掉的两万多斤干盐便有了着落。偏偏见过船单的老秤手死了，剩下最管用的证人，正急着去还人家一只碗。</p>
@@ -789,6 +1069,7 @@ footer a{color:var(--red)}
 <div class="pnav"><a href="#case">回看三夜底案</a><a href="#plot-1">本卷开头 ↑</a><a href="#vol-1">看签押演示</a><a href="#plot-2">接读卷二 · 偏振甲板 →</a></div>
 </div>
 <div class="episode" id="plot-2">
+<a class="windetail" href="#whole-2">↑ 卷二《偏振甲板》全知叙述</a>
 <div class="prubric">卷二 · 偏振甲板　 /　1912 · 大西洋客轮「白榆号」</div>
 <h3>船长手里那张纸，是谁举的？</h3>
 <p class="summ">船上一个小提琴手说，宁可游到岸上去也不肯再和妹妹同台。岸上的剧院刚发来急电，要留的恰恰是他妹妹。报房收了，驾驶台签了，隔窗还有人亲眼看见船长读过。等他们把船长找来，他连船上有两个会拉琴的都不知道。</p>
@@ -864,6 +1145,7 @@ footer a{color:var(--red)}
 <div class="pnav"><a href="#plot-1">← 卷一</a><a href="#plot-2">本卷开头 ↑</a><a href="#vol-2">看签押演示</a><a href="#plot-3">接读卷三 · 五十九秒多数决 →</a></div>
 </div>
 <div class="episode" id="plot-3">
+<a class="windetail" href="#whole-3">↑ 卷三《五十九秒多数决》全知叙述</a>
 <div class="prubric">卷三 · 五十九秒多数决　 /　1978 · 极北联合观测站</div>
 <h3>是谁挑了今晚的电影？</h3>
 <p class="summ">站里放映员会一门绝活。只消三个人先把各自最爱看的片子告诉他，想放哪部就能放哪部，连一张票也不用改。晚饭后大伙儿轮流试，学得最快的陆大川第二天就碰上一场真表决。这回有人拿着他朋友的一卷母带，等着看他肯不肯偷偷帮一次忙。</p>
@@ -945,6 +1227,7 @@ footer a{color:var(--red)}
 <div class="pnav"><a href="#plot-2">← 卷二</a><a href="#plot-3">本卷开头 ↑</a><a href="#vol-3">看签押演示</a><a href="#plot-4">接读卷四 · 深海延迟 →</a></div>
 </div>
 <div class="episode" id="plot-4">
+<a class="windetail" href="#whole-4">↑ 卷四《深海延迟》全知叙述</a>
 <div class="prubric">卷四 · 深海延迟　 /　2026 → 2030 · 母船与五球深海站</div>
 <h3>海底说的那声“同意”，答的是哪一问？</h3>
 <p class="summ">海下送上来一段稀奇的声音，听上去像有人隔着老远在敲一首不大熟的曲子。岸上的直播节目要拿它开场。录音师不肯把名字署在上头，母船却收到了她的同意。陈砚把声音慢放，陆大川把秒表按停，他们俩头一回嫌海底回话太快了。</p>
@@ -1022,6 +1305,7 @@ footer a{color:var(--red)}
 <div class="pnav"><a href="#plot-3">← 卷三</a><a href="#plot-4">本卷开头 ↑</a><a href="#vol-4">看签押演示</a><a href="#plot-5">接读卷五 · 退票终点 →</a></div>
 </div>
 <div class="episode" id="plot-5">
+<a class="windetail" href="#whole-5">↑ 卷五《退票终点》全知叙述</a>
 <div class="prubric">卷五 · 退票终点　 /　旧历社 · 四次返程之后</div>
 <h3>如果车票是真的，谁愿意把它退了？</h3>
 <p class="summ">周明远约大家回去一趟。这一次可以自己挑日子，他挑的那天，陈砚的一位故人还在。三个人画过四回草图，周从每回里各挑一张，叠起来严丝合缝。林渡却把其中一张抽出来，问了个很扫兴的问题。他上回卖给周的，怎么少了半截？</p>
@@ -1728,19 +2012,19 @@ const launch=document.getElementById('read-plot')
 function update(i){
  books.forEach((book,j)=>book.classList.toggle('selected',i===j))
  tabs.forEach((a,j)=>i===j?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
- launch.href='#plot-'+(i+1)
- launch.textContent='读卷'+'一二三四五'[i]+'完整剧情 ↘'
+ launch.href='#whole-'+(i+1)
+ launch.textContent='读卷'+'一二三四五'[i]+'全知叙述 ↘'
 }
 function jump(){
  const hash=location.hash
- const match=hash.match(/^#(?:plot|beat|people|act|role|map)-([1-5])(?:-|$)/)
+ const match=hash.match(/^#(?:whole|line|plot|beat|people|act|role|map)-([1-5])(?:-|$)/)
  const t=document.getElementById(hash.slice(1))
  if(!match||!t)return
  const n=Number(match[1])-1
  if(n!==active)show(n)
  else update(n)
  if(hash.startsWith('#role-'))setWho(books[n],t.id)
- const dest=hash.startsWith('#plot-')?root:hash.startsWith('#role-')?t.closest('.portrait'):t
+ const dest=hash.startsWith('#plot-')?document.getElementById('breakdown'):hash.startsWith('#role-')?t.closest('.portrait'):t
  dest.scrollIntoView({block:'start'})
  sync()
 }
@@ -1770,8 +2054,42 @@ root.classList.add('ready')
 document.addEventListener('plotchange',e=>update(e.detail))
 update(active)
 addEventListener('hashchange',jump)
+if(/^#(?:whole|line)-[1-5]/.test(location.hash)){
+ const firstHash=location.hash
+ addEventListener('pageshow',ev=>{
+  if(ev.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return
+  requestAnimationFrame(()=>{
+   if(firstHash!==location.hash)return
+   const firstNode=document.getElementById(firstHash.slice(1))
+   if(!firstNode)return
+   const offset=firstNode.getBoundingClientRect().top
+   if(offset>-460&&offset<600&&(offset<55||offset>145))firstNode.scrollIntoView({block:'start'})
+  })
+ },{once:true})
+}
 jump()
 })()
+})()
+;
+(()=>{
+ const rows=[...document.querySelectorAll('.wtrack a:not(.wto)')].map(a=>[a,document.getElementById(a.hash.slice(1))])
+ let last,queued=false
+ function track(){
+  queued=false
+  const y=window.innerHeight*.23
+  const visible=rows.filter(([,el])=>el.getBoundingClientRect().top<=y)
+  const next=visible.length?visible[visible.length-1][0]:rows[0][0]
+  if(last===next)return
+  if(last)last.removeAttribute('aria-current')
+  next.setAttribute('aria-current','location')
+  last=next
+ }
+ function schedule(){
+  if(!queued){queued=true;requestAnimationFrame(track)}
+ }
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('resize',schedule)
+ track()
 })()
 </script>
 </body>

@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="《照影》五美词图卷。洛神凌波，昭君辞汉，貂蝉照水，子夫画眉，西施泛舟五湖。五阕浣溪沙，六幅画稿。">
-<link rel="preload" as="image" href="luoshen.webp">
+<meta name="description" content="《照影》五美词图卷。洛神凌波，昭君辞汉，貂蝉照水，子夫画眉，西施泛舟五湖。五阕浣溪沙，六幅画稿，彩墨与油彩对照。">
+<link rel="preload" as="image" href="ink/luoshen.webp">
 <title>照影 · 五美词图卷</title>
 <style>
 *{box-sizing:border-box}
@@ -108,11 +108,25 @@ footer{height:58px;font-size:15px}footer button{gap:4px}footer svg{width:18px}
 @media (max-width:359px){.brand b{display:none}.tools button{font-size:13px;padding-inline:5px}}
 @media (min-width:761px) and (max-width:940px){header .tools button{font-size:14px}}
 @media (max-width:709px) and (orientation:landscape){nav{gap:0}nav button{font-size:13px;letter-spacing:0;padding-inline:3px}header{gap:4px}.brand h1{font-size:22px}}
+.medium{display:flex;border:1px solid var(--rule);border-radius:3px;font:15px/1.1 var(--body);overflow:hidden}
+.medium button{padding:7px 10px}
+.medium button[aria-pressed=true]{color:#fff7e7;background:var(--red)}
+.medium button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+#zoom .medium{align-self:center;border-color:#eadcbc88;font-size:14px}
+#zoom .medium button{padding:5px 8px}
+#zoom .medium button[aria-pressed=true]{background:#f3e4c5;color:#542920}
+@media(max-width:1190px){.brand span{display:none}}
+@media(max-width:960px){.medium{font-size:14px}.medium button{padding:6px 7px}.brand h1{font-size:30px}nav{gap:4px}}
+@media(max-width:815px){header{gap:5px}nav button{font-size:14px;letter-spacing:0;padding-inline:3px}}
+@media(max-width:760px) and (orientation:portrait){nav button{font-size:16px;letter-spacing:1px}.medium button{padding:6px}.brand h1{font-size:30px}header{gap:2px}}
+@media(max-width:375px){.brand h1{font-size:25px}.medium{font-size:13px}.medium button{padding:5px}.tools{gap:3px}header .tools button{padding-inline:4px}#zoom .row{gap:3px;right:6px;font-size:14px}}
+@media(max-width:730px) and (orientation:landscape){.brand h1{font-size:22px}.medium button{padding:4px}.medium{font-size:12px}nav{gap:1px}nav button{font-size:13px;letter-spacing:0;padding-inline:2px}}
+@media(max-width:640px) and (orientation:landscape){header{height:auto;flex-wrap:wrap;padding:4px 0;row-gap:0}nav{order:3;width:100%;justify-content:space-between}nav button{padding:4px 5px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><h1><a href="../#other" title="回到网站 · 其他" aria-label="照影，回到网站其他栏目">照影</a></h1><b class="stamp">初卷</b><span>五美词图卷</span></div>
+<div class="brand"><h1><a href="../#other" title="回到网站 · 其他" aria-label="照影，回到网站其他栏目">照影</a></h1><span>五美词图卷</span><div class="medium" role="group" aria-label="选择画法"><button data-medium="ink" aria-pressed="true">彩墨</button><button data-medium="oil" aria-pressed="false">油彩</button></div></div>
 <nav aria-label="画目"></nav>
 <div class="tools"><button id="plain" aria-pressed="false">收题词</button><button id="mark" aria-pressed="false">圈点</button><button id="notes">批注</button></div>
 </header>
@@ -123,7 +137,7 @@ footer{height:58px;font-size:15px}footer button{gap:4px}footer svg{width:18px}
 <button id="prev" class="back" title="前一幅（方向键右）"><span>回看</span><svg viewBox="0 0 32 14"><path d="M31 7H1l7 -5M1 7l7 5"/></svg></button>
 </footer>
 <div id="tip" hidden role="status"></div>
-<dialog id="zoom"><div id="large"><img alt=""></div><div class="row"><a id="original" target="_blank" rel="noopener">原图</a><button id="scale">放大</button><button id="exit">返回</button></div></dialog>
+<dialog id="zoom"><div id="large"><img alt=""></div><div class="row"><div class="medium" role="group" aria-label="选择画法"><button data-medium="ink" aria-pressed="true">彩墨</button><button data-medium="oil" aria-pressed="false">油彩</button></div><a id="original" target="_blank" rel="noopener">原图</a><button id="scale">放大</button><button id="exit">返回</button></div></dialog>
 <dialog id="editor"><form id="edit"><h3 id="at"></h3>
 <label><input type="radio" name="kind" value="留" checked>想留下</label><label><input type="radio" name="kind" value="改">想改动</label>
 <textarea id="memo" aria-label="想法" placeholder="哪一点让你停住了？也可以只标位置。" maxlength="500"></textarea>
@@ -132,10 +146,44 @@ footer{height:58px;font-size:15px}footer button{gap:4px}footer svg{width:18px}
 <script>
 const arts=[{"num": "壹", "who": "洛神", "title": "凌波", "poem": ["一线朝霞上翠微", "隔烟环佩响依稀", "凌波人近鹭忘飞", "千顷琉璃承素袜", "一身清露湿征衣", "人归天外浪来迟"], "url": "luoshen.webp", "variation": "chujian.webp", "key": "luoshen"}, {"num": "贰", "who": "王昭君", "title": "辞汉", "poem": ["一曲将阑雁影低", "满庭霜色上征衣", "君王初见是临歧", "殿上泪沾天子袖", "阶前风动汉家旗", "不劳重画远山眉"], "url": "zhaojun.webp", "key": "zhaojun"}, {"num": "叁", "who": "貂蝉", "title": "照水", "poem": ["柳外斜阳照碧潭", "一枝红杏绊罗衫", "耳边人语正喃喃", "垂首似怜花落水", "眼波先到画桥南", "池中人影已成三"], "url": "diaochan.webp", "key": "diaochan"}, {"num": "肆", "who": "卫子夫", "title": "画眉", "poem": ["梦里平阳曲未阑", "五更微雨过长安", "有人移烛到妆前", "惯把朱毫分郡国", "却拈新黛写春山", "画成犹问可曾偏"], "url": "zifu.webp", "key": "zifu"}, {"num": "伍", "who": "西施", "title": "五湖", "poem": ["缆解汀洲日已斜", "半篙春水一湖霞", "临风笑卸旧宫花", "一代兴亡归史笔", "五湖烟水属侬家", "白头犹可浣溪纱"], "url": "xishi.webp", "key": "xishi"}];
 const $=s=>document.getElementById(s), nav=document.querySelector('nav'),main=document.querySelector('main'),ribbon=$('ribbon');
-const storageKey='zhaoying.01.'+location.pathname;
+let medium=new URLSearchParams(location.search).get('style')==='oil'?'oil':'ink';
+const editions={
+ ink:{label:'彩墨',root:'ink/',key:'zhaoying.ink.'+location.pathname},
+ oil:{label:'油彩',root:'',key:'zhaoying.01.'+location.pathname}
+};
+const edition=()=>editions[medium];
+const previewFor=k=>edition().root+(k===0&&variant?arts[0].variation:arts[k].url);
 let ready=false;let notes=[],memory=false,i=0,active=false,draft=null,delay=0,variant=0;
-try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))notes=saved.filter(n=>n&&arts[n.p]&&typeof n.text==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y))}catch(e){memory=true}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(notes));memory=false}catch(e){memory=true}pins()}
+function loadNotes(){
+ const ed=edition();
+ notes=ed.notes||[];memory=!!ed.memory;
+ if(ed.memory)return;
+ try{const saved=JSON.parse(localStorage.getItem(ed.key)||'[]');if(Array.isArray(saved))notes=saved.filter(n=>n&&arts[n.p]&&typeof n.text==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y))}catch(e){memory=true}
+}
+loadNotes();
+function save(){
+ const ed=edition();ed.notes=notes;
+ try{localStorage.setItem(ed.key,JSON.stringify(notes));memory=false}catch(e){memory=true}
+ ed.memory=memory;pins()
+}
+function syncButtons(){
+ document.querySelectorAll('[data-medium]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.medium===medium))
+}
+function changeMedium(next){
+ if(next===medium)return;
+ medium=next;loadNotes();syncButtons();
+ const url=new URL(location.href);
+ if(next==='oil')url.searchParams.set('style','oil');else url.searchParams.delete('style');
+ history.replaceState(null,'',url);
+ for(const k of new Set([i,...arts.keys()])){
+  const img=ribbon.children[k].querySelector('figure img');
+  img.fetchPriority=k===i?'high':'low';img.src=previewFor(k);
+ }
+ show(i);pins();
+ if($('zoom').open)loadLarge(i)
+}
+document.querySelectorAll('[data-medium]').forEach(b=>b.onclick=()=>changeMedium(b.dataset.medium));
+syncButtons();
 function tip(s){clearTimeout(delay);$('tip').textContent=s;$('tip').hidden=false;delay=setTimeout(()=>$('tip').hidden=true,2600)}
 function show(n){
  if(n<0||n>=arts.length)return;i=n;
@@ -145,7 +193,7 @@ function show(n){
  $('next').querySelector('span').textContent=i===4?'回卷首':arts[i+1].title;
  $('hint').textContent=active?'点画面留一则批注':(i+1)+' / 5  ·  '+(innerWidth<760?'点画看细节':'点击放大　滚轮展卷');
  if(ready)syncLocation();
- document.title='照影 · '+arts[i].who+'《'+arts[i].title+'》';
+ document.title='照影 · '+edition().label+' · '+arts[i].who+'《'+(!i&&variant?'初见':arts[i].title)+'》';
 }
 function pins(){
  document.querySelectorAll('.pin').forEach(b=>b.remove());
@@ -153,28 +201,31 @@ function pins(){
  $('notes').textContent='批注'+(notes.length?' '+notes.length:'')
 }
 function editMark(d,k=-1){
- draft={...d,k,v:d.p?0:variant};$('at').textContent=arts[d.p].who+' · '+arts[d.p].title+(d.p?'':variant?'（初见）':'（回眸）');
+ draft={...d,k,v:d.p?0:variant};$('at').textContent=edition().label+' · '+arts[d.p].who+' · '+arts[d.p].title+(d.p?'':variant?'（初见）':'（回眸）');
  $('memo').value=d.text||'';$('edit').elements.kind.value=d.kind||'留';$('del').hidden=k<0;
  $('editor').showModal();$('memo').focus()
 }
 function zoom(n){
- const a=arts[n];$('large').classList.remove('real');$('scale').textContent='放大';const img=$('large').querySelector('img');const preview=!n&&variant?a.variation:a.url;
+ $('large').classList.remove('real');$('scale').textContent='放大';loadLarge(n);
+ $('zoom').showModal()
+}
+function loadLarge(n){
+ const a=arts[n],img=$('large').querySelector('img'),preview=previewFor(n);
  const original=preview.replace('.webp','.png');
  $('original').href=original;
- img.alt=a.who+' · '+a.title;
+ img.alt=edition().label+' · '+a.who+' · '+(!n&&variant?'初见':a.title);
  img.src=preview;
- const full=new Image();full.onload=()=>{if($('zoom').open&&$('original').getAttribute('href')===original)img.src=original};full.onerror=()=>tip('原图未加载，当前显示预览');full.src=original;
- $('zoom').showModal()
+ const full=new Image();full.onload=()=>{if($('zoom').open&&$('original').getAttribute('href')===original)img.src=original};full.onerror=()=>{if($('original').getAttribute('href')===original)tip('原图未加载，当前显示预览')};full.src=original;
 }
 arts.forEach((a,k)=>{
  const b=document.createElement('button');b.textContent=a.who;b.onclick=()=>show(k);nav.append(b);
  const sec=document.createElement('section');sec.setAttribute('aria-label',a.who+' · '+a.title);
  sec.innerHTML='<div class="mount"><aside><div class="part">卷 '+a.num+'</div><div class="poem"><h2>'+a.title+'<small>浣溪沙</small></h2><div class="words">'+a.poem.map(line=>'<span>'+line+'</span>').join('')+'</div><span class="stamp">'+a.who+'</span></div></aside><figure tabindex="0" aria-label="放大'+a.title+'"><img draggable="false" alt="'+a.who+' · '+a.title+'"></figure></div>';
- const fig=sec.querySelector('figure');fig.firstChild.fetchPriority=k?'low':'high';fig.firstChild.src=a.url;
+ const fig=sec.querySelector('figure');fig.firstChild.fetchPriority=k?'low':'high';fig.firstChild.src=previewFor(k);
  if(!k&&a.variation){
    const sw=document.createElement('div');sw.className='other';sw.setAttribute('aria-label','洛神两稿');
    ['回眸','初见'].forEach((name,q)=>{const btn=document.createElement('button');btn.textContent=name;btn.setAttribute('aria-pressed',q===variant);
-   btn.onclick=()=>{variant=q;if(ready)syncLocation();fig.firstChild.src=q?a.variation:a.url;[...sw.children].forEach((el,n)=>el.setAttribute('aria-pressed',n===q));pins()};sw.append(btn)});
+   btn.onclick=()=>{variant=q;if(ready)show(i);fig.firstChild.src=previewFor(0);[...sw.children].forEach((el,n)=>el.setAttribute('aria-pressed',n===q));pins()};sw.append(btn)});
    sec.querySelector('aside').append(sw);
  }
  fig.onclick=e=>{if(Date.now()<hold)return;
@@ -187,9 +238,9 @@ $('cancel').onclick=()=>$('editor').close();
 $('del').onclick=()=>{if(draft.k>=0)notes.splice(draft.k,1);save();$('editor').close()};
 $('edit').onsubmit=e=>{e.preventDefault();let {k,...item}=draft;item.text=$('memo').value.trim();item.kind=$('edit').elements.kind.value;if(k<0)notes.push(item);else notes[k]=item;save();$('editor').close();if(memory)tip('此处无法持久保存，请先复制批注')};
 $('notes').onclick=()=>{
- $('all').value=notes.map((n,k)=>[k+1+'. '+arts[n.p].who+'《'+arts[n.p].title+'》'+(n.p?'':n.v?'（初见）':'（回眸）'),n.kind,'('+Math.round(100*n.x)+'%, '+Math.round(100*n.y)+'%)',n.text].join(' ')).join('\n');
+ $('all').value=notes.map((n,k)=>[k+1+'. '+edition().label+' · '+arts[n.p].who+'《'+arts[n.p].title+'》'+(n.p?'':n.v?'（初见）':'（回眸）'),n.kind,'('+Math.round(100*n.x)+'%, '+Math.round(100*n.y)+'%)',n.text].join(' ')).join('\n');
  $('all').placeholder='点「圈点」，再点画里让你在意的细节。';
- $('storage').textContent=notes.length?'共 '+notes.length+' 处，坐标自画面左上角起算。'+(memory?'仅当次有效。':''):'还没有批注。';
+ $('storage').textContent=edition().label+' · '+(notes.length?'共 '+notes.length+' 处，坐标自画面左上角起算。'+(memory?'仅当次有效。':''):'还没有批注。');
  $('copy').disabled=!notes.length;$('result').textContent='复制后可以贴回对话。圈点只留在本机，不会自动发出。';$('sheet').showModal()
 };
 $('done').onclick=()=>$('sheet').close();

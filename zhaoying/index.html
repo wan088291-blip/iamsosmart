@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="《照影》五美词图卷。洛神凌波，昭君辞汉，貂蝉照水，子夫画眉，西施泛舟五湖。五阕浣溪沙，六幅画稿。">
+<link rel="preload" as="image" href="luoshen.webp">
+<title>照影 · 五美词图卷</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#39322a;--dun:#765f48;--red:#8e3021;--rule:#b6a27a80;--paper:#f9f3e5;--body:KaiTi,STKaiti,"Kaiti SC","Songti SC",serif;--fine:FangSong,STFangsong,"Songti SC",SimSun,serif;--art:STXingkai,"Xingkai SC",KaiTi,serif}
+body{margin:0;color:var(--ink);font:17px var(--body);background:radial-gradient(ellipse at 55% 35%,#faf6eb,#ede6d8);min-height:100svh;display:flex;flex-direction:column}
+header,footer{margin:0 3.5vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:78px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;gap:13px;align-items:center;white-space:nowrap}
+h1{font:normal 40px/1 var(--art);margin:0;letter-spacing:3px}
+.brand span{letter-spacing:4px;color:var(--dun);font-size:16px}
+.stamp{font:17px/1 var(--body);background:var(--red);color:#fff5e7;border-radius:4px 3px 5px 3px;outline:1px solid #ffecd999;outline-offset:-3px;letter-spacing:0;padding:5px 6px;display:inline-block}
+.brand b{font-size:13px;writing-mode:vertical-rl;letter-spacing:2px;padding:6px 4px 4px}
+nav,.tools,.row{display:flex;align-items:center;gap:clamp(7px,1vw,20px)}
+nav{flex-direction:row-reverse;gap:clamp(8px,1.55vw,40px)}
+button{border:0;background:none;font:inherit;cursor:pointer;color:inherit;padding:8px 5px;touch-action:manipulation;white-space:nowrap}
+button:hover,button[aria-pressed=true],button[aria-current=true]{color:var(--red)}
+button:disabled{cursor:default;opacity:.35}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+nav button{font-size:18px;letter-spacing:2px;position:relative}
+nav button[aria-current=true]::after{content:"";background:var(--red);position:absolute;bottom:0;left:50%;width:5px;height:5px;transform:rotate(45deg)}
+.tools{font-size:15px}
+.tools button{border:1px solid var(--rule);padding:7px 12px}
+.tools button[aria-pressed=true]{background:#8e302112;border-color:#9d5140}
+.view{overflow:hidden;margin:auto 0;position:relative;touch-action:pan-y pinch-zoom}
+#ribbon{display:flex;flex-direction:row-reverse;width:100%;transition:transform .84s cubic-bezier(.22,.72,.15,1);transform:translateX(0)}
+section{width:100%;flex:none;display:flex;align-items:center;justify-content:center;padding:20px 0}
+.mount{width:min(93vw,calc((100svh - 196px) * 2));display:flex;align-items:stretch;border:1px solid #aa9064;background:#f7f0dc;box-shadow:0 10px 20px -14px #7356316b,0 1px 3px #60421621;position:relative}
+.mount:before,.mount:after{content:"";position:absolute;top:-5px;bottom:-5px;width:6px;border-radius:2px;background:linear-gradient(90deg,#7d5838,#d1b88c 52%,#815938);z-index:3;pointer-events:none}
+.mount:before{left:-5px}.mount:after{right:-5px}
+figure{margin:0;width:75%;position:relative;cursor:zoom-in;aspect-ratio:3/2;background:#f0eadd}
+figure img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;object-fit:contain}
+aside{position:relative;container-type:inline-size;display:flex;align-items:center;justify-content:center;width:25%;background:repeating-linear-gradient(92deg,#82684305 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#b1905307 0 1px,transparent 1px 3px),linear-gradient(100deg,#e7d4af 0,#f8efd8 10%,#fcf5e3 50%,#f4e8ce 98%,#bca176)}
+.poem{writing-mode:vertical-rl;display:flex;flex-direction:column;align-items:start;height:74%;gap:5cqw;font:5.2cqw/1.34 var(--body);letter-spacing:.14em;position:relative;min-width:0}
+aside h2{font:normal 13.5cqw/1.05 var(--art);letter-spacing:.08em;margin:0}
+aside h2 small{display:block;margin:2.7cqw auto 0;font:normal 4.5cqw/1.45 var(--fine);letter-spacing:.22em;color:var(--dun)}
+.poem .words{padding-block-start:3cqw;border-block-start:1px solid #cbb68b;padding-inline-start:8cqw;display:flex;flex-direction:column;gap:1.3cqw;white-space:nowrap}
+.words span:nth-child(4){margin-block-start:2.3cqw}
+.poem .stamp{font-size:4.4cqw;line-height:1.1;letter-spacing:.09em;margin-top:42cqw;padding:1.9cqw 1.6cqw;align-self:center}
+.part{position:absolute;right:9%;top:5%;font:4cqw var(--fine);letter-spacing:.14em;color:#866744}
+footer{height:78px;border-top:1px solid var(--rule);color:#635343;font-size:16px}
+footer button{display:flex;gap:10px;align-items:center}
+footer b{font-weight:normal;color:var(--red)}
+footer svg{width:30px;height:14px;stroke:currentColor;stroke-width:1.1;fill:none}
+footer .back svg{transform:rotate(180deg)}
+#hint{font:14px var(--fine);letter-spacing:.08em}
+#tip{position:fixed;left:50%;bottom:16%;z-index:6;transform:translateX(-50%);background:#352d26eb;color:var(--paper);padding:10px 20px;text-align:center;border-radius:4px;font-size:16px;max-width:90vw}
+.bare aside{display:none}.bare .mount{width:min(93vw,calc((100svh - 194px) * 1.5))}.bare figure{width:100%}
+.marking figure{cursor:crosshair}
+.pin{border-radius:100%;width:29px;height:29px;display:grid;place-items:center;color:white;background:#8b2c20;box-shadow:0 0 0 2px #fff9,0 1px 7px #361e18a8;position:absolute;transform:translate(-50%,-50%);padding:0;font:15px Georgia;z-index:2}
+.pin:hover{color:white;box-shadow:0 0 0 3px #fff9}.pin.good{background:#255f54}
+dialog{color:var(--ink);background:var(--paper);border:1px solid #a78c62;width:min(420px,92vw);padding:26px;box-shadow:0 8px 70px #271e1742}
+dialog::backdrop{background:#281f1966}
+dialog h3{font:normal 25px var(--body);margin:0 0 16px}
+dialog label{display:inline-flex;gap:5px;align-items:center;margin-right:18px}
+input{accent-color:var(--red)}textarea{font:16px/1.6 var(--body);width:100%;padding:12px;resize:vertical;display:block;margin:14px auto 8px;min-height:105px;background:#fffdf8;border:1px solid var(--rule);color:inherit}
+dialog p{font:14px/1.5 var(--body);color:var(--dun);margin:9px 0}
+.strong{color:#fff9ee;background:#8f3325;padding:8px 16px}.strong:hover{color:white;background:#702416}
+.space{flex:1}
+#zoom{padding:0;max-height:none;max-width:none;width:100vw;height:100dvh;border:0;background:#171512;overflow:hidden}
+#zoom[open]{display:block}
+#zoom .row{position:absolute;right:12px;top:12px;padding:0 6px;color:white;background:#241f19d9;gap:8px;z-index:3;font-size:16px;border-radius:4px}
+#zoom button:hover{color:#f1d795}
+#large{width:100%;height:100%;overflow:auto;display:flex;cursor:zoom-in;overscroll-behavior:contain}
+#large img{margin:auto;width:100%;height:100%;object-fit:contain;display:block;flex:none}
+#large.real{cursor:zoom-out}
+#large.real img{width:max(155vw,135vh);height:auto}
+[hidden]{display:none!important}
+@media(max-width:1020px){.brand span{display:none}.tools{gap:5px}.tools button{padding:6px}.brand{gap:6px}nav{gap:7px}nav button{font-size:16px;letter-spacing:1px}header,footer{height:62px}.mount{width:min(93vw,calc((100svh - 162px) * 2))}.bare .mount{width:min(93vw,calc((100svh - 162px) * 1.5))}}
+@media(max-width:760px) and (orientation:portrait), (orientation:portrait) and (max-aspect-ratio:4/5){
+body{min-height:100svh}
+header{flex-wrap:wrap;height:auto;gap:2px;padding:12px 0 4px}
+h1{font-size:32px}nav{order:3;justify-content:space-between;width:100%;padding-top:5px}
+.brand b{font-size:11px}.tools{font-size:14px}.tools button{padding:5px 6px}
+.mount,.bare .mount{width:min(92vw,calc((100svh - 167px) * .87));min-width:min(90vw,320px);flex-direction:column-reverse}
+figure,aside{width:100%}section{padding:12px 0}
+aside{height:49cqw;max-height:350px;display:flex;align-items:center;justify-content:center}
+.poem{font:clamp(13px,4.3cqw,24px)/1.42 var(--body);letter-spacing:.08em;height:80%;gap:4.8cqw}
+aside h2{font-size:min(10.8cqw,58px)}aside h2 small{font-size:min(3.7cqw,21px);margin-top:1cqw}
+.poem .words{padding-inline-start:2.5cqw;gap:1.8cqw}
+.words span:nth-child(4){margin-block-start:2cqw}
+.part{top:10%;right:4%;font-size:min(3.1cqw,16px)}
+.poem .stamp{margin-top:24cqw;font-size:min(3.7cqw,18px);padding:1.6cqw}
+.mount:before,.mount:after{width:4px}.mount:before{left:-3px}.mount:after{right:-3px}
+#hint{font-size:12px;line-height:1.5;max-width:38%;text-align:center;letter-spacing:0}
+footer{height:58px;font-size:15px}footer button{gap:4px}footer svg{width:18px}
+}
+@media(orientation:landscape) and (max-height:600px){header,footer{height:40px}h1{font-size:24px}.brand b{display:none}.brand span{display:none}section{padding:9px 0}.mount{width:min(93vw,calc((100svh - 104px)*2))}.bare .mount{width:min(93vw,calc((100svh - 104px)*1.5))}.tools button{font-size:13px;padding:4px}nav button{font-size:14px}#hint{font-size:12px}footer{font-size:14px}}
+@media(max-width:550px) and (orientation:landscape){nav{display:none}#hint{display:none}}
+.view{touch-action:pan-y pinch-zoom}
+.other{position:absolute;bottom:6%;right:10%;display:flex;flex-direction:row-reverse;border:1px solid #ad9168;border-radius:2px;overflow:hidden;background:#faf2df94;font:5cqw var(--body)}
+.other button{padding:1.8cqw 3cqw}
+.other button[aria-pressed=true]{background:#923929;color:#fff6dc}
+@media (orientation:landscape) and (min-height:600px){.poem{height:68%}.poem .words{padding-inline-start:14cqw;letter-spacing:.24em}.poem .stamp{margin-top:32cqw;align-self:end}.part{right:9%;top:7%}}
+@media(max-width:760px) and (orientation:portrait), (orientation:portrait) and (max-aspect-ratio:4/5){
+.other{font:clamp(12px,3.3cqw,18px) var(--body);bottom:2%;right:3%}.other button{padding:.8cqw 2cqw}.poem .stamp{margin-top:19cqw;align-self:end}}
+@media (max-height:600px) and (orientation:landscape){.other{font-size:11px}.other button{padding:5px}}
+@media(prefers-reduced-motion:reduce){#ribbon{transition:none}}
+.brand a{color:inherit;text-decoration:none}.brand a:hover{color:var(--red)}
+#original{color:#fff;font:inherit;text-decoration:none;padding:8px 5px}
+#original:hover{color:#f1d795}
+#zoom .row{align-items:baseline}
+@media (max-width:359px){.brand b{display:none}.tools button{font-size:13px;padding-inline:5px}}
+@media (min-width:761px) and (max-width:940px){header .tools button{font-size:14px}}
+@media (max-width:709px) and (orientation:landscape){nav{gap:0}nav button{font-size:13px;letter-spacing:0;padding-inline:3px}header{gap:4px}.brand h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><h1><a href="../#other" title="回到网站 · 其他" aria-label="照影，回到网站其他栏目">照影</a></h1><b class="stamp">初卷</b><span>五美词图卷</span></div>
+<nav aria-label="画目"></nav>
+<div class="tools"><button id="plain" aria-pressed="false">收题词</button><button id="mark" aria-pressed="false">圈点</button><button id="notes">批注</button></div>
+</header>
+<main class="view" aria-label="由右向左展卷"><div id="ribbon"></div></main>
+<footer>
+<button id="next" title="下一幅（方向键左）"><svg viewBox="0 0 32 14"><path d="M31 7H1l7 -5M1 7l7 5"/></svg><span>展卷</span></button>
+<div id="hint" aria-live="polite"></div>
+<button id="prev" class="back" title="前一幅（方向键右）"><span>回看</span><svg viewBox="0 0 32 14"><path d="M31 7H1l7 -5M1 7l7 5"/></svg></button>
+</footer>
+<div id="tip" hidden role="status"></div>
+<dialog id="zoom"><div id="large"><img alt=""></div><div class="row"><a id="original" target="_blank" rel="noopener">原图</a><button id="scale">放大</button><button id="exit">返回</button></div></dialog>
+<dialog id="editor"><form id="edit"><h3 id="at"></h3>
+<label><input type="radio" name="kind" value="留" checked>想留下</label><label><input type="radio" name="kind" value="改">想改动</label>
+<textarea id="memo" aria-label="想法" placeholder="哪一点让你停住了？也可以只标位置。" maxlength="500"></textarea>
+<div class="row"><button type="button" id="del">移除</button><span class="space"></span><button type="button" id="cancel">取消</button><button class="strong" type="submit">记在此处</button></div></form></dialog>
+<dialog id="sheet"><h3>卷边小记</h3><p id="storage"></p><textarea id="all" readonly rows="9" aria-label="完整批注"></textarea><p id="result">复制后可以贴回对话。圈点只留在本机，不会自动发出。</p><div class="row"><button id="done">返回</button><span class="space"></span><button id="copy" class="strong">复制批注</button></div></dialog>
+<script>
+const arts=[{"num": "壹", "who": "洛神", "title": "凌波", "poem": ["一线朝霞上翠微", "隔烟环佩响依稀", "凌波人近鹭忘飞", "千顷琉璃承素袜", "一身清露湿征衣", "人归天外浪来迟"], "url": "luoshen.webp", "variation": "chujian.webp", "key": "luoshen"}, {"num": "贰", "who": "王昭君", "title": "辞汉", "poem": ["一曲将阑雁影低", "满庭霜色上征衣", "君王初见是临歧", "殿上泪沾天子袖", "阶前风动汉家旗", "不劳重画远山眉"], "url": "zhaojun.webp", "key": "zhaojun"}, {"num": "叁", "who": "貂蝉", "title": "照水", "poem": ["柳外斜阳照碧潭", "一枝红杏绊罗衫", "耳边人语正喃喃", "垂首似怜花落水", "眼波先到画桥南", "池中人影已成三"], "url": "diaochan.webp", "key": "diaochan"}, {"num": "肆", "who": "卫子夫", "title": "画眉", "poem": ["梦里平阳曲未阑", "五更微雨过长安", "有人移烛到妆前", "惯把朱毫分郡国", "却拈新黛写春山", "画成犹问可曾偏"], "url": "zifu.webp", "key": "zifu"}, {"num": "伍", "who": "西施", "title": "五湖", "poem": ["缆解汀洲日已斜", "半篙春水一湖霞", "临风笑卸旧宫花", "一代兴亡归史笔", "五湖烟水属侬家", "白头犹可浣溪纱"], "url": "xishi.webp", "key": "xishi"}];
+const $=s=>document.getElementById(s), nav=document.querySelector('nav'),main=document.querySelector('main'),ribbon=$('ribbon');
+const storageKey='zhaoying.01.'+location.pathname;
+let ready=false;let notes=[],memory=false,i=0,active=false,draft=null,delay=0,variant=0;
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))notes=saved.filter(n=>n&&arts[n.p]&&typeof n.text==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y))}catch(e){memory=true}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(notes));memory=false}catch(e){memory=true}pins()}
+function tip(s){clearTimeout(delay);$('tip').textContent=s;$('tip').hidden=false;delay=setTimeout(()=>$('tip').hidden=true,2600)}
+function show(n){
+ if(n<0||n>=arts.length)return;i=n;
+ ribbon.style.transform='translateX('+(i*100)+'%)';
+ [...nav.children].forEach((b,k)=>{b.setAttribute('aria-current',k===i);ribbon.children[k].inert=k!==i});
+ $('prev').disabled=!i;$('prev').querySelector('span').textContent=i?arts[i-1].title:'卷首';
+ $('next').querySelector('span').textContent=i===4?'回卷首':arts[i+1].title;
+ $('hint').textContent=active?'点画面留一则批注':(i+1)+' / 5  ·  '+(innerWidth<760?'点画看细节':'点击放大　滚轮展卷');
+ if(ready)syncLocation();
+ document.title='照影 · '+arts[i].who+'《'+arts[i].title+'》';
+}
+function pins(){
+ document.querySelectorAll('.pin').forEach(b=>b.remove());
+ notes.forEach((n,k)=>{if(!active||(!n.p&&(n.v||0)!==variant))return;const b=document.createElement('button');b.className='pin'+(n.kind==='留'?' good':'');b.style.left=(n.x*100)+'%';b.style.top=(n.y*100)+'%';b.title=n.kind+' · '+n.text;b.textContent=k+1;b.onclick=e=>{e.stopPropagation();editMark(n,k)};ribbon.children[n.p].querySelector('figure').append(b)});
+ $('notes').textContent='批注'+(notes.length?' '+notes.length:'')
+}
+function editMark(d,k=-1){
+ draft={...d,k,v:d.p?0:variant};$('at').textContent=arts[d.p].who+' · '+arts[d.p].title+(d.p?'':variant?'（初见）':'（回眸）');
+ $('memo').value=d.text||'';$('edit').elements.kind.value=d.kind||'留';$('del').hidden=k<0;
+ $('editor').showModal();$('memo').focus()
+}
+function zoom(n){
+ const a=arts[n];$('large').classList.remove('real');$('scale').textContent='放大';const img=$('large').querySelector('img');const preview=!n&&variant?a.variation:a.url;
+ const original=preview.replace('.webp','.png');
+ $('original').href=original;
+ img.alt=a.who+' · '+a.title;
+ img.src=preview;
+ const full=new Image();full.onload=()=>{if($('zoom').open&&$('original').getAttribute('href')===original)img.src=original};full.onerror=()=>tip('原图未加载，当前显示预览');full.src=original;
+ $('zoom').showModal()
+}
+arts.forEach((a,k)=>{
+ const b=document.createElement('button');b.textContent=a.who;b.onclick=()=>show(k);nav.append(b);
+ const sec=document.createElement('section');sec.setAttribute('aria-label',a.who+' · '+a.title);
+ sec.innerHTML='<div class="mount"><aside><div class="part">卷 '+a.num+'</div><div class="poem"><h2>'+a.title+'<small>浣溪沙</small></h2><div class="words">'+a.poem.map(line=>'<span>'+line+'</span>').join('')+'</div><span class="stamp">'+a.who+'</span></div></aside><figure tabindex="0" aria-label="放大'+a.title+'"><img draggable="false" alt="'+a.who+' · '+a.title+'"></figure></div>';
+ const fig=sec.querySelector('figure');fig.firstChild.fetchPriority=k?'low':'high';fig.firstChild.src=a.url;
+ if(!k&&a.variation){
+   const sw=document.createElement('div');sw.className='other';sw.setAttribute('aria-label','洛神两稿');
+   ['回眸','初见'].forEach((name,q)=>{const btn=document.createElement('button');btn.textContent=name;btn.setAttribute('aria-pressed',q===variant);
+   btn.onclick=()=>{variant=q;if(ready)syncLocation();fig.firstChild.src=q?a.variation:a.url;[...sw.children].forEach((el,n)=>el.setAttribute('aria-pressed',n===q));pins()};sw.append(btn)});
+   sec.querySelector('aside').append(sw);
+ }
+ fig.onclick=e=>{if(Date.now()<hold)return;
+ if(active){const r=fig.getBoundingClientRect();editMark({p:k,x:(e.clientX-r.x)/r.width,y:(e.clientY-r.y)/r.height})}else zoom(k)};
+ fig.onkeydown=e=>{if(e.key==='Enter'&&e.target===fig)zoom(k)};ribbon.append(sec)
+});
+$('plain').onclick=function(){const s=document.body.classList.toggle('bare');this.setAttribute('aria-pressed',s);this.textContent=s?'展题词':'收题词'};
+$('mark').onclick=function(){active=!active;document.body.classList.toggle('marking',active);this.setAttribute('aria-pressed',active);this.textContent=active?'完成':'圈点';pins();show(i);if(active)tip('点在画上，标出想留或想改的地方')};
+$('cancel').onclick=()=>$('editor').close();
+$('del').onclick=()=>{if(draft.k>=0)notes.splice(draft.k,1);save();$('editor').close()};
+$('edit').onsubmit=e=>{e.preventDefault();let {k,...item}=draft;item.text=$('memo').value.trim();item.kind=$('edit').elements.kind.value;if(k<0)notes.push(item);else notes[k]=item;save();$('editor').close();if(memory)tip('此处无法持久保存，请先复制批注')};
+$('notes').onclick=()=>{
+ $('all').value=notes.map((n,k)=>[k+1+'. '+arts[n.p].who+'《'+arts[n.p].title+'》'+(n.p?'':n.v?'（初见）':'（回眸）'),n.kind,'('+Math.round(100*n.x)+'%, '+Math.round(100*n.y)+'%)',n.text].join(' ')).join('\n');
+ $('all').placeholder='点「圈点」，再点画里让你在意的细节。';
+ $('storage').textContent=notes.length?'共 '+notes.length+' 处，坐标自画面左上角起算。'+(memory?'仅当次有效。':''):'还没有批注。';
+ $('copy').disabled=!notes.length;$('result').textContent='复制后可以贴回对话。圈点只留在本机，不会自动发出。';$('sheet').showModal()
+};
+$('done').onclick=()=>$('sheet').close();
+$('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText($('all').value);ok=true}catch(e){$('all').select();try{ok=document.execCommand('copy')}catch(e){}}$('result').textContent=ok?'已复制，可以贴回对话。':'已选中全文，请手动复制。'};
+$('exit').onclick=()=>$('zoom').close();
+function scale(ev){let large=$('large'),img=large.firstChild,r=img.getBoundingClientRect(),s=Math.min(r.width/1.5,r.height),x=ev?Math.max(0,Math.min(1,(ev.clientX-(r.width-1.5*s)/2)/(1.5*s))):.5,y=ev?Math.max(0,Math.min(1,(ev.clientY-(r.height-s)/2)/s)):.5;
+ let on=large.classList.toggle('real');$('scale').textContent=on?'全图':'放大';
+ if(on){large.scrollLeft=img.offsetWidth*x-large.clientWidth/2;large.scrollTop=img.offsetHeight*y-large.clientHeight/2}}
+$('scale').onclick=()=>scale();$('large').onclick=scale;
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show((i+1)%5);
+onkeydown=e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(4);if(e.key==='Escape'&&active)$('mark').click()};
+let last=0,sum=0,start=null,hold=0;
+main.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||document.body.scrollHeight>innerHeight+3)return;e.preventDefault();let t=performance.now();if(t-last<800)return;sum+=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:-e.deltaX;if(Math.abs(sum)>35){show(i+Math.sign(sum));sum=0;last=t}},{passive:false});
+main.addEventListener('pointerdown',e=>{if(e.isPrimary)start=[e.clientX,e.clientY]});
+main.onpointercancel=()=>start=null;main.onpointerup=e=>{if(!start||!e.isPrimary)return;let dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>46&&Math.abs(dx)>1.7*Math.abs(dy)){hold=Date.now()+400;show(i+Math.sign(dx))}};
+window.onresize=()=>show(i);
+function syncLocation(){
+ const id=i===0&&variant?'chujian':arts[i].key;
+ const frag=id==='luoshen'&&!location.hash?'':'#'+id;
+ if(location.hash!==frag)history.replaceState(null,'',location.pathname+location.search+frag)
+}
+function openScene(){
+ ready=false;
+ const hash=location.hash.slice(1);
+ const k=Math.max(0,arts.findIndex(a=>a.key===hash));
+ if(hash==='chujian'||k===0) document.querySelectorAll('.other button')[hash==='chujian'?1:0].click();
+ const prevTransition=ribbon.style.transition;
+ ribbon.style.transition='none';show(k);pins();void ribbon.offsetWidth;ribbon.style.transition=prevTransition;
+ ready=true;
+}
+window.addEventListener('hashchange',openScene);
+openScene();
+</script>
+</body></html>

@@ -91,22 +91,13 @@
   });
   // Only the book index offers to resume. A shared chapter link always opens at its title.
   const resume = el('resume');
-  const mark = read('bookmark');
+  const mark = read('bookmark.zhuChuan');
   const titleOf = link => link.lastChild.textContent;
   if (chapter === 1 && mark && Number.isInteger(mark.chapter) && Number.isInteger(mark.p)
       && mark.chapter > 0 && mark.p >= 0 && (mark.chapter > 1 || mark.p > 0)) {
-    let index = mark.chapter - 1;
-    let offset = mark.p;
-    if (mark.title) {
-      const match = links.findIndex(link => titleOf(link) === mark.title);
-      if (match >= 0) index = match;
-    } else {
-      // Bookmarks saved before 笨功夫 and 明年 were inserted used chapter numbers only.
-      if (mark.chapter >= 5 && mark.chapter <= 12) index += 2;
-      if (mark.chapter === 4 && mark.p >= 71) { index = 3; offset = 71; }
-    }
-    const dest = links[index];
-    if (dest) {
+    const dest = links[mark.chapter - 1];
+    const offset = mark.p;
+    if (dest && titleOf(dest) === mark.title) {
       resume.href = dest.getAttribute('href') + '#p' + (offset+1);
       resume.querySelector('span').textContent = '继续阅读　' + dest.firstElementChild.textContent + '　' + titleOf(dest);
       resume.hidden = false;
@@ -125,7 +116,7 @@
   let moved = false, timer;
   function save() {
     if (moved && paragraphs[0].getBoundingClientRect().top < top() + 10) {
-      write('bookmark',{chapter, title:titleOf(links[chapter-1]), p:firstVisible()});
+      write('bookmark.zhuChuan',{chapter, title:titleOf(links[chapter-1]), p:firstVisible()});
       moved = false;
     }
   }

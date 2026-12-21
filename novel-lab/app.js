@@ -40,7 +40,7 @@ function flow(i){
  const list=nodes.map(n=>['flow/'+n[0],n[1]]);
  const n=nodes[i+1];
  layout(sidebar('流程目录',list,'flow/'+id,'试行版 · 10 个节点<br>批注与实验独立保留。'),`<div class="${i?'':'opening'}"><div><div class="kicker">手记 ${num(i+1)} / 10　·　${label}</div><h2>${title}</h2><p class="lead">${past}</p></div>${i?'':'<img src="cover.svg" alt="书页间飞起三只纸鸟">'}</div>
- <section class="remark"><h3>当前建议</h3><p>${plan}</p></section>
+ ${i===0?'<p class="bookentry"><a href="#books">新读 · 九书拆解与跨章发现 →</a>　<a href="#books/test">七种索引实测</a></p>':''}<section class="remark"><h3>当前建议</h3><p>${plan}</p></section>
  <h3>拆开来看</h3><p>${sample}</p><div class="callout"><h3>可以怎么试</h3>${exp}<div class="actions"><button class="primary" data-go="new" data-node="${id}" data-example="yes">用此方案建实验</button><a href="#lab">看同题对照 →</a></div></div>
  <details ${i===0?'open':''}><summary>资料与依据 · ${ks.split(' ').length} 份</summary>${ks.split(' ').map(k=>ref(k)).join('')}</details>
  ${note('flow'+id,label,id)}<hr><div class="flex">${i?`<a href="#flow/${nodes[i-1][0]}">← ${nodes[i-1][1]}</a>`:'<a href="#sources">全部资料 ↗</a>'}${n?`<a href="#flow/${n[0]}">下一节　${n[1]} →</a>`:'<a href="#journal">打开日志 →</a>'}</div>`)
@@ -90,9 +90,10 @@ function sources(v){
 let view,section;
 function render(){
  const [page,sub]=location.hash.slice(1).split('/');
- view=['lab','journal','sources'].includes(page)?page:'flow';section=sub;
+ view=['lab','journal','sources','books'].includes(page)?page:'flow';section=sub;
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(view==='lab')lab(Math.max(0,tests.findIndex(t=>t[0]===sub)));
+ if(view==='books')readBooks(sub);
+ else if(view==='lab')lab(Math.max(0,tests.findIndex(t=>t[0]===sub)));
  else if(view==='journal')journal(lists.some(l=>l[0]===sub)?sub:'all');
  else if(view==='sources')sources(['hand',...nodes.map(n=>n[0])].includes(sub)?sub:'all');
  else flow(Math.max(0,nodes.findIndex(n=>n[0]===sub)))
